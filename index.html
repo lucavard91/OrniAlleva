@@ -12753,8 +12753,11 @@ section:not(#home) > .v252-home-standard{
   function refreshButtons(){
     const ui=currentUiLanguage();
     document.querySelectorAll(".v263734-auto-lang").forEach(btn=>{
-      btn.textContent=LABELS[ui]||LABELS.en;
-      btn.setAttribute("aria-pressed",getMode()==="auto"?"true":"false");
+      const label=LABELS[ui]||LABELS.en;
+      const pressed=getMode()==="auto"?"true":"false";
+      // Non riattivare l'observer per un testo già aggiornato.
+      if(btn.textContent!==label)btn.textContent=label;
+      if(btn.getAttribute("aria-pressed")!==pressed)btn.setAttribute("aria-pressed",pressed);
     });
   }
   function addAutoButton(flags){

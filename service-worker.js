@@ -1,4 +1,4 @@
-const OB_CACHE = "ornialleva-clienti-update-gate-v341811";
+const OB_CACHE = "ornialleva-clienti-update-gate-v341812";
 const OB_STATIC = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
   // Migration from the previous network-first worker: cache the currently published app.

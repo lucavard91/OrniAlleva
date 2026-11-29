@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.11"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.12"><meta name="ornibreed-release-channel" content="production">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1952,12 +1952,12 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <div data-page="agenda_allevatori" role="button" tabindex="0" class="card ob-home-nav-card ob-v2615-agenda-home"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_034_877cc268ae.jpg" alt=""><span>Contatti / Agenda allevatori</span></h2><p>Rubrica personale degli allevatori con contatti, RNA, specie e note.</p><span class="ob-home-nav-chevron" aria-hidden="true">›</span></div>
     <div data-page="contabilita" role="button" tabindex="0" class="card ob-home-nav-card"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_033_9d3816e888.jpg" alt=""> <span>Entrate e uscite</span></h2><p>Gestisci costi, entrate e saldo dell'allevamento.</p><span class="ob-home-nav-chevron" aria-hidden="true">›</span></div>
     <div data-page="guida" role="button" tabindex="0" class="card ob-home-nav-card">
-      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important;transform:none"><img src="ornialleva_icona_guida.png?v=20261103-brand2" alt="" style="position:absolute;width:132%;height:132%;left:-16%;top:-16%;max-width:none;object-fit:cover"></span> <span>Guida all'uso di OrniAlleva</span></h2>
+      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0"><img src="ornialleva_icona_guida.png?v=20261103-brand2" alt="" style="position:absolute;width:132%;height:132%;left:-16%;top:-16%;max-width:none;object-fit:cover"></span> <span>Guida all'uso di OrniAlleva</span></h2>
       <p>Istruzioni semplici, passo per passo, per utilizzare tutte le sezioni dell'applicazione.</p>
       <span class="ob-home-nav-chevron" aria-hidden="true">›</span>
     </div>
     <div data-page="impostazioni" role="button" tabindex="0" class="card ob-home-nav-card ob-v2612-settings-home">
-      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important;transform:none"><img src="ornibreed_impostazioni_v2.png?v=20261110-icons" alt="" style="position:absolute;width:114%;height:114%;left:-7%;top:-7%;max-width:none;object-fit:cover"></span><span>Impostazioni</span></h2>
+      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0"><img src="ornibreed_impostazioni_v2.png?v=20261110-icons" alt="" style="position:absolute;width:114%;height:114%;left:-7%;top:-7%;max-width:none;object-fit:cover"></span><span>Impostazioni</span></h2>
       <p>Personalizza OrniAlleva, gestisci contatti, notifiche, temi e dati.</p>
       <span class="ob-home-nav-chevron" aria-hidden="true">›</span>
     </div>
@@ -2954,7 +2954,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.11";
+const OB_APP_VERSION="34.18.12";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3030,8 +3030,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.11",title:"OrniAlleva V34.18.11 — Standard e gestione manuale",
- notes:["Ricerca degli standard per specie, razza e varietà, con fonti e stato documentale.","Valutazione AI dei soggetti e formazione coppie AI non disponibili in questa versione; gestione manuale conservata.","Aggiornate la presentazione dell’app e le spiegazioni delle funzioni disponibili."],published_at:null
+ version:"34.18.12",title:"OrniAlleva V34.18.12 — Banner e icone Home",
+ notes:["Ripristinato il banner nelle pagine interne.","Uniformate le icone Guida e Impostazioni alle altre icone della Home."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -13578,7 +13578,7 @@ table{max-width:100%}
     overflow-wrap:break-word!important;
     word-break:normal!important;
   }
-  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>img.ob-section-icon,
+  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>.ob-section-icon,
   #homeGrid.ob-v26372-grid>.card img.ob-section-icon,
   #homeGrid.ob-v26372-grid>.ob-v3078-kin-home .ob-v3079-kin-thumb{
     width:38px!important;
@@ -13641,7 +13641,7 @@ table{max-width:100%}
   #homeGrid.ob-v26372-grid>.card>.ob-icon-title{grid-template-columns:34px minmax(0,1fr)!important;font-size:13px!important;column-gap:6px!important}
   #homeGrid.ob-v26372-grid>.card>h2:not(.ob-icon-title),
   #homeGrid.ob-v26372-grid>.card>h3:not(.ob-icon-title){font-size:13px!important}
-  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>img.ob-section-icon,
+  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>.ob-section-icon,
   #homeGrid.ob-v26372-grid>.card img.ob-section-icon,
   #homeGrid.ob-v26372-grid>.ob-v3078-kin-home .ob-v3079-kin-thumb{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;margin-right:0!important;background-size:contain!important}
   #homeGrid.ob-v26372-grid>.card>button:not(.v222-info-btn),

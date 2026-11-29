@@ -1,4 +1,4 @@
-const OB_CACHE = "ornialleva-clienti-update-gate-v3-startup-recovery";
+const OB_CACHE = "ornialleva-clienti-update-gate-v4-canonical-startup";
 const OB_STATIC = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
   // Renew only the application cache; authentication and farm storage are untouched.
@@ -7,7 +7,7 @@ self.addEventListener("install", event => {
     const fresh = await fetch("./", {cache:"no-store"});
     if (!fresh.ok) throw new Error("App recovery HTTP " + fresh.status);
     const html = await fresh.clone().text();
-    if (!html.includes('if(btn.textContent!==label)') || !html.includes('function obSearchStandard()')) throw new Error("Recovery release not ready");
+    if (!html.includes('if(btn.textContent!==label)') || !html.includes('function obSearchStandard()') || html.includes('v1811InitLingua=function')) throw new Error("Recovery release not ready");
     await cache.put("./", fresh);
     await Promise.allSettled(OB_STATIC.slice(1).map(url => cache.add(url)));
     await self.skipWaiting();

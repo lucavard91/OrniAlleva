@@ -1,14 +1,23 @@
-const OB_CACHE = "ornialleva-clienti-update-gate-v341812";
+const OB_CACHE = "ornialleva-clienti-update-gate-v341814";
 const OB_STATIC = ["./", "./vendor/supabase.js", "./vendor/html2pdf.bundle.min.js", "./vendor/html2canvas.min.js", "./guest-local.js?v=20261020-photo-fix", "./guest-catalog.js?v=20261020b", "./OrniAlleva_Banner_Interno.png?v=20261101", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
-  // Keep the installed HTML until the user approves an update.
+  // One-time recovery for installations blocked before they can approve an update.
   event.waitUntil((async () => {
     const cache = await caches.open(OB_CACHE);
-    const missing = [];
-    for (const url of OB_STATIC) {
-      if (!(await cache.match(url))) missing.push(new Request(url, {cache:"reload"}));
+    if (!(await cache.match("./"))) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const fresh = await fetch("./?ob_recovery=34.18.14", {cache:"no-store", signal:controller.signal});
+        if (!fresh.ok) throw new Error("Recovery HTTP " + fresh.status);
+        const html = await fresh.clone().text();
+        if (!html.includes('name="ornibreed-version" content="V34.18.14"')) throw new Error("Recovery release not ready");
+        await cache.addAll(OB_STATIC.slice(1).map(url => new Request(url, {cache:"reload"})));
+        await cache.put("./", fresh);
+      } finally {
+        clearTimeout(timeout);
+      }
     }
-    await cache.addAll(missing);
     await self.skipWaiting();
   })());
 });
@@ -18,7 +27,7 @@ self.addEventListener("message", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => (k.startsWith("ornibreed-") || k.startsWith("ornialleva-")) && k !== OB_CACHE).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith("ornialleva-clienti-") && k !== OB_CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });

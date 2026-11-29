@@ -1,8 +1,17 @@
-const OB_CACHE = "ornialleva-clienti-update-gate-v2-admin";
+const OB_CACHE = "ornialleva-clienti-update-gate-v3-startup-recovery";
 const OB_STATIC = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
-  // Migration from the previous network-first worker: cache the currently published app.
-  event.waitUntil(caches.open(OB_CACHE).then(cache => cache.addAll(OB_STATIC)).then(() => self.skipWaiting()));
+  // Renew only the application cache; authentication and farm storage are untouched.
+  event.waitUntil((async () => {
+    const cache = await caches.open(OB_CACHE);
+    const fresh = await fetch("./", {cache:"no-store"});
+    if (!fresh.ok) throw new Error("App recovery HTTP " + fresh.status);
+    const html = await fresh.clone().text();
+    if (!html.includes('if(btn.textContent!==label)') || !html.includes('function obSearchStandard()')) throw new Error("Recovery release not ready");
+    await cache.put("./", fresh);
+    await Promise.allSettled(OB_STATIC.slice(1).map(url => cache.add(url)));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("message", event => {
   if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());

@@ -1,8 +1,16 @@
 const OB_CACHE = "ornialleva-clienti-update-gate-v341812";
-const OB_STATIC = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
+const OB_STATIC = ["./", "./vendor/supabase.js", "./vendor/html2pdf.bundle.min.js", "./vendor/html2canvas.min.js", "./guest-local.js?v=20261020-photo-fix", "./guest-catalog.js?v=20261020b", "./OrniAlleva_Banner_Interno.png?v=20261101", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
-  // Migration from the previous network-first worker: cache the currently published app.
-  event.waitUntil(caches.open(OB_CACHE).then(cache => cache.addAll(OB_STATIC)).then(() => self.skipWaiting()));
+  // Keep the installed HTML until the user approves an update.
+  event.waitUntil((async () => {
+    const cache = await caches.open(OB_CACHE);
+    const missing = [];
+    for (const url of OB_STATIC) {
+      if (!(await cache.match(url))) missing.push(new Request(url, {cache:"reload"}));
+    }
+    await cache.addAll(missing);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("message", event => {
   if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());

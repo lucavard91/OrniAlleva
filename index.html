@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.12"><meta name="ornibreed-release-channel" content="production">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.13"><meta name="ornibreed-release-channel" content="production">
+<script src="./vendor/supabase.js"></script>
+<script src="./vendor/html2pdf.bundle.min.js"></script>
+<script src="./vendor/html2canvas.min.js"></script>
 <style>
  .autocomplete {
   position: relative;
@@ -1997,10 +1997,10 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_056_963496f37a.jpg" alt=""> <span>Standard FOI</span></h2></div>
   <div class="card">
     <h3>Ricerca standard per specie, razza e varietà</h3>
-    <p>Scrivi specie, razza e, se pertinente, mutazione. Troverai le caratteristiche richieste e le misure riportate dalle fonti. Le informazioni mancanti saranno indicate.</p>
+    <p>Inserisci la specie e la razza, poi premi Cerca standard. Leggi le misure, la forma della testa, il piumaggio e gli altri caratteri descritti nella scheda. La mutazione è facoltativa. Le descrizioni ancora da completare sono indicate.</p>
     <label for="obStandardSpecies">Specie (nome italiano o scientifico)</label><input id="obStandardSpecies" type="search" placeholder="Es. Canarino, Cardellino" oninput="obStandardInputChanged()">
     <label for="obStandardBreed">Razza</label><input id="obStandardBreed" type="search" placeholder="Es. Gloster, Razza Spagnola" oninput="obStandardInputChanged()">
-    <label for="obStandardMutation">Mutazione / varietà</label><input id="obStandardMutation" type="search" placeholder="Cerca riferimenti specifici alla varietà" oninput="obStandardInputChanged()">
+    <label for="obStandardMutation">Mutazione / varietà (facoltativa)</label><input id="obStandardMutation" type="search" placeholder="Cerca riferimenti specifici alla varietà" oninput="obStandardInputChanged()">
     <button type="button" class="secondary" onclick="obSearchStandard()">Cerca standard</button>
     <div id="obStandardResults" aria-live="polite"></div>
     <article id="obStandardDetail" aria-live="polite"></article>
@@ -2954,7 +2954,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.12";
+const OB_APP_VERSION="34.18.13";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3030,8 +3030,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.12",title:"OrniAlleva V34.18.12 — Banner e icone Home",
- notes:["Ripristinato il banner nelle pagine interne.","Uniformate le icone Guida e Impostazioni alle altre icone della Home."],published_at:null
+ version:"34.18.13",title:"OrniAlleva V34.18.13 — Avvio PWA e consultazione standard",
+ notes:["Librerie incluse nell’app per ridurre le attese all’avvio.","Uniformato il testo Amministrazione nella Home.","Chiarita la ricerca degli standard e segnalate le descrizioni ancora da completare."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -3236,7 +3236,14 @@ async function obV3415AggiornaOra(origine="avviso"){
  if(!window.confirm("Hai salvato tutte le modifiche? L'app verrà ricaricata per installare la nuova versione."))return;
  const url=obV3415DestinazioneSicura(r.update_url);if(!url)return;
  if(status)status.textContent="Preparazione aggiornamento…";
- try{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg)await reg.update();}catch(e){console.warn("Service worker:",e);}
+ let updateTimer;
+ try{
+  await Promise.race([
+   (async()=>{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg)await reg.update();})(),
+   new Promise(resolve=>{updateTimer=setTimeout(resolve,8000);})
+  ]);
+ }catch(e){console.warn("Service worker:",e);}
+ finally{clearTimeout(updateTimer);}
  url.searchParams.set("ob_release",String(r.version));
  url.searchParams.set("ob_refresh",String(Date.now()));
  location.assign(url.href);
@@ -4425,7 +4432,7 @@ async function mostraApp(){
       (settingsHomeCard||$("homeGrid")).insertAdjacentHTML(
         settingsHomeCard?"beforebegin":"beforeend",
         '<div class="card ob-home-nav-card" id="adminCard" data-page="admin" role="button" tabindex="0">'+
-        '<h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_073_93bcf5099a.jpg" alt=""> <span style="font-size:12px;letter-spacing:-.35px;overflow-wrap:normal;word-break:keep-all">Amministrazione</span></h2>'+
+        '<h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_073_93bcf5099a.jpg" alt=""> <span>Amministrazione</span></h2>'+
         '<p>Gestisci utenti e scadenze.</p>'+
         '<span class="ob-home-nav-chevron" aria-hidden="true">›</span>'+
         '</div>'
@@ -4636,7 +4643,7 @@ async function obOpenStandard(id){
  if(!measures.length)add('p','Misure non disponibili nelle descrizioni documentate di questa scheda.');
  for(const c of measures)add('p',c.criterion_name+': '+c.ideal);
  add('h4','Come deve presentarsi il soggetto');
- if(!criteria.length)add('p','Descrizioni analitiche non ancora disponibili.');
+ if(!criteria.some(c=>c.ideal?.trim()))add('p','Questa scheda contiene ancora soltanto i criteri di giudizio o il riferimento al documento. Le descrizioni per studiare il soggetto sono da completare. Consulta la fonte collegata.');
  for(const c of criteria){add('h4',c.criterion_name+(c.official_max!=null?' — massimo documentato '+c.official_max+' punti':''));add('p','Ideale: '+(c.ideal||'Da completare.'));add('p','Difetti: '+(c.defects||'Da completare.'));if(c.exclusions)add('p','Esclusioni: '+c.exclusions);
  const evidence=c.metadata?.cfpl_documentary_validation_20261127||c.metadata||{};
  if(evidence.document)add('p','Riferimento: '+evidence.document+(evidence.pages?' — pagine '+evidence.pages.join(', '):evidence.pdf_page?' — pagina '+evidence.pdf_page:''));

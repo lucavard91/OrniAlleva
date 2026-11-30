@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.15"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.16"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2034,21 +2034,21 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <label for="obStandardSpecies">Specie</label>
     <div class="ob-catalog-field">
       <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Scrivi o seleziona specie" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
-      <button type="button" class="secondary" onclick="obStandardSuggest('Species',true)" aria-label="Seleziona specie">Seleziona</button>
-    </div>
+      <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Species',true)" aria-label="Seleziona specie">›</button>
     <div id="obStandardSpeciesHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti specie"></div>
+    </div>
     <label for="obStandardBreed">Razza</label>
     <div class="ob-catalog-field">
       <input id="obStandardBreed" type="text" autocomplete="off" placeholder="Scrivi o seleziona razza" oninput="obStandardInputChanged('Breed');obStandardSuggest('Breed')" onfocus="obStandardSuggest('Breed')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardBreedHints').classList.add('hidden')">
-      <button type="button" class="secondary" onclick="obStandardSuggest('Breed',true)" aria-label="Seleziona razza">Seleziona</button>
-    </div>
+      <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Breed',true)" aria-label="Seleziona razza">›</button>
     <div id="obStandardBreedHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti razza"></div>
+    </div>
     <label for="obStandardMutation">Mutazione / varietà (facoltativa)</label>
     <div class="ob-catalog-field">
       <input id="obStandardMutation" type="text" autocomplete="off" placeholder="Scrivi o seleziona mutazione / varietà (facoltativa)" oninput="obStandardInputChanged('Mutation');obStandardSuggest('Mutation')" onfocus="obStandardSuggest('Mutation')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardMutationHints').classList.add('hidden')">
-      <button type="button" class="secondary" onclick="obStandardSuggest('Mutation',true)" aria-label="Seleziona mutazione / varietà (facoltativa)">Seleziona</button>
-    </div>
+      <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Mutation',true)" aria-label="Seleziona mutazione / varietà (facoltativa)">›</button>
     <div id="obStandardMutationHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti mutazione / varietà (facoltativa)"></div>
+    </div>
     <button type="button" class="secondary" onclick="obSearchStandard()">Cerca standard</button>
     <div id="obStandardResults" aria-live="polite"></div>
     <article id="obStandardDetail" aria-live="polite"></article>
@@ -2973,7 +2973,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.15";
+const OB_APP_VERSION="34.18.16";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3049,7 +3049,7 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.15",title:"OrniAlleva V34.18.15 — Standard da leggere nell’app",
+ version:"34.18.16",title:"OrniAlleva V34.18.16 — Standard da leggere nell’app",
  notes:["Suggerimenti per specie, razza e mutazione nella ricerca Standard.","Descrizioni e difetti consultabili direttamente nell’app.","Collegate 22 schede descrittive dei canarini di forma e posizione lisci."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
@@ -4607,6 +4607,8 @@ async function obLoadStandardLibrary(){
  obStandardLibrary={versions:versions.filter(x=>x.status!=='SUPERSEDED'),taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),sources:map(sources)};
  }
  obStandardInputChanged();
+ const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
+ if(focused)obStandardSuggest(focused[1]);
  }catch(e){obStandardLibrary=null;root.textContent='Catalogo non disponibile. Riprova; nessun dato è stato modificato.';console.warn('Standard documentali',e);}
 }
 function obStandardLabel(kind,row){

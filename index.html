@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.16"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.17"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2973,7 +2973,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.16";
+const OB_APP_VERSION="34.18.17";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3049,8 +3049,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.16",title:"OrniAlleva V34.18.16 — Standard da leggere nell’app",
- notes:["Suggerimenti per specie, razza e mutazione nella ricerca Standard.","Descrizioni e difetti consultabili direttamente nell’app.","Collegate 22 schede descrittive dei canarini di forma e posizione lisci."],published_at:null
+ version:"34.18.17",title:"OrniAlleva V34.18.17 — Standard e schede di giudizio",
+ notes:["Scheda di giudizio consultabile negli Standard con criteri e punteggi disponibili.","Ricerca con suggerimenti e descrizioni direttamente nell’app."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -4699,6 +4699,42 @@ function obRenderStandardLibrary(){
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+(v.metadata?.learning_reference?'Scheda descrittiva':v.status==='VERIFIED'?'Documentazione verificata':'Documentazione da completare');b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
  $('obStandardDetail').replaceChildren();
 }
+async function obRenderStandardJudging(id,container,request){
+ const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
+ try{
+  const templates=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata').eq('standard_version_id',id).order('title');
+  if(templates.error)throw templates.error;
+  const rows=(templates.data||[]).filter(t=>t.status!=='SUPERSEDED');
+  if(request!==obStandardRequest)return;
+  if(!rows.length){container.textContent='Scheda di giudizio non ancora disponibile per questo standard.';return;}
+  const fields=await sb.from('ob_judging_sheet_fields').select('template_id,criterion_name,official_max,sort_order').in('template_id',rows.map(t=>t.id)).order('sort_order');
+  if(fields.error)throw fields.error;
+  if(request!==obStandardRequest)return;
+  container.replaceChildren();
+  for(const sheet of rows){
+   const section=add(container,'details','');section.open=true;
+   add(section,'summary','Scheda di giudizio · '+sheet.title);
+   if(sheet.version_label)add(section,'p','Edizione della griglia: '+sheet.version_label);
+   if(!sheet.is_current)add(section,'p','Scheda storica presente nel catalogo.');
+   const criteria=(fields.data||[]).filter(f=>f.template_id===sheet.id);
+   if(!criteria.length){add(section,'p','Criteri della scheda ancora da collegare.');continue;}
+   const confirmed=sheet.status==='VERIFIED'&&sheet.metadata?.official_scoring_sheet_verified===true&&!sheet.metadata?.scale_conflict;
+   add(section,'p',confirmed?'Griglia dei punteggi documentata. I punti indicano il massimo previsto per ogni criterio.':'Griglia da verificare: i valori disponibili non costituiscono una scheda ufficiale completa.');
+   const table=add(section,'table','');table.style.width='100%';
+   const head=add(add(table,'thead',''),'tr','');
+   for(const label of ['Criterio','Punti massimi']){const th=add(head,'th',label);th.scope='col';}
+   const body=add(table,'tbody','');let total=0,complete=true;
+   for(const criterion of criteria){
+    const row=add(body,'tr','');add(row,'td',criterion.criterion_name);
+    const max=criterion.official_max,known=max!==null&&max!==undefined&&String(max).trim()!==''&&Number.isFinite(Number(max));
+    add(row,'td',known?String(max):'Da verificare');if(known)total+=Number(max);else complete=false;
+   }
+   if(confirmed&&complete){const foot=add(add(table,'tfoot',''),'tr','');add(foot,'th','Totale');add(foot,'td',String(total));}
+   add(section,'p','Scheda consultabile per imparare i criteri: non è una valutazione del tuo soggetto.');
+  }
+ }catch(e){if(request===obStandardRequest)container.textContent='Scheda di giudizio non caricata. Riapri lo standard per riprovare.';console.warn('Scheda di giudizio',e);}
+}
+
 async function obOpenStandard(id){
  const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
  if(!v)return;
@@ -4716,6 +4752,8 @@ async function obOpenStandard(id){
   const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
   add(root,'h3',v.title);
   add(root,'p',reading?'Descrizioni FOI di forma e posizione lisci · Edizione '+reading.edition:'Edizione '+(v.version_label||'non indicata'));
+  const judging=add(root,'div','Caricamento scheda di giudizio…');judging.className='card';
+  void obRenderStandardJudging(id,judging,request);
   const measures=criteria.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
   if(measures.length){
    const card=add(root,'div','');card.className="card";

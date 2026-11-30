@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.14"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.15"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2031,42 +2031,28 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="card">
     <h3>Ricerca standard per specie, razza e varietà</h3>
     <p>Inserisci la specie e la razza, poi premi Cerca standard. Leggi le misure, la forma della testa, il piumaggio e gli altri caratteri descritti nella scheda. La mutazione è facoltativa. Le descrizioni ancora da completare sono indicate.</p>
-    <label for="obStandardSpecies">Specie (nome italiano o scientifico)</label><input id="obStandardSpecies" type="search" placeholder="Es. Canarino, Cardellino" oninput="obStandardInputChanged()">
-    <label for="obStandardBreed">Razza</label><input id="obStandardBreed" type="search" placeholder="Es. Gloster, Razza Spagnola" oninput="obStandardInputChanged()">
-    <label for="obStandardMutation">Mutazione / varietà (facoltativa)</label><input id="obStandardMutation" type="search" placeholder="Cerca riferimenti specifici alla varietà" oninput="obStandardInputChanged()">
+    <label for="obStandardSpecies">Specie</label>
+    <div class="ob-catalog-field">
+      <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Scrivi o seleziona specie" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
+      <button type="button" class="secondary" onclick="obStandardSuggest('Species',true)" aria-label="Seleziona specie">Seleziona</button>
+    </div>
+    <div id="obStandardSpeciesHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti specie"></div>
+    <label for="obStandardBreed">Razza</label>
+    <div class="ob-catalog-field">
+      <input id="obStandardBreed" type="text" autocomplete="off" placeholder="Scrivi o seleziona razza" oninput="obStandardInputChanged('Breed');obStandardSuggest('Breed')" onfocus="obStandardSuggest('Breed')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardBreedHints').classList.add('hidden')">
+      <button type="button" class="secondary" onclick="obStandardSuggest('Breed',true)" aria-label="Seleziona razza">Seleziona</button>
+    </div>
+    <div id="obStandardBreedHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti razza"></div>
+    <label for="obStandardMutation">Mutazione / varietà (facoltativa)</label>
+    <div class="ob-catalog-field">
+      <input id="obStandardMutation" type="text" autocomplete="off" placeholder="Scrivi o seleziona mutazione / varietà (facoltativa)" oninput="obStandardInputChanged('Mutation');obStandardSuggest('Mutation')" onfocus="obStandardSuggest('Mutation')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardMutationHints').classList.add('hidden')">
+      <button type="button" class="secondary" onclick="obStandardSuggest('Mutation',true)" aria-label="Seleziona mutazione / varietà (facoltativa)">Seleziona</button>
+    </div>
+    <div id="obStandardMutationHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti mutazione / varietà (facoltativa)"></div>
     <button type="button" class="secondary" onclick="obSearchStandard()">Cerca standard</button>
     <div id="obStandardResults" aria-live="polite"></div>
     <article id="obStandardDetail" aria-live="polite"></article>
   </div>
-  <details><summary>Schede di mostra e consultazione avanzata</summary><div class="card">
-    <p class="small">Seleziona prima la <b>specie</b>, poi la <b>mutazione / varietà</b>. La categoria FOI viene individuata automaticamente. Consulta qui gli standard e registra manualmente le schede ricevute in mostra.</p>
-    <label>Specie</label>
-    <div class="autocomplete"><input id="foiSpecie" type="text" placeholder="Scrivi o seleziona la specie..." autocomplete="off"><div id="foiSuggerimentiSpecie" class="suggerimenti"></div></div>
-    <label>Mutazione</label>
-    <div class="autocomplete"><input id="foiMutazione" type="text" placeholder="Scrivi o seleziona la mutazione / varietà..." autocomplete="off"><div id="foiSuggerimentiMutazione" class="suggerimenti"></div></div>
-    <label>Categoria FOI</label>
-    <select id="foiCategoriaFOI"><option value="">— Seleziona prima la specie —</option></select>
-    <label>Soggetto da consultare (facoltativo)</label>
-    <select id="foiSoggetto"><option value="">— Nessun soggetto selezionato —</option></select>
-    <label>Criterio FOI</label>
-    <select id="foiCriterio"><option value="">— Tutti i criteri —</option></select>
-    <button id="caricaStandardFOI" class="success ob-action-foi" type="button">Consulta criteri FOI</button>
-    <p class="small">La specie viene utilizzata per cercare i criteri FOI presenti nel database; la mutazione / varietà serve a identificare correttamente il soggetto e la categoria di appartenenza.</p>
-    <div class="card" style="margin-top:12px;">
-      <h3>📚 Standard ufficiali FOI</h3>
-      <p class="small">Pagine di riferimento FOI: consulta la fonte per eventuali aggiornamenti.</p>
-      <ul style="padding-left:20px;">
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard/criteri-di-giudizio-canarini-da-canto-malinois-2022.html" target="_blank" rel="noopener">Canarini da Canto Malinois — 2022 / edizione 2023</a></li>
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard/standard-canarini-di-forma-e-posizione-lisci-edizione-2020.html" target="_blank" rel="noopener">Canarini F.P. Lisci — edizione 2020, aggiornamenti 2023</a></li>
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard/standard-canarini-di-forma-e-posizione-arricciati-2020.html" target="_blank" rel="noopener">Canarini F.P. Arricciati — 2020, aggiornamento TorZuino 2023</a></li>
-        <li><a href="https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini" target="_blank" rel="noopener">Estrildidi, Fringillidi, Ibridi ed affini</a></li>
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard.html" target="_blank" rel="noopener">Ondulati ed altri Psittaciformi — standard corrente</a></li>
-        <li><a href="https://www.foi.it/standard-canarini-di-colore-2024-aggiornamento-standard-provvisorio-jaspe-doppio-fattore" target="_blank" rel="noopener">Canarini di Colore — 2024 / Jaspe doppio fattore</a></li>
-      </ul>
-      <p class="small"><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard.html" target="_blank" rel="noopener">🔗 Apri la pagina Standard FOI ufficiale</a></p>
-    </div>
-  </div>
-  <div id="risultatoStandardFOI"></div></details>
 </section>
 <section id="aiValutazione" class="hidden">
   <button type="button" class="secondary v17-close-x ai-v17-page-close" id="closeAIPageX" aria-label="Chiudi valutazione">✕</button>
@@ -2987,7 +2973,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.14";
+const OB_APP_VERSION="34.18.15";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3063,8 +3049,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.14",title:"OrniAlleva V34.18.14 — Ripresa della sessione e avvio PWA",
- notes:["Corretto il rientro nell’app con una sessione già aperta.","Corretto il ciclo di aggiornamento del selettore lingua.","Recuperata la cache delle versioni interessate dal blocco di avvio."],published_at:null
+ version:"34.18.15",title:"OrniAlleva V34.18.15 — Standard da leggere nell’app",
+ notes:["Suggerimenti per specie, razza e mutazione nella ricerca Standard.","Descrizioni e difetti consultabili direttamente nell’app.","Collegate 22 schede descrittive dei canarini di forma e posizione lisci."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -4614,8 +4600,8 @@ async function obLoadStandardLibrary(){
  if(!obStandardLibrary){
  const [versions,taxa,breeds,mutations,sources]=await Promise.all([
  obStandardRows('ob_standard_versions','id,title,taxon_id,breed_id,mutation_id,status,is_current,version_label,source_id,metadata'),
- obStandardRows('ob_taxa','id,common_name,scientific_name,aliases'),
- obStandardRows('ob_breeds','id,name,aliases'),obStandardRows('ob_mutations','id,name,aliases'),
+ obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,metadata'),
+ obStandardRows('ob_breeds','id,taxon_id,name,aliases,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,metadata'),
  obStandardRows('ob_sources','id,title,url,status,version_label')]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
  obStandardLibrary={versions:versions.filter(x=>x.status!=='SUPERSEDED'),taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),sources:map(sources)};
@@ -4623,16 +4609,70 @@ async function obLoadStandardLibrary(){
  obStandardInputChanged();
  }catch(e){obStandardLibrary=null;root.textContent='Catalogo non disponibile. Riprova; nessun dato è stato modificato.';console.warn('Standard documentali',e);}
 }
-function obStandardMatches(v,filters){
- const c=obStandardLibrary,t=c.taxa.get(v.taxon_id)||{},b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
- const names=x=>[x.name,x.common_name,x.scientific_name,...(x.aliases||[])].filter(Boolean).join(' ');
- // Una corrispondenza nel titolo trova documenti esplicitamente dedicati alla varietà;
- // uno standard generico non viene presentato come standard di una mutazione.
- return (!filters.species||obStandardNorm(names(t)).includes(filters.species))&&(!filters.breed||obStandardNorm(names(b)+' '+v.title).includes(filters.breed))&&(!filters.mutation||obStandardNorm(names(m)+' '+v.title).includes(filters.mutation));
+function obStandardLabel(kind,row){
+ const h=window.OB_CATALOG_HELPERS;
+ if(kind==="Species")return h?h.taxLabel(row):(row.common_name||row.scientific_name||"");
+ if(kind==="Breed")return h?h.breedLabel(row):(row.name||"");
+ return h?h.mutLabel(row):(row.name||"");
 }
-function obStandardInputChanged(){
+function obStandardNames(kind,row){
+ return [obStandardLabel(kind,row),row.common_name,row.scientific_name,row.name,...(row.aliases||[])].filter(Boolean).map(obStandardNorm);
+}
+function obStandardTaxa(){
+ if(!obStandardLibrary)return [];
+ const term=obStandardNorm($('obStandardSpecies').value);
+ if(!term)return [];
+ const all=[...obStandardLibrary.taxa.values()];
+ const exact=all.filter(t=>obStandardNames("Species",t).includes(term));
+ return exact.length?exact:all.filter(t=>obStandardNames("Species",t).some(n=>n.includes(term)));
+}
+function obStandardSuggest(kind,showAll=false){
+ const box=$('obStandard'+kind+'Hints');
+ box.replaceChildren();
+ if(!obStandardLibrary){box.textContent="Caricamento del catalogo…";box.classList.remove("hidden");return;}
+ const query=showAll?"":obStandardNorm($('obStandard'+kind).value);
+ const taxa=new Set(obStandardTaxa().map(t=>t.id));
+ let rows=kind==="Species"?[...obStandardLibrary.taxa.values()].filter(t=>!t.rank||t.rank==="species"):
+  [...(kind==="Breed"?obStandardLibrary.breeds:obStandardLibrary.mutations).values()].filter(r=>taxa.has(r.taxon_id));
+ if(kind!=="Species"&&!taxa.size){box.textContent="Seleziona prima la specie.";box.classList.remove("hidden");return;}
+ if(kind==="Mutation"){
+  const breed=obStandardNorm($('obStandardBreed').value);
+  const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
+  rows=rows.filter(r=>!r.breed_id||ids.has(r.breed_id));
+ }
+ const unique=new Map();
+ for(const row of rows){
+  const label=obStandardLabel(kind,row);
+  if(label&&(!query||obStandardNames(kind,row).some(n=>n.includes(query))))unique.set(label,row);
+ }
+ const labels=[...unique.keys()].sort((a,b)=>a.localeCompare(b,'it'));
+ for(const label of labels.slice(0,40)){
+  const row=unique.get(label),button=document.createElement('button');
+  button.type="button";button.className="ob-inline-suggestion";
+  button.textContent=label+(kind==="Species"&&row.scientific_name?" ("+row.scientific_name+")":"");
+  button.onclick=()=>{
+   $('obStandard'+kind).value=label;
+   obStandardInputChanged(kind);
+   document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+  };
+  box.append(button);
+ }
+ if(!labels.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
+ box.classList.remove('hidden');
+}
+function obStandardMatches(v,filters){
+ const c=obStandardLibrary,b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
+ const taxa=new Set(obStandardTaxa().map(t=>t.id));
+ return (!filters.species||taxa.has(v.taxon_id))&&
+  (!filters.breed||obStandardNames("Breed",b).some(n=>n.includes(filters.breed))||obStandardNorm(v.title).includes(filters.breed))&&
+  (!filters.mutation||obStandardNames("Mutation",m).some(n=>n.includes(filters.mutation))||obStandardNorm(v.title).includes(filters.mutation));
+}
+function obStandardInputChanged(kind){
  ++obStandardRequest;
- $('obStandardResults').textContent='Compila i campi e premi Cerca standard.';
+ if(kind==="Species"){$('obStandardBreed').value="";$('obStandardMutation').value="";}
+ if(kind==="Breed")$('obStandardMutation').value="";
+ document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+ $('obStandardResults').textContent='Scegli specie e razza, poi premi Cerca standard.';
  $('obStandardDetail').replaceChildren();
 }
 function obStandardLoading(root,text){
@@ -4640,7 +4680,8 @@ function obStandardLoading(root,text){
  progress.setAttribute('aria-label',text);root.append(progress,document.createTextNode(' '+text));
 }
 async function obSearchStandard(){
- if(!['obStandardSpecies','obStandardBreed','obStandardMutation'].some(id=>$(id).value.trim())){obStandardInputChanged();return;}
+ document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+ if(!$('obStandardSpecies').value.trim()){obStandardInputChanged();return;}
  obStandardLoading($('obStandardResults'),'Ricerca dello standard…');
  if(!obStandardLibrary)await obLoadStandardLibrary();
  if(obStandardLibrary)obRenderStandardLibrary();
@@ -4653,37 +4694,48 @@ function obRenderStandardLibrary(){
  root.replaceChildren();const count=document.createElement('p');count.textContent=rows.length+' documenti trovati. Seleziona uno standard per leggere criteri e fonti.';root.append(count);
  if(rows.length===1){root.textContent='Standard corrispondente alla ricerca';obOpenStandard(rows[0].id);return;}
  if(!rows.length){const p=document.createElement('p');p.textContent='Nessuno standard specifico corrispondente nel catalogo. Non significa che la varietà sia priva di uno standard ufficiale. Prova a cercare la sola specie o razza per consultare i riferimenti generali.';root.append(p);}
- for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.version_label||'Edizione non indicata')+' — '+(v.status==='VERIFIED'?'Documentazione verificata':'Documentazione da completare');b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
+ for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+(v.metadata?.learning_reference?'Scheda descrittiva':v.status==='VERIFIED'?'Documentazione verificata':'Documentazione da completare');b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
  $('obStandardDetail').replaceChildren();
 }
 async function obOpenStandard(id){
- const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);if(!v)return;
+ const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
+ if(!v)return;
  obStandardLoading(root,'Caricamento dello standard…');
  try{
- const [cr,tr]=await Promise.all([sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order'),sb.from('ob_judging_sheet_templates').select('id,title,status,source_id,metadata').eq('standard_version_id',id)]);
- if(cr.error||tr.error)throw cr.error||tr.error;
- const templates=(tr.data||[]).filter(x=>x.status!=='SUPERSEDED');let fields=[];
- if(templates.length){const r=await sb.from('ob_judging_sheet_fields').select('*').in('template_id',templates.map(x=>x.id)).order('sort_order');if(r.error)throw r.error;fields=r.data||[];}
- if(request!==obStandardRequest)return;root.replaceChildren();
- const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;root.append(e);return e;};
- add('h3',v.title);add('p','Edizione: '+(v.version_label||'non indicata')+'. Stato documentale: '+(v.status==='VERIFIED'?'verificato':'incompleto / da verificare')+'.');
- add('p','La presenza nel catalogo e lo stato VERIFIED non certificano da soli la vigenza nel 2026 o la completezza per tutte le mutazioni.');
- if(!v.is_current)add('p','Documento non attivo come riferimento corrente nell’app; consultazione documentale.');
- const sourceIds=new Set([v.source_id,...templates.map(t=>t.source_id)].filter(Boolean));let linked=false;
- for(const sid of sourceIds){const s=obStandardLibrary.sources.get(sid);if(!s)continue;add('p','Fonte: '+(s.title||sid));try{const u=new URL(s.url);if(u.protocol==='https:'){const a=add('a','Apri il documento o la pagina della fonte');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';linked=true;}}catch(_){}}
- if(!linked)add('p','Collegamento alla fonte non disponibile in questa scheda.');
- const criteria=cr.data||[];
- add('h4','Misure e taglia');
- const measures=criteria.filter(c=>/\b(?:cm|centimetr[oi]|mm|millimetr[oi])\b/i.test(c.ideal||''));
- if(!measures.length)add('p','Misure non disponibili nelle descrizioni documentate di questa scheda.');
- for(const c of measures)add('p',c.criterion_name+': '+c.ideal);
- add('h4','Come deve presentarsi il soggetto');
- if(!criteria.some(c=>c.ideal?.trim()))add('p','Questa scheda contiene ancora soltanto i criteri di giudizio o il riferimento al documento. Le descrizioni per studiare il soggetto sono da completare. Consulta la fonte collegata.');
- for(const c of criteria){add('h4',c.criterion_name+(c.official_max!=null?' — massimo documentato '+c.official_max+' punti':''));add('p','Ideale: '+(c.ideal||'Da completare.'));add('p','Difetti: '+(c.defects||'Da completare.'));if(c.exclusions)add('p','Esclusioni: '+c.exclusions);
- const evidence=c.metadata?.cfpl_documentary_validation_20261127||c.metadata||{};
- if(evidence.document)add('p','Riferimento: '+evidence.document+(evidence.pages?' — pagine '+evidence.pages.join(', '):evidence.pdf_page?' — pagina '+evidence.pdf_page:''));
- if(evidence.verified_on||evidence.validated_on)add('p','Verifica documentale registrata: '+(evidence.verified_on||evidence.validated_on));}
- for(const t of templates){const fs=fields.filter(f=>f.template_id===t.id);if(!fs.length)continue;add('h4','Griglia: '+t.title);for(const f of fs)add('p',f.criterion_name+' — '+(f.official_max==null?'massimo non verificato':f.official_max+' punti'));if(t.metadata?.scale_conflict)add('p','Attenzione: conflitto documentato nei massimi. Griglia da verificare; non utilizzare per calcolare un voto.');}
+  const reading=v.metadata?.learning_reference;
+  let criteria=reading?.criteria||[];
+  if(!criteria.length){
+   const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
+   if(result.error)throw result.error;
+   criteria=result.data||[];
+  }
+  if(request!==obStandardRequest)return;
+  root.replaceChildren();
+  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
+  add(root,'h3',v.title);
+  add(root,'p',reading?'Descrizioni FOI di forma e posizione lisci · Edizione '+reading.edition:'Edizione '+(v.version_label||'non indicata'));
+  const measures=criteria.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
+  if(measures.length){
+   const card=add(root,'div','');card.className="card";
+   add(card,'h4','Taglia e misure');
+   for(const c of measures)add(card,'p',c.ideal||'Descrizione da completare.');
+  }
+  if(!criteria.length)add(root,'p','Le descrizioni di questo standard devono ancora essere collegate al materiale disponibile.');
+  for(const c of criteria){
+   const card=add(root,'div','');card.className="card";
+   add(card,'h4',c.criterion_name);
+   add(card,'p',c.ideal||'Descrizione da completare.');
+   if(c.defects){add(card,'h5','Difetti da osservare');add(card,'p',c.defects);}
+   if(c.exclusions){add(card,'h5','Esclusioni dal giudizio');add(card,'p',c.exclusions);}
+  }
+  const details=add(root,'details','');add(details,'summary','Fonte e note della scheda');
+  const source=obStandardLibrary.sources.get(v.source_id);
+  add(details,'p',reading?.document||source?.title||'Fonte da completare.');
+  if(reading){
+   add(details,'p','Trascrizione dal materiale salvato · '+reading.source_file);
+   for(const note of [...new Set(criteria.map(c=>c.note).filter(Boolean))])add(details,'p',note);
+  }
+  if(!v.is_current)add(details,'p','Riferimento storico presente nel catalogo.');
  }catch(e){if(request===obStandardRequest)root.textContent='Impossibile leggere questo standard. Riprova.';console.warn('Lettura standard',e);}
 }
 

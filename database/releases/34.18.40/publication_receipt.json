@@ -1,0 +1,82 @@
+{
+  "history": {
+    "notes": [
+      "Catalogo genetico aggiornato: 519 associazioni abilitate al calcolo; 166 ancora da completare.",
+      "Aggiornati gli standard e le schede disponibili, con suggerimenti e denominazioni senza doppioni.",
+      "Reset solo stagioni: conserva tutti i soggetti, compresi i pulli registrati, foto, genealogie e gabbie.",
+      "Reset completo: azzera tutti i dati dell’allevamento selezionato, mantenendo account e altri allevamenti.",
+      "Inclusi i miglioramenti di Sviluppo alla registrazione dei pulli, alla genealogia e agli aggiornamenti dell’app."
+    ],
+    "title": "OrniAlleva — genetica, standard e scelta del reset",
+    "channel": "production",
+    "version": "34.18.40",
+    "published_at": "2026-12-08T08:20:51.559299+00:00"
+  },
+  "release": {
+    "notes": [
+      "Catalogo genetico aggiornato: 519 associazioni abilitate al calcolo; 166 ancora da completare.",
+      "Aggiornati gli standard e le schede disponibili, con suggerimenti e denominazioni senza doppioni.",
+      "Reset solo stagioni: conserva tutti i soggetti, compresi i pulli registrati, foto, genealogie e gabbie.",
+      "Reset completo: azzera tutti i dati dell’allevamento selezionato, mantenendo account e altri allevamenti.",
+      "Inclusi i miglioramenti di Sviluppo alla registrazione dei pulli, alla genealogia e agli aggiornamenti dell’app."
+    ],
+    "title": "OrniAlleva — genetica, standard e scelta del reset",
+    "active": true,
+    "channel": "production",
+    "version": "34.18.40",
+    "update_url": "./",
+    "published_at": "2026-12-08T08:20:51.559299+00:00"
+  },
+  "app_role_read": "PASS",
+  "site": "https://lucavard91.github.io/OrniAlleva/",
+  "runtime_commit": "2279955d9f5b51d73436112fcab967ab04e28cc3",
+  "pages_run": {
+    "id": 48003878383,
+    "conclusion": "success"
+  },
+  "genetics": {
+    "active": 685,
+    "enabled": 519,
+    "remaining": 166
+  },
+  "verification": {
+    "live_files": {
+      "count": 18,
+      "all_http_200": true,
+      "all_bytes_equal_repository": true,
+      "files": [
+        "./",
+        "vendor/supabase.js",
+        "vendor/html2pdf.bundle.min.js",
+        "vendor/html2canvas.min.js",
+        "guest-local.js?v=20261207-reset40",
+        "guest-catalog.js?v=20261207-reset40",
+        "OrniAlleva_Banner_Interno.png?v=20261101",
+        "manifest.webmanifest",
+        "icon-192.png",
+        "icon-512.png",
+        "apple-touch-icon.png",
+        "favicon-32.png",
+        "favicon-16.png",
+        "ob_asset_051_3aefa10cbb.jpg",
+        "ornibreed_home_banner_v2.png",
+        "service-worker.js",
+        "admin.html",
+        "index.html"
+      ]
+    },
+    "reset_javascript": "PASS: 37 inline scripts; season preservation, cancellations, farm switch, RPC failure, duplicate request, 1001 photos, guest reset and failed-save rollback",
+    "runtime_catalog": "PASS: 519 mapped associations; 4 permission states; 2 canonical aliases; 205 blocked associations",
+    "guest_catalog": "PASS: snapshot, filters, read-only catalogue, editable demo subjects, missing snapshot fails closed",
+    "update_vm": "PASS with actual old 34.18.19 code, new 34.18.40 code and published HTML: old version detects release; current version hides notice; service worker retains old cache until approved navigation, installs and retains 34.18.40, returns 503 on network failure",
+    "browser": "PASS on published Clienti in existing local guest session: Home, Settings, version 34.18.40 and release notes; season/full reset options; season confirmation and cancellation",
+    "reset_rpc": {
+      "exists": true,
+      "security_invoker": true,
+      "authenticated_execute": true,
+      "anon_execute": false,
+      "source_hash": "315da6ad0dfe586f3c0ef791d787a4e9"
+    }
+  },
+  "change_scope": "Activated only the production release record; the existing trigger recorded release history. No farm reset or customer data mutation was performed in this completion session."
+}

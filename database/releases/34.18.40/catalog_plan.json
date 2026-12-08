@@ -1,0 +1,188 @@
+{
+  "development_commit": "6d5508357ee9523978a15f0c35007b30c4c8f2f6",
+  "production_base": "e597693e9984da2d2801685d1bca8a96a4a50a8e",
+  "tables": [
+    {
+      "table": "ob_sources",
+      "new": 131,
+      "updated": 0,
+      "prodOnly": 0,
+      "size": 44365
+    },
+    {
+      "table": "ob_taxa",
+      "new": 355,
+      "updated": 51,
+      "prodOnly": 0,
+      "size": 330875
+    },
+    {
+      "table": "ob_breeds",
+      "new": 0,
+      "updated": 40,
+      "prodOnly": 0,
+      "size": 43531
+    },
+    {
+      "table": "ob_mutations",
+      "new": 7,
+      "updated": 701,
+      "prodOnly": 0,
+      "size": 3139371
+    },
+    {
+      "table": "ob_genetic_rules",
+      "new": 8,
+      "updated": 586,
+      "prodOnly": 0,
+      "size": 3725613
+    },
+    {
+      "table": "ob_allelic_loci",
+      "new": 1,
+      "updated": 0,
+      "prodOnly": 0,
+      "size": 583
+    },
+    {
+      "table": "ob_allelic_locus_mutations",
+      "new": 3,
+      "updated": 0,
+      "prodOnly": 0,
+      "size": 880
+    },
+    {
+      "table": "ob_phenotype_components",
+      "new": 10,
+      "updated": 3,
+      "prodOnly": 0,
+      "size": 10236
+    },
+    {
+      "table": "ob_canary_color_combinations",
+      "new": 0,
+      "updated": 671,
+      "prodOnly": 0,
+      "size": 922633
+    },
+    {
+      "table": "ob_exhibition_variants",
+      "new": 56,
+      "updated": 0,
+      "prodOnly": 0,
+      "size": 39655
+    },
+    {
+      "table": "ob_exhibition_variant_mutations",
+      "new": 2,
+      "updated": 0,
+      "prodOnly": 0,
+      "size": 575
+    },
+    {
+      "table": "ob_standard_versions",
+      "new": 85,
+      "updated": 3,
+      "prodOnly": 0,
+      "size": 95581
+    },
+    {
+      "table": "ob_standard_criteria",
+      "new": 15,
+      "updated": 133,
+      "prodOnly": 0,
+      "size": 200488
+    },
+    {
+      "table": "ob_judging_sheet_templates",
+      "new": 85,
+      "updated": 5,
+      "prodOnly": 0,
+      "size": 125715
+    },
+    {
+      "table": "ob_judging_sheet_fields",
+      "new": 453,
+      "updated": 0,
+      "prodOnly": 0,
+      "size": 191585
+    }
+  ],
+  "baseline": [
+    {
+      "tab": "ob_sources",
+      "hash": "000e8ef3f9e571cbb0836555c2d63f4e",
+      "rows": 105
+    },
+    {
+      "tab": "ob_taxa",
+      "hash": "806d7b47f696a143464e3f43864e7961",
+      "rows": 103
+    },
+    {
+      "tab": "ob_breeds",
+      "hash": "510e6ebd1b52f410e41f96ff63872bd3",
+      "rows": 41
+    },
+    {
+      "tab": "ob_mutations",
+      "hash": "c0e601f6274752ba38e794bda2e46b76",
+      "rows": 703
+    },
+    {
+      "tab": "ob_genetic_rules",
+      "hash": "e4f6238449f42ee0c89a3f5e907f98a3",
+      "rows": 708
+    },
+    {
+      "tab": "ob_allelic_loci",
+      "hash": "540534e20378a0d37bd5e90c507fe571",
+      "rows": 18
+    },
+    {
+      "tab": "ob_allelic_locus_mutations",
+      "hash": "2bffadd71037b76fc048fff2d09568e2",
+      "rows": 37
+    },
+    {
+      "tab": "ob_phenotype_components",
+      "hash": "fbaba5bfd8600b39081594cde40ebd3d",
+      "rows": 95
+    },
+    {
+      "tab": "ob_canary_color_combinations",
+      "hash": "0d9e2640ab840ab1a659abecec773064",
+      "rows": 802
+    },
+    {
+      "tab": "ob_exhibition_variants",
+      "hash": "6422c4992cf26858e5ae88a39cc5f980",
+      "rows": 109
+    },
+    {
+      "tab": "ob_exhibition_variant_mutations",
+      "hash": "380f669254d1b5602420fff297a9dd4d",
+      "rows": 121
+    },
+    {
+      "tab": "ob_standard_versions",
+      "hash": "6f9721c7304591e9ac79e53cb0f1abf6",
+      "rows": 83
+    },
+    {
+      "tab": "ob_standard_criteria",
+      "hash": "98040dafc4b5f62a0920fb89367ad7f2",
+      "rows": 381
+    },
+    {
+      "tab": "ob_judging_sheet_templates",
+      "hash": "1176a6aab2e64cf272e73e9e45f57f95",
+      "rows": 83
+    },
+    {
+      "tab": "ob_judging_sheet_fields",
+      "hash": "e2e39bdce381eb074c17444626f1a961",
+      "rows": 598
+    }
+  ]
+}

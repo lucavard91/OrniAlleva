@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.40"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.56"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -586,7 +586,32 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.ob-repro-title-actions{gap:6px}.ob-breeding-advice-btn{width:38px!important;height:38px!important;min-width:38px!important}.ob-advice-dialog{padding:14px!important}.ob-advice-head h3{font-size:18px}}
 
 
-.ob-v3078-total{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;margin:4px 0 6px!important;padding:0!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}.ob-v3078-total img{display:block!important;position:static!important;width:8cm!important;height:2cm!important;max-width:calc(100% - 58px)!important;object-fit:contain!important;object-position:left center!important;transform:none!important;border-radius:14px!important;flex:0 1 auto!important}.ob-v3078-total-count{position:static!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;background:#2f7657!important;border:2px solid #d8b65a!important;color:#fff!important;font-size:19px!important;font-weight:900!important;line-height:1!important;z-index:2!important}.ob-v3078-end-season{position:relative;border:0;background:transparent;padding:0;cursor:pointer;max-width:720px;width:100%}.ob-v3078-end-season img{display:block;width:100%;height:auto;border-radius:16px}.ob-v3078-end-year{position:absolute;left:24.7%;bottom:13%;font-weight:900;font-size:clamp(13px,2.2vw,24px);color:#7a4b12;background:#fff4d5cc;padding:1px 7px;border-radius:8px}.ob-v3078-chick{border:1px solid #d8e3d8;border-radius:12px;margin:8px 0;background:#fff}.ob-v3078-chick summary{cursor:pointer;padding:12px;font-weight:800;color:#31543a}.ob-v3078-chick .ob-pullo-row{padding:0 12px 12px}.ob-v3078-kin-banner{width:100%;max-width:760px;border:0;background:transparent;padding:0;cursor:pointer}.ob-v3078-kin-banner img{width:100%;display:block;border-radius:18px}.ob-v3078-kin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ob-v3078-kin-grid select{width:100%}@media(max-width:650px){.ob-v3078-kin-grid{grid-template-columns:1fr}.ob-v3078-total{width:100%!important;height:auto!important;margin:3px 0 5px!important;gap:6px!important}.ob-v3078-total img{width:8cm!important;height:2cm!important;max-width:calc(100% - 48px)!important;object-fit:contain!important;object-position:left center!important}.ob-v3078-total-count{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:15px!important;border-width:2px!important}}
+.ob-v3078-total{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;margin:4px 0 6px!important;padding:0!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}.ob-v3078-total img{display:block!important;position:static!important;width:8cm!important;height:2cm!important;max-width:calc(100% - 58px)!important;object-fit:contain!important;object-position:left center!important;transform:none!important;border-radius:14px!important;flex:0 1 auto!important}.ob-v3078-total-count{position:static!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;background:#2f7657!important;border:2px solid #d8b65a!important;color:#fff!important;font-size:19px!important;font-weight:900!important;line-height:1!important;z-index:2!important}.ob-v3078-end-season{position:relative;border:0;background:transparent;padding:0;cursor:pointer;max-width:720px;width:100%}.ob-v3078-end-season img{display:block;width:100%;height:auto;border-radius:16px}.ob-v3078-end-year{position:absolute;left:24.7%;bottom:13%;font-weight:900;font-size:clamp(13px,2.2vw,24px);color:#7a4b12;background:#fff4d5cc;padding:1px 7px;border-radius:8px}.ob-v3078-chick{border:1px solid #d8e3d8;border-radius:12px;margin:8px 0;background:#fff}.ob-v3078-chick summary{cursor:pointer;padding:12px;font-weight:800;color:#31543a}.ob-v3078-chick .ob-pullo-row{padding:0 12px 12px}.ob-v3078-kin-banner{width:100%;max-width:760px;border:0;background:transparent;padding:0;cursor:pointer}.ob-v3078-kin-banner img{width:100%;display:block;border-radius:18px}.ob-v3078-kin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ob-v3078-kin-grid select,.ob-v3078-kin-grid input[type="search"]{width:100%;min-width:0;box-sizing:border-box}
+.ob-v3078-kin-grid fieldset{min-width:0}
+.ob-kin-sex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 10px}
+.ob-kin-sex button{width:100%;min-width:0;min-height:40px;margin:0;padding:8px 4px;border:1px solid #b8cdbf;border-radius:9px;background:#eef4ef;color:#28583f;font-weight:700;font-size:14px}
+.ob-kin-sex button[aria-pressed="true"]{background:#176b48;border-color:#176b48;color:#fff}
+.ob-kin-sex button:disabled{opacity:.5}
+.ob-v3078-kin-grid input[type="search"]{font-size:16px;margin:0 0 8px}
+#obKinResult{text-align:center;margin:14px 0}
+#obKinResult p{margin:4px 0;color:#31543a;font-weight:700}
+.ob-kin-report{border:1px solid #dce5de;border-radius:16px;overflow:hidden;margin:12px 0;background:#fff}
+.ob-kin-status{text-align:center;padding:18px 12px;color:#175b38;background:#edf8ef}
+.ob-kin-status[data-level="distant"]{color:#874b0b;background:#fff3df}
+.ob-kin-status[data-level="close"]{color:#9e2529;background:#fff0ef}
+.ob-kin-status h3{margin:4px 0;font-size:clamp(19px,5vw,25px);color:inherit;line-height:1.2}
+.ob-kin-status p{margin:6px 0 0;color:inherit;font-size:14px}
+.ob-kin-symbol{display:block;font-size:30px;font-weight:800;line-height:1}
+.ob-kin-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 12px;align-items:start;text-align:center}
+.ob-kin-metrics span{display:block;color:#52625b;font-size:13px;margin-bottom:6px}
+.ob-kin-metrics strong{display:block;color:#213b2d;font-size:17px;overflow-wrap:anywhere}
+.ob-kin-metrics .ob-kin-pct{font-size:30px;line-height:1.1}
+.ob-kin-explanation{padding:0 12px 14px;margin:0;font-size:14px;color:#34483d;line-height:1.45}
+.ob-kin-warning{padding:12px;margin:0 12px 14px;border:1px solid #e8c58b;border-radius:10px;background:#fff8e9;color:#754407;font-size:14px;line-height:1.4}
+.ob-kin-warning strong{display:block;margin-bottom:4px}
+.ob-kin-subjects{border-top:1px solid #dce5de;margin-top:12px;padding-top:8px;font-size:14px;overflow-wrap:anywhere}
+.ob-kin-subjects p{margin:8px 0 12px}
+#obKinNew{margin-top:8px}@media(max-width:650px){.ob-v3078-kin-grid{grid-template-columns:1fr}.ob-v3078-total{width:100%!important;height:auto!important;margin:3px 0 5px!important;gap:6px!important}.ob-v3078-total img{width:8cm!important;height:2cm!important;max-width:calc(100% - 48px)!important;object-fit:contain!important;object-position:left center!important}.ob-v3078-total-count{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:15px!important;border-width:2px!important}}
 
 
 .ob-catalog-field{position:relative;display:flex;align-items:center;width:100%;min-width:0;box-sizing:border-box}
@@ -1635,15 +1660,31 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 /* Chat OrniAlleva: stile integrato nella pagina principale */
 #obChat .ob-chat-card{max-width:760px;margin:0 auto}
-#obChat .ob-chat-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#obChat .ob-chat-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#obChatHistoryActions,#obChatMessageActions,#obChatSearchPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#obChatHistoryActions button,#obChatMessageActions button,#obChatSearchPanel button{background:#f8f7ee;color:#174b36;border:1px solid #c6a85d;padding:9px;font-size:.85rem;min-width:0;white-space:normal}
+#obChatMessageActions #obChatDelete,#obChatMessageActions #obChatHide,#obChatClearMine{color:#a32222}
+#obChatMessages .ob-chat-message-options{float:right;min-width:0;padding:0 6px;margin:0 0 2px 6px;border:0;background:transparent;color:#53665a;font-size:1.15rem;box-shadow:none}
+#obChatReplyPreview{background:#f8f7ee;border-radius:8px;padding:8px;margin-top:8px}
 #obChat .ob-chat-banner{display:block;width:148px;max-width:40%;height:auto;margin:12px auto;border-radius:18px}
 #obChatMenu,#obChatRooms{display:grid;gap:10px}
 #obChatMenu button,#obChatRooms button{padding:14px;text-align:left;border:1px solid #c6a85d;border-radius:13px;background:#f8f7ee;color:#174b36;font-weight:700}
-#obChatMessages{min-height:220px;max-height:52vh;overflow:auto;background:#f8f8f2;border-radius:12px;padding:12px}
-#obChatMessages .ob-chat-line{margin:8px 0;padding:10px;border-radius:10px;background:#fff;overflow-wrap:anywhere}
-#obChatMessages .ob-chat-mine{background:#d9f2e4}
-#obChatSendForm{display:flex;gap:8px;margin-top:12px}
-#obChatBody{flex:1;min-width:0}
+#obChatPublicTools,#obChatSendForm{display:flex;align-items:center;gap:8px;margin:12px 0}
+#obChatFilter,#obChatBody{flex:1;min-width:0;margin:0;width:0}
+#obChat .ob-chat-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;min-width:0;padding:0;border:0;border-radius:50%;background:#237747;color:#fff}
+#obChat .ob-chat-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#obChatAttachmentChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+#obChatAttachmentChoices button{background:#f8f7ee;color:#174b36;border:1px solid #c6a85d;padding:9px;font-size:.9rem;min-width:0;white-space:normal}
+#obChat .ob-chat-file-preview{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#obChatPublicTools.hidden,#obChatAttachmentChoices.hidden,#obChatAttachmentPreview.hidden,#obChatSendForm.hidden{display:none}
+#obChatMessages{min-height:220px;max-height:52vh;overflow:auto;background:#f8f8f2;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start}
+#obChatMessages .ob-chat-line{margin:4px 0;padding:8px 10px;border-radius:12px;background:#fff;color:#172c20;overflow-wrap:anywhere;max-width:88%;width:fit-content;flex-shrink:0}
+#obChatMessages .ob-chat-mine{background:#d9f2e4;align-self:flex-end}
+#obChatMessages .ob-chat-line .ob-chat-author{display:block;color:#237747;font-size:.85rem;font-weight:700;background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 4px;min-height:0;min-width:0;text-align:left;opacity:1}
+#obChatMessages .ob-chat-line small{display:block;text-align:right;font-size:.72rem;color:#53665a;margin-top:4px}
+#obChatMessages .ob-chat-attachment-image{display:block;max-width:100%;width:220px;height:auto;border-radius:8px;margin:6px 0}
+#obChatMessages .ob-chat-attachment-link{display:block;margin:6px 0;color:#174b36;font-weight:600}
+#obChatBody{resize:vertical}
 #btnObChat img{width:100%;height:100%;object-fit:contain}
 
 </style></head>
@@ -1875,14 +1916,48 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
  <div id="obChatMenu">
   <button type="button" data-ob-chat-kind="support">💬 Supporto OrniAlleva — Scrivi all'amministratore</button>
   <button type="button" data-ob-chat-kind="general">🌍 Chat generale</button>
+  <button type="button" data-ob-chat-kind="announcement">📢 Pubblica annuncio</button>
+  <button type="button" data-ob-chat-kind="event">📅 Pubblica evento / mostra scambio</button>
   <button type="button" data-ob-chat-kind="direct">✉️ Messaggi privati</button>
  </div>
  <div id="obChatRooms" class="hidden"></div>
  <div id="obChatConversation" class="hidden">
-  <h3 id="obChatTitle"></h3>
+  <div id="obChatConversationHeading" class="ob-chat-heading"><h3 id="obChatTitle"></h3><button type="button" class="ob-chat-icon" id="obChatHistoryMenu" aria-label="Opzioni chat" aria-expanded="false">⋮</button></div>
+  <div id="obChatHistoryActions" class="hidden"><button type="button" id="obChatFind">Cerca messaggi</button><button type="button" id="obChatMediaFilter">Foto, video e documenti</button><button type="button" id="obChatClearMine">Svuota la mia chat</button></div>
+  <div id="obChatSearchPanel" class="hidden"><input id="obChatSearch" type="search" maxlength="150" placeholder="Cerca nella conversazione"><button type="button" id="obChatSearchGo">Cerca</button><button type="button" id="obChatSearchClose">Chiudi ricerca</button></div>
+  <p id="obChatMediaStatus" class="hidden small">Solo messaggi con allegati. <button id="obChatMediaClose" type="button" class="secondary">Mostra tutti</button></p>
+  <div id="obChatPublicTools" class="hidden"><select id="obChatFilter" aria-label="Filtra contenuti"><option value="">Tutti i contenuti</option><option value="discussion">Discussioni</option><option value="announcement">Annunci</option><option value="event">Eventi e locandine</option></select></div>
+  <form id="obChatPostForm" class="hidden">
+   <h3 id="obChatPostHeading">Nuova pubblicazione</h3>
+   <label for="obChatPostKind">Tipo di pubblicazione</label><select id="obChatPostKind"><option value="announcement">Annuncio</option><option value="event">Evento / mostra scambio</option></select>
+   <div id="obChatAnnouncementFields">
+    <label for="obChatAnnType">Tipologia</label><select id="obChatAnnType"><option value="vendo">Vendo</option><option value="cerco">Cerco</option><option value="scambio">Scambio</option></select>
+    <label for="obChatSpecies">Specie</label><input id="obChatSpecies" maxlength="150" placeholder="Es. Canarino">
+    <label for="obChatVariety">Razza o mutazione (facoltativa)</label><input id="obChatVariety" maxlength="150">
+    <label for="obChatPrice">Prezzo in euro (facoltativo)</label><input id="obChatPrice" type="number" min="0" max="99999999.99" step="0.01">
+   </div>
+   <div id="obChatEventFields" class="hidden">
+    <label for="obChatEventTitle">Titolo evento</label><input id="obChatEventTitle" maxlength="150">
+    <label for="obChatEventDate">Data</label><input id="obChatEventDate" type="date">
+    <label for="obChatEventContact">Contatto pubblico (facoltativo)</label><input id="obChatEventContact" maxlength="200">
+    <label for="obChatEventLink">Link pubblico (facoltativo)</label><input id="obChatEventLink" type="url" maxlength="500">
+   </div>
+   <label for="obChatLocality">Località</label><input id="obChatLocality" maxlength="150" required>
+   <label for="obChatPostBody">Descrizione</label><textarea id="obChatPostBody" maxlength="4000" rows="4" required></textarea>
+   <label for="obChatImages" id="obChatImagesLabel">Fotografie (max 3, 5 MB ciascuna)</label><input type="file" id="obChatImages" accept="image/jpeg,image/png,image/webp" multiple>
+   <p class="small" id="obChatExistingMedia"></p>
+   <label id="obChatRemoveMediaLabel" class="hidden"><input type="checkbox" id="obChatRemoveMedia"> Rimuovi immagini esistenti</label>
+   <p class="small">Pubblica soltanto contenuti e immagini che hai il diritto di condividere. Rispetta le norme applicabili alla cessione degli animali.</p>
+   <button type="submit" class="primary" id="obChatPublish">Pubblica</button><button type="button" class="secondary" id="obChatCancelPost">Annulla</button>
+  </form>
   <div id="obChatMessages" role="log" aria-live="polite"></div>
+  <div id="obChatMessageActions" class="hidden"><p id="obChatSelectedSummary" class="small"></p><button type="button" id="obChatReply">Rispondi</button><button type="button" id="obChatCopy">Copia</button><button type="button" id="obChatHide">Elimina per me</button><button type="button" id="obChatDelete">Elimina per tutti</button><button type="button" id="obChatCloseActions" class="secondary">Chiudi</button></div>
+  <div id="obChatReplyPreview" class="hidden small"><span id="obChatReplyText"></span> <button type="button" id="obChatCancelReply" aria-label="Annulla risposta" class="secondary">×</button></div>
   <div id="obChatPersonActions" class="hidden"><p>Azioni allevatore</p><button type="button" id="obChatPersonAgenda">📒 Aggiungi all’Agenda</button> <button type="button" id="obChatPersonPrivate">✉️ Chat privata</button> <button type="button" id="obChatPersonCancel">Chiudi</button></div>
-  <form id="obChatSendForm"><textarea id="obChatBody" maxlength="4000" rows="2" placeholder="Scrivi un messaggio..." required></textarea><button type="submit" class="primary">Invia</button></form>
+  <div id="obChatAttachmentChoices" class="hidden"><button type="button" data-ob-chat-file="camera">📷 Fotocamera</button><button type="button" data-ob-chat-file="gallery">🖼 Galleria</button><button type="button" data-ob-chat-file="document">📄 Documento PDF</button><button type="button" data-ob-chat-file="video">🎬 Video</button></div>
+  <input type="file" id="obChatCameraFile" hidden accept="image/*" capture="environment"><input type="file" id="obChatGalleryFile" hidden accept="image/jpeg,image/png,image/webp,image/heic,image/heif"><input type="file" id="obChatDocumentFile" hidden accept="application/pdf"><input type="file" id="obChatVideoFile" hidden accept="video/mp4,video/quicktime,video/webm">
+  <div id="obChatAttachmentPreview" class="ob-chat-file-preview hidden"><span id="obChatAttachmentName"></span><button type="button" id="obChatClearAttachment" class="secondary" aria-label="Rimuovi allegato">×</button></div>
+  <form id="obChatSendForm"><button type="button" id="obChatAttach" class="ob-chat-icon" aria-label="Aggiungi allegato" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="obChatBody" maxlength="4000" rows="2" placeholder="Scrivi un messaggio..."></textarea><button id="obChatSend" type="submit" class="ob-chat-icon" aria-label="Invia messaggio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 19 9-19 9 4-9zM7 12h15"/></svg></button></form>
  </div>
  <p id="obChatError" class="small" role="status"></p>
 </div>
@@ -2528,7 +2603,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   </div>
   <div id="listaRiproduzione"></div>
 </section>
-<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Seleziona due soggetti. Il controllo usa la stessa genealogia già registrata in OrniBreed.</p><div class="ob-v3078-kin-grid"><label><b>Soggetto 1</b><select id="obKinA"></select></label><label><b>Soggetto 2</b><select id="obKinB"></select></label></div><button type="button" class="primary" style="margin-top:12px" onclick="obV3078ControllaParentela()">Controlla parentela</button><div id="obKinResult" class="card hidden" style="margin-top:12px"></div></div></section>
+<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Digita il numero, RNA o anno. Se il soggetto è univoco viene selezionato subito; altrimenti scegli dall’elenco.</p><div class="ob-v3078-kin-grid"><fieldset><legend><b>Soggetto 1</b></legend><div id="obKinSexA" class="ob-kin-sex" role="group" aria-label="Sesso soggetto 1" data-sex="T"><button type="button" data-sex="T" aria-pressed="true" disabled>Tutti</button><button type="button" data-sex="M" aria-pressed="false" disabled>♂ Maschi</button><button type="button" data-sex="F" aria-pressed="false" disabled>♀ Femmine</button></div><input id="obKinSearchA" type="search" autocomplete="off" placeholder="Cerca numero, RNA o anno…" aria-label="Cerca soggetto 1 per numero, RNA o anno" disabled><select id="obKinA" aria-label="Seleziona soggetto 1" disabled><option value="">Seleziona soggetto</option></select><p class="small" id="obKinMatchesA" role="status" aria-live="polite" hidden></p></fieldset><fieldset><legend><b>Soggetto 2</b></legend><div id="obKinSexB" class="ob-kin-sex" role="group" aria-label="Sesso soggetto 2" data-sex="T"><button type="button" data-sex="T" aria-pressed="true" disabled>Tutti</button><button type="button" data-sex="M" aria-pressed="false" disabled>♂ Maschi</button><button type="button" data-sex="F" aria-pressed="false" disabled>♀ Femmine</button></div><input id="obKinSearchB" type="search" autocomplete="off" placeholder="Cerca numero, RNA o anno…" aria-label="Cerca soggetto 2 per numero, RNA o anno" disabled><select id="obKinB" aria-label="Seleziona soggetto 2" disabled><option value="">Seleziona soggetto</option></select><p class="small" id="obKinMatchesB" role="status" aria-live="polite" hidden></p></fieldset></div><button id="obKinVerify" type="button" class="primary" disabled>Verifica parentela</button><div id="obKinResult" class="hidden" role="status" aria-live="polite"></div></div></section>
+<section id="parentelaRisultato" class="page hidden"><div class="page-title"><h2>Risultato parentela</h2></div><div class="card"><button id="obKinBack" type="button" class="secondary">← Torna alla selezione</button><img src="ornibreed_parentela_rapida_v2.png" alt="" style="display:block;width:25%;max-width:190px;height:auto;margin:12px auto;border-radius:12px"><div id="obKinReport" class="ob-kin-report" role="status" aria-live="polite"></div><div id="obKinPairSummary" class="ob-kin-subjects"></div><button id="obKinNew" type="button" class="primary">Nuova verifica</button></div></section>
 <section id="genealogia" class="hidden ob-gene-page">
   <div class="ob-gene-titlebar">
     <div class="ob-gene-titlemark" aria-hidden="true"><img src="assets_embedded/assets_embedded/ob_asset_039_ca7db9b81a.jpg" alt=""></div>
@@ -2980,7 +3056,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.40";
+const OB_APP_VERSION="34.18.56";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3055,7 +3131,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.40","title":"OrniAlleva — genetica, standard e scelta del reset","notes":["Catalogo genetico aggiornato: 519 associazioni abilitate al calcolo; 166 ancora da completare.","Aggiornati gli standard e le schede disponibili, con suggerimenti e denominazioni senza doppioni.","Reset solo stagioni: conserva tutti i soggetti, compresi i pulli registrati, foto, genealogie e gabbie.","Reset completo: azzera tutti i dati dell’allevamento selezionato, mantenendo account e altri allevamenti.","Inclusi i miglioramenti di Sviluppo alla registrazione dei pulli, alla genealogia e agli aggiornamenti dell’app."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.56","title":"OrniAlleva — Chat, parentela, fase attuale e genetica","notes":["Chat generale rinnovata con annunci, eventi, locandine, allegati e messaggi privati; gestione dei messaggi e moderazione amministratore.","Controllo rapido parentela: ricerca per anellino, RNA e anno; Tutti, Maschi e Femmine; selezione immediata quando univoca, risultato colorato e avviso genealogia incompleta.","Fase attuale selezionabile manualmente dalla Home; scelta memorizzata per allevamento sul dispositivo.","Genetica aggiornata: 543 associazioni abilitate su 685, 142 da completare; conservati gli standard e i dati esistenti.","Miglioramenti alla sistemazione dei soggetti e alla navigazione; mantenuti gli account e i dati degli allevatori."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -3796,15 +3872,19 @@ async function obNavigateBack(){
   if(cur&&cur!=="home")await apriPagina("home",{daCronologia:true,scroll:0});
 }
 window.obNavigateBack=obNavigateBack;
-let obChatTarget=null,obChatRefreshTimer=null;
+let obChatTarget=null,obChatRefreshTimer=null,obChatEditing=null,obChatPosting=false,obChatLoadSeq=0,obChatPostFromMenu=false;
+const OB_CHAT_MEDIA_BUCKET="ob-chat-publications",OB_CHAT_ATTACH_BUCKET="ob-chat-attachments";
+const OB_CHAT_ATTACH_TYPES={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","image/heif":"heif","video/mp4":"mp4","video/quicktime":"mov","video/webm":"webm","application/pdf":"pdf"};
+let obChatAttachment=null,obChatSending=false,obChatSelectedMessage=null,obChatReplyValue="",obChatSearchValue="",obChatMediaOnly=false,obChatMutating=false;
 function obChatError(message){const e=$("obChatError");if(e)e.textContent=message||"";}
-function obChatShowMenu(){toggle("obChatPersonActions",false);obChatTarget=null;toggle("obChatMenu",true);toggle("obChatRooms",false);toggle("obChatConversation",false);obChatError("");}
+function obChatShowMenu(){obChatClosePost();obChatResetComposer();obChatResetHistory();obChatLoadSeq++;toggle("obChatPersonActions",false);obChatTarget=null;toggle("obChatMenu",true);toggle("obChatRooms",false);toggle("obChatConversation",false);obChatError("");}
 function obChatOpen(){apriPagina("obChat");obChatShowMenu();}
 async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,title="Conversazione"){
  try{
   const me=await utenteCorrente();
   if(kind==="direct"&&recipientId===me.id){obChatError("Non puoi scrivere a te stesso.");return;}
-  obChatTarget={kind,groupCode,taxonId,recipientId,me:me.id};
+  obChatClosePost();obChatResetComposer();obChatResetHistory();obChatLoadSeq++;obChatTarget={kind,groupCode,taxonId,recipientId,me:me.id};
+  toggle("obChatPublicTools",kind==="general");toggle("obChatAttach",kind==="general"||kind==="direct");$("obChatFilter").value="";$("obChatMessages").replaceChildren();
   $("obChatTitle").textContent=title;
   toggle("obChatMenu",false);toggle("obChatRooms",false);toggle("obChatConversation",true);
   await obChatLoad();
@@ -3812,23 +3892,189 @@ async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,titl
 }
 async function obChatLoad(){
  if(!obChatTarget||$("obChat")?.classList.contains("hidden"))return;
- const t=obChatTarget;
- let query=sb.from("ob_chat_messages").select("id,sender_id,recipient_id,body,created_at").eq("room_kind",t.kind).is("deleted_at",null);
+ const t=obChatTarget,seq=++obChatLoadSeq;
+ let query=sb.from("ob_chat_visible_messages").select("id,sender_id,recipient_id,body,created_at,publication_kind,announcement_type,species_label,variety_label,publication_title,locality,price_eur,event_date,event_contact,event_link,image_paths,attachment_path,attachment_name").eq("room_kind",t.kind).is("deleted_at",null);
+ if(t.kind==="general"&&$("obChatFilter").value)query=query.eq("publication_kind",$("obChatFilter").value);
+ if(obChatSearchValue)query=query.ilike("body","%"+obChatSearchValue.replace(/[\\%_]/g,x=>"\\"+x)+"%");
+ if(obChatMediaOnly)query=query.or("attachment_path.not.is.null,image_paths.neq.{}");
  if(t.kind==="group")query=query.eq("group_code",t.groupCode);
  if(t.kind==="species")query=query.eq("taxon_id",t.taxonId);
  if(t.kind==="direct")query=query.or("and(sender_id.eq."+t.me+",recipient_id.eq."+t.recipientId+"),and(sender_id.eq."+t.recipientId+",recipient_id.eq."+t.me+")");
- const {data,error}=await query.order("created_at",{ascending:true}).limit(150);
+ const {data,error}=await query.order("created_at",{ascending:false}).order("id",{ascending:false}).limit(150);
  if(error)throw error;
- const list=$("obChatMessages");list.replaceChildren();
+ if(seq!==obChatLoadSeq||t!==obChatTarget)return;
+ const list=$("obChatMessages"),fragment=document.createDocumentFragment(),nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80,oldScroll=list.scrollTop;
  const identities=new Map();
  await Promise.all([...new Set((data||[]).map(m=>m.sender_id).filter(id=>id!==t.me))].map(async id=>{const {data:profile}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});if(profile?.[0])identities.set(id,profile[0]);}));
- for(const m of data||[]){
+ for(const m of (data||[]).slice().reverse()){
   const div=document.createElement("div");div.className="ob-chat-line"+(m.sender_id===t.me?" ob-chat-mine":"");
-  const who=document.createElement("button");who.type="button";who.textContent=m.sender_id===t.me?"Tu":([identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore");who.disabled=m.sender_id===t.me;who.dataset.obChatPerson=m.sender_id;who.title="Apri azioni allevatore";
+  const who=document.createElement("button");who.type="button";who.className="ob-chat-author";who.textContent=m.sender_id===t.me?"Tu":([identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore");who.disabled=m.sender_id===t.me;who.dataset.obChatPerson=m.sender_id;who.title="Apri azioni allevatore";
   const body=document.createElement("div");body.textContent=m.body;
-  const date=document.createElement("small");date.textContent=new Date(m.created_at).toLocaleString("it-IT");
-  div.append(who,body,date);list.append(div);
+  const date=document.createElement("small");date.textContent=new Date(m.created_at).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  const options=document.createElement("button");options.type="button";options.className="ob-chat-message-options";options.textContent="⋮";options.setAttribute("aria-label","Azioni messaggio");options.addEventListener("click",()=>obChatSelectMessage(m,t));div.append(options,who);
+  let hold=null,origin=null;
+  const cancelHold=()=>{clearTimeout(hold);hold=null;};
+  div.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,input"))return;origin=[e.clientX,e.clientY];hold=setTimeout(()=>{hold=null;obChatSelectMessage(m,t);},550);});
+  div.addEventListener("pointermove",e=>{if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])>10)cancelHold();});
+  for(const name of ["pointerup","pointercancel","pointerleave"])div.addEventListener(name,cancelHold);
+  div.addEventListener("contextmenu",e=>{if(!e.target.closest("a,button")){e.preventDefault();obChatSelectMessage(m,t);}});
+  if(m.publication_kind==="announcement"||m.publication_kind==="event")await obChatRenderPublication(div,m,t,identities);
+  if(m.body)div.append(body);
+  if(m.attachment_path)await obChatRenderAttachment(div,m);
+  div.append(date);
+  fragment.append(div);
  }
+ if(seq===obChatLoadSeq&&t===obChatTarget){list.replaceChildren(fragment);list.scrollTop=nearBottom?list.scrollHeight:oldScroll;}
+}
+function obChatCloseMessageActions(){obChatSelectedMessage=null;toggle("obChatMessageActions",false);}
+function obChatClearReply(){obChatReplyValue="";$("obChatReplyText").textContent="";toggle("obChatReplyPreview",false);}
+function obChatResetHistory(){
+ obChatCloseMessageActions();obChatClearReply();obChatSearchValue="";obChatMediaOnly=false;$("obChatSearch").value="";
+ toggle("obChatHistoryActions",false);toggle("obChatSearchPanel",false);toggle("obChatMediaStatus",false);$("obChatHistoryMenu").setAttribute("aria-expanded","false");
+}
+function obChatSelectMessage(m,t){
+ if(t!==obChatTarget||obChatMutating)return;
+ obChatSelectedMessage=m;$("obChatSelectedSummary").textContent=(m.body||m.attachment_name||"Messaggio").slice(0,140);
+ toggle("obChatDelete",m.sender_id===t.me);toggle("obChatMessageActions",true);$("obChatMessageActions").scrollIntoView({block:"nearest"});
+}
+async function obChatRemoveMessage(forAll){
+ const m=obChatSelectedMessage,t=obChatTarget;if(!m||!t||obChatMutating||(forAll&&m.sender_id!==t.me))return;
+ if(!confirm(forAll?"Eliminare questo contenuto per tutti?":"Nascondere questo contenuto solo nella tua chat?"))return;
+ obChatMutating=true;let removed=false,cleanupFailed=false;
+ try{
+  if(forAll){
+   const {data,error}=await sb.from("ob_chat_messages").delete().eq("id",m.id).eq("sender_id",t.me).select("id");
+   if(error||!data?.length)throw error||new Error("Messaggio non eliminato.");
+   removed=true;
+   if(m.attachment_path){const {error:e}=await sb.storage.from(OB_CHAT_ATTACH_BUCKET).remove([m.attachment_path]);cleanupFailed=!!e;}
+   if(m.image_paths?.length){const {error:e}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(m.image_paths);cleanupFailed=cleanupFailed||!!e;}
+  }else{
+   const {error}=await sb.from("ob_chat_hidden_messages").insert({user_id:t.me,message_id:m.id});
+   if(error&&error.code!=="23505")throw error;
+   removed=true;
+  }
+  if(t===obChatTarget){obChatCloseMessageActions();await obChatLoad();obChatError(cleanupFailed?"Contenuto rimosso; eliminazione del file non completata.":"");}
+ }catch(e){if(t===obChatTarget)obChatError(removed?"Contenuto rimosso; schermata da aggiornare.":e.message||"Operazione non riuscita.");}
+ finally{obChatMutating=false;}
+}
+async function obChatClearPersonal(){
+ const t=obChatTarget;if(!t||obChatMutating||!["general","direct"].includes(t.kind))return;
+ if(!confirm("Svuotare soltanto la tua visualizzazione di questa chat? I messaggi degli altri utenti non verranno cancellati."))return;
+ obChatMutating=true;
+ try{
+  const {error}=await sb.rpc("ob_chat_clear_personal",{p_kind:t.kind,p_recipient:t.recipientId||null});if(error)throw error;
+  if(t===obChatTarget){obChatResetHistory();await obChatLoad();obChatError("La tua chat è stata svuotata.");}
+ }catch(e){obChatError(e.message||"Svuotamento non riuscito.");}finally{obChatMutating=false;}
+}
+function obChatMenus(which=null){
+ const open=which==="attach"&&$("obChatAttachmentChoices").classList.contains("hidden");
+ toggle("obChatAttachmentChoices",open);$("obChatAttach").setAttribute("aria-expanded",String(open));
+}
+function obChatClearAttachment(){
+ obChatAttachment=null;for(const id of ["obChatCameraFile","obChatGalleryFile","obChatDocumentFile","obChatVideoFile"])$(id).value="";
+ $("obChatAttachmentName").textContent="";toggle("obChatAttachmentPreview",false);
+}
+function obChatResetComposer(){obChatMenus();obChatClearAttachment();obChatClearReply();$("obChatBody").value="";}
+function obChatChooseAttachment(file){
+ if(!file||obChatSending)return;
+ if(!OB_CHAT_ATTACH_TYPES[file.type]||file.size<1||file.size>20971520){obChatError("Allegato non valido: foto, video o PDF fino a 20 MB.");return;}
+ obChatAttachment=file;$("obChatAttachmentName").textContent=file.name.slice(0,200)+" · "+(file.size/1048576).toFixed(1)+" MB";toggle("obChatAttachmentPreview",true);obChatError("");
+}
+async function obChatRenderAttachment(div,m){
+ const {data,error}=await sb.storage.from(OB_CHAT_ATTACH_BUCKET).createSignedUrl(m.attachment_path,300);
+ if(error||!data?.signedUrl){obChatText(div,"small","Allegato non disponibile");return;}
+ const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener noreferrer";a.className="ob-chat-attachment-link";
+ if(/\.(jpg|png|webp)$/i.test(m.attachment_path)){const img=document.createElement("img");img.src=data.signedUrl;img.alt=m.attachment_name||"Fotografia";img.loading="lazy";img.className="ob-chat-attachment-image";a.append(img);}
+ else a.textContent=(/\.(mp4|mov|webm)$/i.test(m.attachment_path)?"🎬 ":/\.pdf$/i.test(m.attachment_path)?"📄 ":"🖼 ")+(m.attachment_name||"Apri allegato");
+ div.append(a);
+}
+function obChatText(parent,tag,value){if(value===null||value===undefined||value==="")return;const el=document.createElement(tag);el.textContent=String(value);parent.append(el);return el;}
+function obChatAction(parent,label,fn){const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=label;b.addEventListener("click",fn);parent.append(b);}
+async function obChatRenderPublication(div,m,t,identities){
+ const event=m.publication_kind==="event";
+ obChatText(div,"strong",event?"📅 EVENTO / MOSTRA SCAMBIO":"📢 ANNUNCIO · "+String(m.announcement_type||"").toUpperCase());
+ obChatText(div,"h4",event?m.publication_title:[m.species_label,m.variety_label].filter(Boolean).join(" — "));
+ obChatText(div,"p",m.locality);
+ if(event&&m.event_date){
+  const today=new Date(),localToday=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+  obChatText(div,"p",m.event_date.split("-").reverse().join("/")+(m.event_date<localToday?" · Evento trascorso":""));
+ }
+ if(!event&&m.price_eur!==null)obChatText(div,"p",Number(m.price_eur).toLocaleString("it-IT",{style:"currency",currency:"EUR"}));
+ if(event&&m.event_contact)obChatText(div,"p","Contatto: "+m.event_contact);
+ if(event&&m.event_link){try{const u=new URL(m.event_link);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Informazioni evento";div.append(a);}}catch(_){}}
+ const paths=Array.isArray(m.image_paths)?m.image_paths:[];
+ if(paths.length){const {data:urls}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).createSignedUrls(paths,300);
+  for(const item of urls||[]){if(!item.signedUrl)continue;const a=document.createElement("a");a.href=item.signedUrl;a.target="_blank";a.rel="noopener noreferrer";const img=document.createElement("img");img.src=item.signedUrl;img.alt=event?"Locandina evento":"Foto annuncio";img.loading="lazy";img.width=240;img.className="ob-chat-banner";a.append(img);div.append(a);}
+ }
+ if(m.sender_id!==t.me){const name=[identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore";obChatAction(div,"✉️ Contatta in privato",()=>void obChatRoom("direct",null,null,m.sender_id,name));}
+ else{obChatAction(div,"Modifica",()=>obChatOpenPost(m));obChatAction(div,"Rimuovi",()=>void obChatRemovePost(m));}
+}
+function obChatClosePost(){
+ obChatEditing=null;obChatPostFromMenu=false;const form=$("obChatPostForm");if(form){
+  form.reset();toggle("obChatPostForm",false);toggle("obChatConversationHeading",true);toggle("obChatPublicTools",obChatTarget?.kind==="general");toggle("obChatMessages",true);toggle("obChatSendForm",true);toggle("obChatAttachmentPreview",!!obChatAttachment);
+ }
+}
+function obChatCancelPublication(){
+ if(obChatPosting)return;
+ if(obChatPostFromMenu)obChatShowMenu();else obChatClosePost();
+}
+async function obChatStartPublication(kind){
+ if(obChatPosting||obChatSending||!["announcement","event"].includes(kind))return;
+ const me=await utenteCorrente();
+ obChatClosePost();obChatResetComposer();obChatLoadSeq++;
+ obChatTarget={kind:"general",groupCode:null,taxonId:null,recipientId:null,me:me.id};
+ $("obChatTitle").textContent="Chat generale";$("obChatFilter").value="";$("obChatMessages").replaceChildren();
+ toggle("obChatMenu",false);toggle("obChatRooms",false);toggle("obChatConversation",true);toggle("obChatAttach",true);
+ obChatOpenPost(null,kind,true);
+}
+function obChatPostKindChanged(){
+ const event=$("obChatPostKind").value==="event";
+ toggle("obChatAnnouncementFields",!event);toggle("obChatEventFields",event);
+ for(const id of ["obChatAnnType","obChatSpecies","obChatVariety","obChatPrice"])$(id).disabled=event;
+ for(const id of ["obChatEventTitle","obChatEventDate","obChatEventContact","obChatEventLink"])$(id).disabled=!event;
+ $("obChatSpecies").required=!event;$("obChatEventTitle").required=event;$("obChatEventDate").required=event;
+ $("obChatImages").multiple=!event;$("obChatImagesLabel").textContent=event?"Locandina (max 5 MB)":"Fotografie (max 3, 5 MB ciascuna)";
+}
+function obChatOpenPost(m=null,kind="announcement",fromMenu=false){
+ if(obChatTarget?.kind!=="general"||obChatPosting)return;
+ obChatMenus();$("obChatPostForm").reset();obChatEditing=m;obChatPostFromMenu=fromMenu;
+ $("obChatPostHeading").textContent=m?"Modifica pubblicazione":kind==="event"?"Pubblica evento / mostra scambio":"Pubblica annuncio";$("obChatPublish").textContent=m?"Salva modifiche":"Pubblica";
+ $("obChatPostKind").value=m?.publication_kind||kind;$("obChatPostKind").disabled=!!m||fromMenu;
+ const fields={obChatAnnType:"announcement_type",obChatSpecies:"species_label",obChatVariety:"variety_label",obChatPrice:"price_eur",obChatEventTitle:"publication_title",obChatEventDate:"event_date",obChatEventContact:"event_contact",obChatEventLink:"event_link",obChatLocality:"locality",obChatPostBody:"body"};
+ for(const [id,key] of Object.entries(fields))if(m?.[key]!=null)$(id).value=m[key];
+ const count=m?.image_paths?.length||0;
+ $("obChatExistingMedia").textContent=count?count+" immagini già presenti. Scegli nuovi file per sostituirle.":"";
+ toggle("obChatRemoveMediaLabel",count>0);obChatPostKindChanged();
+ obChatResetHistory();toggle("obChatPostForm",true);toggle("obChatConversationHeading",false);toggle("obChatPublicTools",false);toggle("obChatMessages",false);toggle("obChatPersonActions",false);toggle("obChatAttachmentPreview",false);toggle("obChatSendForm",false);obChatError("");$("obChatPostForm").scrollIntoView({block:"start"});
+}
+async function obChatRemovePost(m){
+ if(obChatPosting||obChatTarget?.kind!=="general"||m.sender_id!==obChatTarget.me||!confirm("Rimuovere questa pubblicazione?"))return;
+ const {data,error}=await sb.from("ob_chat_messages").delete().eq("id",m.id).eq("sender_id",m.sender_id).select("id");
+ if(error||!data?.length){obChatError(error?.message||"Pubblicazione non rimossa.");return;}
+ if(m.image_paths?.length){const {error:mediaError}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(m.image_paths);if(mediaError){await obChatLoad();obChatError("Pubblicazione rimossa; pulizia immagini non riuscita.");return;}}
+ await obChatLoad();
+}
+async function obChatSavePost(e){
+ e.preventDefault();if(obChatPosting||obChatTarget?.kind!=="general")return;
+ const t=obChatTarget,editing=obChatEditing,event=$("obChatPostKind").value==="event",val=id=>$(id).value.trim(),files=Array.from($("obChatImages").files||[]),uploaded=[];
+ const record={publication_kind:event?"event":"announcement",body:val("obChatPostBody"),locality:val("obChatLocality"),announcement_type:event?null:val("obChatAnnType"),species_label:event?null:val("obChatSpecies"),variety_label:event?null:val("obChatVariety")||null,price_eur:event||!val("obChatPrice")?null:Number(val("obChatPrice")),publication_title:event?val("obChatEventTitle"):null,event_date:event?val("obChatEventDate"):null,event_contact:event?val("obChatEventContact")||null:null,event_link:event?val("obChatEventLink")||null:null,image_paths:[]};
+ if(!record.body||!record.locality||(!event&&!record.species_label)||(event&&(!record.publication_title||!record.event_date))){obChatError("Completa i campi obbligatori.");return;}
+ if(record.event_link&&!/^https?:\/\//i.test(record.event_link)){obChatError("Inserisci un link http o https.");return;}
+ const extensions={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+ if(files.length>(event?1:3)||files.some(f=>!extensions[f.type]||f.size>5242880||!f.size)){obChatError("Usa immagini JPG, PNG o WebP fino a 5 MB ciascuna.");return;}
+ obChatPosting=true;$("obChatPublish").disabled=true;
+ let saved=false;
+ try{
+  for(const f of files){const path=t.me+"/"+crypto.randomUUID()+"."+extensions[f.type];const {error}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;uploaded.push(path);}
+  record.image_paths=files.length?uploaded:($("obChatRemoveMedia").checked?[]:editing?.image_paths||[]);
+  const q=editing?sb.from("ob_chat_messages").update(record).eq("id",editing.id).eq("sender_id",t.me):sb.from("ob_chat_messages").insert({...record,sender_id:t.me,room_kind:"general"});
+  const {data,error}=await q.select("id").single();if(error||!data)throw error||new Error("Pubblicazione non salvata.");
+  saved=true;
+  const old=(editing?.image_paths||[]).filter(p=>!record.image_paths.includes(p));let cleanupWarning=false;
+  if(old.length){const {error:cleanupError}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(old);cleanupWarning=!!cleanupError;}
+  if(obChatTarget===t){obChatClosePost();$("obChatFilter").value="";await obChatLoad();obChatError(cleanupWarning?"Pubblicazione salvata; pulizia immagini precedenti non riuscita.":"");}
+ }catch(err){if(!saved&&uploaded.length)await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(uploaded);obChatError(saved?"Pubblicazione salvata; aggiornamento schermata non riuscito.":err.message||"Impossibile pubblicare.");}
+ finally{obChatPosting=false;$("obChatPublish").disabled=false;}
 }
 async function obChatChoose(kind){
  obChatError("");
@@ -3841,6 +4087,7 @@ async function obChatChoose(kind){
    return obChatRoom("direct",null,null,data.admin_user_id,"Supporto OrniAlleva");
   }
   if(kind==="general")return obChatRoom("general",null,null,null,"Chat generale");
+  if(kind==="announcement"||kind==="event")return await obChatStartPublication(kind);
   const rooms=$("obChatRooms");rooms.replaceChildren();toggle("obChatMenu",false);toggle("obChatRooms",true);
   const add=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",fn);rooms.append(b);};
   add("← Torna alle chat",obChatShowMenu);
@@ -3855,7 +4102,7 @@ async function obChatChoose(kind){
    search.addEventListener("input",render);render();
   }else if(kind==="direct"){
    const me=await utenteCorrente();
-   const {data,error}=await sb.from("ob_chat_messages").select("sender_id,recipient_id,body,created_at").eq("room_kind","direct").is("deleted_at",null).order("created_at",{ascending:false}).limit(150);
+   const {data,error}=await sb.from("ob_chat_visible_messages").select("sender_id,recipient_id,body,created_at").eq("room_kind","direct").is("deleted_at",null).order("created_at",{ascending:false}).limit(150);
    if(error)throw error;
    const recent=new Map();
    for(const m of data||[]){
@@ -3905,25 +4152,51 @@ async function obChatAgendaPerson(){
  $("obAgendaSpecie").value=obChatSelectedProfile?.specie||"";
 }
 function obChatInit(){
+ $("obChatHistoryMenu").addEventListener("click",()=>{const show=$("obChatHistoryActions").classList.contains("hidden");toggle("obChatHistoryActions",show);$("obChatHistoryMenu").setAttribute("aria-expanded",String(show));});
+ $("obChatFind").addEventListener("click",()=>{toggle("obChatHistoryActions",false);$("obChatHistoryMenu").setAttribute("aria-expanded","false");toggle("obChatSearchPanel",true);$("obChatSearch").focus();});
+ const search=()=>{obChatSearchValue=$("obChatSearch").value.trim();obChatLoad().catch(e=>obChatError(e.message));};
+ $("obChatSearchGo").addEventListener("click",search);$("obChatSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();search();}});
+ $("obChatSearchClose").addEventListener("click",()=>{obChatSearchValue="";$("obChatSearch").value="";toggle("obChatSearchPanel",false);obChatLoad().catch(e=>obChatError(e.message));});
+ $("obChatMediaFilter").addEventListener("click",()=>{obChatMediaOnly=true;toggle("obChatMediaStatus",true);toggle("obChatHistoryActions",false);$("obChatHistoryMenu").setAttribute("aria-expanded","false");obChatLoad().catch(e=>obChatError(e.message));});
+ $("obChatMediaClose").addEventListener("click",()=>{obChatMediaOnly=false;toggle("obChatMediaStatus",false);obChatLoad().catch(e=>obChatError(e.message));});
+ $("obChatClearMine").addEventListener("click",obChatClearPersonal);
+ $("obChatCloseActions").addEventListener("click",obChatCloseMessageActions);
+ $("obChatHide").addEventListener("click",()=>void obChatRemoveMessage(false));$("obChatDelete").addEventListener("click",()=>void obChatRemoveMessage(true));
+ $("obChatCopy").addEventListener("click",async()=>{if(!obChatSelectedMessage)return;try{await navigator.clipboard.writeText(obChatSelectedMessage.body||obChatSelectedMessage.attachment_name||"");obChatCloseMessageActions();}catch(e){obChatError("Copia non disponibile.");}});
+ $("obChatReply").addEventListener("click",()=>{if(!obChatSelectedMessage)return;obChatReplyValue=(obChatSelectedMessage.body||obChatSelectedMessage.attachment_name||"Messaggio").slice(0,200);$("obChatReplyText").textContent="Rispondi a: "+obChatReplyValue;toggle("obChatReplyPreview",true);obChatCloseMessageActions();$("obChatBody").focus();});
+ $("obChatCancelReply").addEventListener("click",obChatClearReply);
+ $("obChatAttach")?.addEventListener("click",()=>{if(!obChatSending)obChatMenus("attach");});
+ $("obChatAttachmentChoices")?.addEventListener("click",e=>{const b=e.target.closest("[data-ob-chat-file]");if(!b||obChatSending)return;const id={camera:"obChatCameraFile",gallery:"obChatGalleryFile",document:"obChatDocumentFile",video:"obChatVideoFile"}[b.dataset.obChatFile];obChatMenus();if(id){$(id).value="";$(id).click();}});
+ for(const id of ["obChatCameraFile","obChatGalleryFile","obChatDocumentFile","obChatVideoFile"])$(id).addEventListener("change",()=>obChatChooseAttachment($(id).files?.[0]));
+ $("obChatClearAttachment")?.addEventListener("click",()=>{if(!obChatSending)obChatClearAttachment();});
+ $("obChatPostKind")?.addEventListener("change",obChatPostKindChanged);
+ $("obChatCancelPost")?.addEventListener("click",obChatCancelPublication);
+ $("obChatPostForm")?.addEventListener("submit",obChatSavePost);
+ $("obChatFilter")?.addEventListener("change",()=>obChatLoad().catch(e=>obChatError(e.message)));
  $("btnObChat")?.addEventListener("click",obChatOpen);
  $("obChatMessages")?.addEventListener("click",e=>{const b=e.target.closest("[data-ob-chat-person]");if(b)obChatSelectPerson(b.dataset.obChatPerson);});
  $("obChatPersonPrivate")?.addEventListener("click",()=>{if(obChatSelectedPerson)void obChatRoom("direct",null,null,obChatSelectedPerson,"Chat privata");toggle("obChatPersonActions",false);});
  $("obChatPersonAgenda")?.addEventListener("click",obChatAgendaPerson);
  $("obChatPersonCancel")?.addEventListener("click",()=>toggle("obChatPersonActions",false));
- $("obChatBack")?.addEventListener("click",()=>{if(obChatTarget||!$("obChatRooms").classList.contains("hidden"))obChatShowMenu();else apriPagina("home");});
+ $("obChatBack")?.addEventListener("click",()=>{if(obChatPosting||obChatSending)return;if(!$("obChatPostForm").classList.contains("hidden")){obChatCancelPublication();return;}if(obChatTarget||!$("obChatRooms").classList.contains("hidden"))obChatShowMenu();else apriPagina("home");});
  $("obChatMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-ob-chat-kind]");if(b)void obChatChoose(b.dataset.obChatKind);});
  $("obChatSendForm")?.addEventListener("submit",async e=>{
-  e.preventDefault();if(!obChatTarget)return;
-  const body=$("obChatBody").value.trim();if(!body)return;
-  const t=obChatTarget,record={sender_id:t.me,room_kind:t.kind,body};
+  e.preventDefault();if(!obChatTarget||obChatSending)return;
+  const t=obChatTarget,file=obChatAttachment,body=$("obChatBody").value.trim();if(!body&&!file)return;
+  if(file&&!["general","direct"].includes(t.kind))return;
+  const content=body||(file.name.slice(0,200)||"Allegato");const record={sender_id:t.me,room_kind:t.kind,body:obChatReplyValue?("↪ "+obChatReplyValue+"\n\n"+content).slice(0,4000):content};
   if(t.kind==="group")record.group_code=t.groupCode;
   if(t.kind==="species")record.taxon_id=t.taxonId;
   if(t.kind==="direct")record.recipient_id=t.recipientId;
-  const {error}=await sb.from("ob_chat_messages").insert(record);
-  if(error){obChatError(error.message);return;}
-  $("obChatBody").value="";obChatError("");await obChatLoad();
+  let uploaded=null,saved=false;obChatSending=true;$("obChatSend").disabled=true;
+  try{
+   if(file){const path=t.me+"/"+crypto.randomUUID()+"."+OB_CHAT_ATTACH_TYPES[file.type];const {error}=await sb.storage.from(OB_CHAT_ATTACH_BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;uploaded=path;record.attachment_path=path;record.attachment_name=file.name.slice(0,200)||"Allegato";}
+   const {error}=await sb.from("ob_chat_messages").insert(record);if(error)throw error;saved=true;
+   if(t===obChatTarget){obChatResetComposer();$("obChatFilter").value="";obChatError("");await obChatLoad();$("obChatMessages").scrollTop=$("obChatMessages").scrollHeight;}
+  }catch(err){if(!saved&&uploaded)await sb.storage.from(OB_CHAT_ATTACH_BUCKET).remove([uploaded]);if(t===obChatTarget)obChatError(saved?"Messaggio inviato; aggiornamento schermata non riuscito.":err.message||"Invio non riuscito.");}
+  finally{obChatSending=false;$("obChatSend").disabled=false;}
  });
- obChatRefreshTimer=setInterval(()=>{if(obChatTarget&&!$("obChat")?.classList.contains("hidden"))obChatLoad().catch(e=>obChatError(e.message));},12000);
+ obChatRefreshTimer=setInterval(()=>{if(obChatTarget&&!obChatPosting&&!obChatSending&&!obChatMutating&&!obChatSelectedMessage&&$("obChatPostForm")?.classList.contains("hidden")&&!$("obChat")?.classList.contains("hidden"))obChatLoad().catch(e=>obChatError(e.message));},12000);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",obChatInit,{once:true});else obChatInit();
 
@@ -3963,6 +4236,7 @@ async function apriPagina(nome,opzioni={}){
   pagina.style.display="block";
   salvaStatoNavigazione(nome);
   if(window.obV436SyncResponsiveHome)window.obV436SyncResponsiveHome(nome);
+  if(nome==="home")window.obV2633UpdatePhase?.();
   // Riporta sempre la nuova pagina all'inizio: evita schermate apparentemente bianche
   // quando si arriva da una Home molto lunga o da una stampa/report.
   const destinazioneScroll=Number(opzioni.scroll||0);
@@ -5591,7 +5865,7 @@ async function modificaSoggetto(id){
     $("s_sesso").value=s.sesso||"";
     $("s_padre").value=s.padre||"";
     $("s_madre").value=s.madre||"";
-    $("s_gabbia").value=obGabbiaDisplay(s.gabbia||"");
+    $("s_gabbia").value=String(s.gabbia||"").trim()==="-"?"":String(s.gabbia||"").trim();
     $("s_stato").value=obV435StatoSoggetto(s.stato||"In allevamento");
     $("s_note").value=s.note||"";
 
@@ -5719,23 +5993,26 @@ function obPairRefMatches(ref,x){
   if(m)return norm(m[1])===n&&(!m[2]||!y||norm(m[2])===y)&&(!m[3]||!rna||norm(m[3])===rna);
   return false;
 }
-function obPairResolveRef(ref){return obPairSubjectsCache.find(x=>obPairRefMatches(ref,x))||null;}
+function obPairResolveRef(ref){const matches=obPairSubjectsCache.filter(x=>obPairRefMatches(ref,x));return matches.length===1?matches[0]:null;}
 function obPairResolveFields(prefix){
   const numero=valore(`c_${prefix}_anellino`),anno=obNormalizzaAnno(valore(`c_${prefix}_anno`)),rna=valore(`c_${prefix}_rna`);
   if(!numero&&!anno&&!rna)return null;
   return obPairSubjectsCache.find(x=>(!numero||obNorm(x.numero)===obNorm(numero))&&(!anno||obAnnoUguale(x.anno,anno))&&(!rna||obNorm(x.rna)===obNorm(rna)))||null;
 }
 function obPairParents(x){return x?[obPairResolveRef(x.padre),obPairResolveRef(x.madre)]:[null,null];}
-function obPairKinship(a,b,memo=new Map(),stack=new Set()){
+function obPairGeneration(x,cache=new Map(),path=new Set()){
+  if(!x)return -1;const id=String(x.id||[x.numero,x.anno,x.rna].join('/'));if(cache.has(id))return cache.get(id);if(path.has(id))throw new Error('Ciclo nella genealogia');path.add(id);const [p,m]=obPairParents(x);const depth=1+Math.max(obPairGeneration(p,cache,path),obPairGeneration(m,cache,path));path.delete(id);cache.set(id,depth);return depth;
+}
+function obPairKinship(a,b,memo=new Map(),stack=new Set(),generations=new Map()){
   if(!a||!b)return 0;
   const aid=String(a.id||`${a.numero}/${a.anno}/${a.rna}`),bid=String(b.id||`${b.numero}/${b.anno}/${b.rna}`);
   const key=aid<bid?aid+'|'+bid:bid+'|'+aid;if(memo.has(key))return memo.get(key);if(stack.has(key))return 0;stack.add(key);
   let v=0;
-  if(aid===bid){const [p,m]=obPairParents(a);v=.5*(1+(p&&m?obPairKinship(p,m,memo,stack):0));}
+  if(aid===bid){const [p,m]=obPairParents(a);v=.5*(1+(p&&m?obPairKinship(p,m,memo,stack,generations):0));}
   else{
-    let [ap,am]=obPairParents(a),[bp,bm]=obPairParents(b);
-    if(ap||am)v=.5*((ap?obPairKinship(ap,b,memo,stack):0)+(am?obPairKinship(am,b,memo,stack):0));
-    else if(bp||bm)v=.5*((bp?obPairKinship(a,bp,memo,stack):0)+(bm?obPairKinship(a,bm,memo,stack):0));
+    const [ap,am]=obPairParents(a),[bp,bm]=obPairParents(b),ga=obPairGeneration(a,generations),gb=obPairGeneration(b,generations);
+    if((ap||am)&&ga>=gb)v=.5*((ap?obPairKinship(ap,b,memo,stack,generations):0)+(am?obPairKinship(am,b,memo,stack,generations):0));
+    else if(bp||bm)v=.5*((bp?obPairKinship(a,bp,memo,stack,generations):0)+(bm?obPairKinship(a,bm,memo,stack,generations):0));
     else v=0;
   }
   stack.delete(key);memo.set(key,v);return v;
@@ -5750,8 +6027,11 @@ function obPairRelation(a,b){
   const [ap,am]=obPairParents(a),[bp,bm]=obPairParents(b);
   if([ap,am].some(x=>String(x?.id||'')===bid)||[bp,bm].some(x=>String(x?.id||'')===aid))return 'Genitore × Figlio';
   const pa=[ap,am].filter(Boolean),pb=[bp,bm].filter(Boolean),shared=pa.filter(x=>pb.some(y=>String(x.id)===String(y.id))).length;
-  if(shared===2)return 'Fratello × Sorella';if(shared===1)return 'Fratellastri';
-  const A=obPairAncestorDepths(a),B=obPairAncestorDepths(b);let best=null;
+  if(shared===2){const sa=String(a.sesso||'').toLowerCase(),sb=String(b.sesso||'').toLowerCase();return sa.startsWith('m')&&sb.startsWith('m')?'Fratelli':sa.startsWith('f')&&sb.startsWith('f')?'Sorelle':'Fratello × Sorella';}
+  if(shared===1)return pa.length===2&&pb.length===2?'Fratellastri':'Un genitore in comune (possibili fratellastri)';
+  const A=obPairAncestorDepths(a),B=obPairAncestorDepths(b),direct=A.get(bid)?.d||B.get(aid)?.d||0;
+  if(direct===2)return 'Nonno/Nonna × Nipote';if(direct>2)return 'Ascendente × Discendente ('+direct+' generazioni)';
+  let best=null;
   A.forEach((va,id)=>{const vb=B.get(id);if(vb&&va.d>0&&vb.d>0){const score=va.d+vb.d;if(!best||score<best.score)best={score,da:va.d,db:vb.d};}});
   if(best){if((best.da===1&&best.db===2)||(best.da===2&&best.db===1))return 'Zio/Zia × Nipote';if(best.da===2&&best.db===2)return 'Primi cugini';return 'Parentela genealogica rilevata';}
   return 'Nessuna parentela rilevata';
@@ -11718,6 +11998,34 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Kakariki fronte rossa","mutation":"Chiaro a Occhi Scuri","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (pp.10–11: pezzato dominante, recessivo e combinazione Gele zwartoog)","note":"Solo combinazione identificata di Pezzato dominante e Pezzato recessivo su base verde. Occorrono entrambi i genotipi. Genitori doppi eterozigoti esclusi: non si presume indipendenza dei loci o un tasso di ricombinazione. La quantità e la distribuzione del bianco/giallo non sono previste. Selezionare per entrambi i genitori la stessa linea documentata e genotipi certi. Percentuali teoriche al concepimento.","excludedParentTraits":["cinnamon","cannella","fallow","ino","turchese","turquoise","mottle","spangle","edged"],"lineages":[{"id":"double_pied","label":"DEC da due pezzature identificate","inheritance":"A2R","firstTrait":"Pezzato dominante","secondTrait":"Pezzato recessivo","combinedPhenotype":"Chiaro a occhi scuri (DEC)"}]},
+  {"species":"Parrocchetto monaco","mutation":"Grigio Dominante","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.quakerparakeets.net/genetic-basics-1 (Co-dominant: European Grey Green versus recessive US Grey Green)","note":"Solo linea europea di Grigio a dominanza incompleta identificata. Esclusa la linea americana recessiva. Il risultato indica la dose del fattore; colore di fondo e combinazioni con altre mutazioni non sono calcolati. Selezionare per entrambi i genitori la stessa linea documentata e genotipi certi. Percentuali teoriche al concepimento.","excludedParentTraits":["recessivo","recessive","american","americano","us grey"],"lineages":[{"id":"european_grey","label":"Grigio europeo a dominanza incompleta identificato","inheritance":"ID"}]},
+
+  {"species":"Ondulato di colore","mutation":"Lacewing","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.euronet.nl/users/hnl/lacewing.htm (Inte Onsman, MUTAVI: prove di allevamento e ricombinanti)","note":"Solo linea Cannella-Ino identificata e fase nota. I due fattori sono sul cromosoma Z: maschi doppi eterozigoti esclusi perché richiedono un tasso di ricombinazione accertato. Nessuna equivalenza automatica con altre linee chiamate Lacewing; colore di fondo escluso. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["brownwing","brown wing","corpo chiaro","clearbody","opalino","opaline"],"lineages":[{"id":"cinnamon_ino","label":"Lacewing da Cannella-Ino identificato","inheritance":"ZBA","locusNames":["Cannella","Ino"],"haplotypeNames":{"BA":"Ancestrale","bA":"Cannella","Ba":"Ino","ba":"Lacewing (Cannella-Ino)"}}]},
+  {"species":"Diamante di Gould","mutation":"Bruno","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf (p.15 Cinnamon; pp.20–21)","note":"Solo Cinnamon legato al sesso identificato. Bruno DH e altre linee brune non sono sinonimi accertati. Il calcolo riguarda il solo fattore Cinnamon; colori di testa e petto esclusi. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["bruno dh","brown dh","ino","pastello","pastel"],"lineages":[{"id":"cinnamon","label":"Bruno / Cinnamon identificato","inheritance":"SLR"}]},
+  {"species":"Tortora diamantina","mutation":"Isabella","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf (pp.5–7: nomenclatura Topaas / Agaat / Isabel e trasmissione recessiva)","note":"Solo linea Topaas/Topazio identificata, denominata anche Agata o Isabel nella nomenclatura storica. Altre linee chiamate Isabella e combinazioni con Bruno escluse. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["bruno","brown","pastello","pastel","satinet"],"lineages":[{"id":"topaz","label":"Topazio (già Agata / Isabel) identificato","inheritance":"AR"}]},
+  {"species":"Diamante Mandarino","mutation":"Argento Dominante","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.zebrafinch.com/NewZebra/Pastel.html (Dominant Silver, nomenclatura e fenotipo)","note":"Solo Diluito dominante identificato su base grigia. Incroci fra ancestrali oppure eterozigote certo × ancestrale, in entrambi i versi. Due mutati e genitori omozigoti esclusi: il calcolo non presume vitalità o riconoscibilità del doppio fattore. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["bruno","fawn","cinnamon","recessivo","recessive","dorso chiaro","lightback"],"lineages":[{"id":"dominant_silver","label":"Argento dominante su base grigia","inheritance":"AD","supportedCrosses":[["aa","aa"],["Aa","aa"],["aa","Aa"]]}]},
+  {"species":"Diamante Mandarino","mutation":"Crema Dominante","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.zebrafinch.com/NewZebra/Cream.html (Dominant Cream = Dominant Dilute Fawn)","note":"Diluito dominante autosomico + Bruno recessivo legato al sesso: entrambi i genotipi devono essere certi. Per il fattore dominante, consentiti solo ancestrale × ancestrale oppure eterozigote × ancestrale e reciproco; due mutati e omozigoti esclusi. La tonalità finale e la sopravvivenza non sono previste. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["recessivo","recessive","dorso chiaro","lightback","mascherato","cfw"],"lineages":[{"id":"dominant_fawn","label":"Crema da Diluito dominante + Bruno","inheritance":"ASR","autosomalInheritance":"AD","autosomalSupportedCrosses":[["aa","aa"],["Aa","aa"],["aa","Aa"]],"autosomalTrait":"Argento dominante","sexLinkedTrait":"Bruno","combinedPhenotype":"Crema dominante"}]},
+  {"species":"Ondulato di colore","mutation":"Fulvo","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.ornitho-mutations.bestofbreeds.com/gen1.pdf (Didier Mervilde, p.1: German e English Fallow distinti, autosomici recessivi)","note":"Solo Fulvo riconosciuto come Fallow tedesco o inglese. La voce coincide con le linee già documentate sotto Fallow, non è una nuova mutazione biologica. Incroci fra linee o altri alleli dello stesso locus esclusi. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["ino","lacewing","cannella","cinnamon","opalino","opaline"],"lineages":[{"id":"german","label":"Fulvo / Fallow tedesco identificato","inheritance":"AR"},{"id":"english","label":"Fulvo / Fallow inglese identificato","inheritance":"AR"}]},
+
+  {"species":"Agapornis fischeri","mutation":"Ala Grigia","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf (p.7, SL dominant greywing)","note":"Solo SL dominant greywing identificato. Esclusi Edged e Dominant Yellow. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["dominant edged","dominant yellow","edged dominante"],"lineages":[{"id":"sl_greywing","label":"Ala Grigia dominante legata al sesso","inheritance":"SLID"}]},
+  {"species":"Forpus coelestis","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/forpus-coelestis-2008-2024.pdf (pp.4–5)","note":"Solo Dun Fallow identificato. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","bronze fallow","pale fallow"],"lineages":[{"id":"dun","label":"Dun Fallow","inheritance":"AR"}]},
+  {"species":"Forpus coelestis","mutation":"Pezzato","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/forpus-coelestis-2008-2024.pdf (pp.4–6,47–48)","note":"La distribuzione e la quantità delle pezzature non sono prevedibili. Nessuna deduzione della dose dal piumaggio. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["mottle","progressivo"],"lineages":[{"id":"recessive","label":"Pezzato recessivo","inheritance":"AR"},{"id":"dominant","label":"Pezzato dominante","inheritance":"AD"}]},
+  {"species":"Nymphicus hollandicus","mutation":"Argento Bordato","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf (p.8; dominant edged = dominant silver)","note":"Solo Dominant Edged identificato. Edged dilute/Marbled recessivo escluso: non è un sinonimo. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["edged dilute","marbled","argento recessivo","recessive silver"],"lineages":[{"id":"dominant_edged","label":"Dominant Edged / Argento dominante","inheritance":"ID"}]},
+  {"species":"Nymphicus hollandicus","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf (p.8; Bronze Fallow allele recessivo a-locus)","note":"Solo Bronze Fallow identificato. Le altre denominazioni Fallow e Silver restano escluse. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","ashen","dun","pale fallow","argento"],"lineages":[{"id":"bronze","label":"Bronze Fallow","inheritance":"AR"}]},
+  {"species":"Ondulato di colore","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.ornitho-mutations.bestofbreeds.com/gen1.pdf (p.1, Didier Mervilde, English and German Fallow loci)","note":"Le linee inglese e tedesca sono distinte: incroci tra le due linee e altri alleli dello stesso locus esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","lacewing","cannella","cinnamon"],"lineages":[{"id":"german","label":"Fallow tedesco / Bronze","inheritance":"AR"},{"id":"english","label":"Fallow inglese","inheritance":"AR"}]},
+  {"species":"Diamante di Gould","mutation":"Dorso Giallo","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf (pp.13–14,20–21)","note":"Solo dose del Pastello europeo sul cromosoma Z. Il dorso giallo da solo non identifica la mutazione: Giallo Australiano, effetti di petto e testa e tonalità finale esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["australian yellow","giallo australiano","blu","blue","petto bianco","white breast"],"lineages":[{"id":"pastel","label":"Pastello europeo identificato","inheritance":"SLID"}]},
+  {"species":"Neophema elegans","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (p.11, occurrence explicitly lists Elegantparkiet)","note":"Tre linee distinte documentate nella specie. Nessun incrocio fra linee o altri alleli. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","pastel","pastello","cinnamon"],"lineages":[{"id":"bronze","label":"Bronze Fallow","inheritance":"AR"},{"id":"pale","label":"Pale Fallow","inheritance":"AR"},{"id":"dun","label":"Dun Fallow","inheritance":"AR"}]},
+  {"species":"Neophema pulchella","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (p.11, occurrence explicitly lists Turquoisineparkiet)","note":"Solo Bronze e Pale Fallow identificati. Dun Fallow e incroci fra linee esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","pastel","pastello","cinnamon","dun"],"lineages":[{"id":"bronze","label":"Bronze Fallow","inheritance":"AR"},{"id":"pale","label":"Pale Fallow","inheritance":"AR"}]},
+  {"species":"Neophema splendida","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Spendidparkiet-2015-2023.pdf (pp.14–16, species occurrence)","note":"Tre linee distinte documentate nella specie. Nessun incrocio fra linee o altri alleli. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","pastel","pastello","cinnamon"],"lineages":[{"id":"bronze","label":"Bronze Fallow","inheritance":"AR"},{"id":"pale","label":"Pale Fallow","inheritance":"AR"},{"id":"dun","label":"Dun Fallow","inheritance":"AR"}]},
+  {"species":"Neopsephotus bourkii","mutation":"Fallow","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf (pp.9–10,16–19)","note":"Solo Bronze e Pale Fallow identificati. Dun Fallow e incroci fra linee esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["ino","pastel","pastello","cinnamon","dun"],"lineages":[{"id":"bronze","label":"Bronze Fallow","inheritance":"AR"},{"id":"pale","label":"Pale Fallow","inheritance":"AR"}]},
+  {"species":"Diamante Mandarino","mutation":"Eumo","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://allevamentoeneaciccarelli.com/diamante-mandarino/grigio-eumo/ (Enea Ciccarelli: ereditarietà, accoppiamento, soggetti riprodotti)","note":"Solo Eumo europeo su base grigia. Escluso il Charcoal australiano. Percentuali al concepimento: qualità del piumaggio, capacità di volo e sopravvivenza non sono previste. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.","excludedParentTraits":["charcoal","blackface","faccia nera","bruno","cinnamon"],"lineages":[{"id":"european","label":"Eumo europeo identificato","inheritance":"AR"}]},
+
+  {"species":"Psittacula krameri","mutation":"Edged Dominante","inheritance":"SLID","source":"https://www.psittacula-world.com/EN/Mutations/P-krameri-Dom.Edged.htm","note":"Solo Edged dominante legato al sesso: maschi a singolo o doppio fattore e femmine emizigoti. Esclusi Edged recessivo, Fallow e combinazioni.","excludedParentTraits":["edged recessivo","recessive edged","fallow"],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+  {"species":"Padda","mutation":"Ino","inheritance":"LIN","source":"https://allevamentoeneaciccarelli.com/padda/ino/","note":"Ino è un nome storico ambiguo. Calcolo disponibile solo per la linea Feomelanico Agata identificata, con genotipi certi per entrambi i fattori. Mascherato e altre linee non sono equivalenti.","excludedParentTraits":["mascherato","topazio","opale","pastello"],"lineages":[{"id":"feo_agata","label":"Feomelanico Agata identificato","inheritance":"ASR","autosomalTrait":"Feomelanico","sexLinkedTrait":"Agata","combinedPhenotype":"Feomelanico Agata"}],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+  {"species":"Becco d'argento","mutation":"Pastello","inheritance":"LIN","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (pp.3–4, 8, 19)","note":"Scegliere la stessa linea documentata per entrambi i genitori, anche per gli ancestrali. Nessuna deduzione dal colore; incroci tra linee e combinazioni esclusi. La linea SL del Becco d’argento resta esclusa: indicazione incerta nella matrice della fonte.","excludedParentTraits":["bruno","agata","ino","opale","grigio","topazio"],"lineages":[{"id":"ar","label":"Pastello autosomico recessivo","inheritance":"AR"}],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+  {"species":"Becco di piombo","mutation":"Pastello","inheritance":"LIN","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (pp.3–4, 8, 19)","note":"Scegliere la stessa linea documentata per entrambi i genitori, anche per gli ancestrali. Nessuna deduzione dal colore; incroci tra linee e combinazioni esclusi.","excludedParentTraits":["bruno","agata","ino","opale","grigio","topazio"],"lineages":[{"id":"ar","label":"Pastello autosomico recessivo","inheritance":"AR"},{"id":"sl","label":"Pastello recessivo legato al sesso","inheritance":"SLR"}],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+
   {"species":"Rosella cremisi","mutation":"Cannella-Blu","inheritance":"ASR","aliases":[],"source":"https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf (Pennant / Platycercus elegans: Blue AR, Cinnamon SLR; Cinnamon Blue combination)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Blu autosomico recessivo + Cannella recessiva sul cromosoma Z. Genotipi separati obbligatori: AA/Aa/aa per Blu, ZZ/ZmZ/ZmZm o ZW/ZmW per Cannella. Loci su cromosomi distinti; esclusi Aqua, Turchese, Ino e altri fattori. Percentuali teoriche con genotipi certi, non garanzia della singola covata.","excludedParentTraits":["aqua","turchese","turquoise","ino","pastello","fallow"]},
   {"species":"Psittacula cyanocephala","mutation":"Aqua","inheritance":"AAL","aliases":["Aquamarine"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue3-em-cabeca-de-ameixa (Species-specific blue3/Aqua genotype test; non-sex-linked inheritance and hidden carriers)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo blue3/Aqua rispetto all’allele selvatico WT, con variante identificata. Esclusi blue1, blue2, blue4 e tutti gli eterozigoti composti. Percentuali teoriche con genotipi certi, non garanzia della singola covata.","excludedParentTraits":["blue1","blue2","blue4"],"alleles":["WT","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue3":"Ancestrale","blue3/blue3":"Aqua"}},
   {"species":"Parrocchetto veloce","mutation":"Misty","inheritance":"ID","aliases":["Fattore Misty"],"source":"https://az-agz-farben-genetik.jimdofree.com/schwalben-faded/ (Dirk Van den Abeele / MUTAVI, Mutation 2: co-dominance, SF/DF and feather analysis)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Misty con dose documentata, distinto da Fattore Scuro e Grigio. Solo questo fattore rispetto all’ancestrale. Percentuali teoriche con genotipi certi, non garanzia della singola covata.","excludedParentTraits":["dark factor","fattore scuro","grigio"]},
@@ -12269,7 +12577,7 @@ function v231CarrierDisplay(raw){
   return arr.length?arr.map(v222OrnithoName).join(" · "):"—";
 }
 function v232InheritanceLabel(code){
-  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica",ASR:"Fattore autosomico + fattore legato al sesso"})[code]||code||"—";
+  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica",ASR:"Fattore autosomico + fattore legato al sesso",LIN:"Linea genetica da specificare"})[code]||code||"—";
 }
 function v232StatusLabel(status){
   const map={
@@ -12292,7 +12600,8 @@ function v2310EngineSupport(rule){
   const st=String(rule?.status||"");
   if(rule?.supportedCrosses)return {code:"LIMITED",label:"Incroci limitati"};
   if(rule?.inheritance==="ZBA")return {code:"LIMITED",label:"Due fattori legati al sesso: ambito limitato"};
-  if(rule?.inheritance==="ASR")return {code:"LIMITED",label:"Blu + Cannella: genotipi separati"};
+  if(rule?.inheritance==="LIN")return {code:"LIMITED",label:"Solo linee identificate"};
+  if(rule?.inheritance==="ASR")return {code:"LIMITED",label:"Due genotipi separati"};
   if(rule?.inheritance==="AAL")return {code:"LIMITED",label:"Serie allelica: genotipi documentati"};
   if(st.includes("AMBITO_LIMITATO"))return {code:"LIMITED",label:"Solo genotipi certi, singolo carattere"};
   if(st.includes("RELAZIONE_ALLELICA")) return {code:"SAME_TRAIT_ONLY",label:"Solo stesso carattere"};
@@ -12431,7 +12740,14 @@ function v21CardellinoOptions(sex){
  return out;
 }
 function v21Options(inh, sex, rule){
-  if(inh==="ASR")return [{v:"?",t:"Stato genetico non determinabile"},...v21Options("AR",sex).filter(o=>o.v!=="?").flatMap(a=>v21Options("SLR",sex).filter(o=>o.v!=="?").map(z=>({v:a.v+";"+z.v,t:"Blu: "+a.t+" · Cannella: "+z.t+" ("+a.v+";"+z.v+")"})))];
+  if(inh==="LIN")return [{v:"?",t:"Linea o genotipo non determinati"},...(rule?.lineages||[]).filter(l=>["AR","AD","ID","SLR","SLID","ASR","ZBA","A2R"].includes(l.inheritance)).flatMap(l=>v21Options(l.inheritance,sex,l).filter(o=>o.v!=="?").map(o=>({v:l.id+"|"+o.v,t:l.label+" — "+o.t})))];
+  if(inh==="A2R")return [{v:"?",t:"Stato genetico non determinabile"},...v21Options("AD",sex).filter(o=>o.v!=="?").flatMap(a=>v21Options("AR",sex).filter(o=>o.v!=="?").map(b=>({v:a.v+";"+b.v,t:(rule?.firstTrait||"Fattore dominante")+": "+a.t+" · "+(rule?.secondTrait||"Fattore recessivo")+": "+b.t+(a.v==="Aa"&&b.v==="Aa"?" (doppio eterozigote: calcolo bloccato)":"")})))];
+  if(inh==="ASR"){
+    const mode=rule?.autosomalInheritance||"AR";
+    if(!["AR","AD"].includes(mode))return [{v:"?",t:"Modello genetico non supportato"}];
+    const autoRule={supportedCrosses:rule?.autosomalSupportedCrosses};
+    return [{v:"?",t:"Stato genetico non determinabile"},...v21Options(mode,sex,autoRule).filter(o=>o.v!=="?").flatMap(a=>v21Options("SLR",sex).filter(o=>o.v!=="?").map(z=>({v:a.v+";"+z.v,t:(rule?.autosomalTrait||"Blu")+": "+a.t+" · "+(rule?.sexLinkedTrait||"Cannella")+": "+z.t+" ("+a.v+";"+z.v+")"})))];
+  }
   if(inh==="ZAL")return v21CardellinoOptions(sex);
   if(inh==="AAL")return [{v:"?",t:"Stato genetico non determinabile"},...Object.entries(rule?.phenotypes||{}).filter(([g])=>!rule?.blockedParentGenotypes?.includes(g)).map(([v,t])=>({v,t:v+" — "+t+" (genotipo certo)"}))];
   const u={v:"?",t:"Stato genetico non determinabile"};
@@ -12559,17 +12875,43 @@ function v21AutosomalAlleles(m,f,rule){
   }
   return [...rows.values()];
 }
-// Blue is autosomal; Cinnamon lies on Z. Independent chromosome assortment.
-function v21AutosomalSexLinked(m,f){
+// Distinct chromosomes: one autosomal AR/AD factor and one recessive Z factor.
+function v21AutosomalSexLinked(m,f,rule){
   const male=String(m).split(";"),female=String(f).split(";");
   if(male.length!==2||female.length!==2)return null;
-  const blue=v21Autosomal(male[0],female[0],"AR"),cinnamon=v21SexLinked(male[1],female[1],"SLR");
-  if(!blue||!cinnamon)return null;
-  return blue.flatMap(a=>cinnamon.map(z=>{
-    const b=a.genotype==="aa",c=["Zm/Zm","ZmW"].includes(z.genotype);
-    const carriers=[];if(a.carrier==="Sì")carriers.push("Blu");if(z.carrier==="Sì")carriers.push("Cannella");
-    return {sex:z.sex,genotype:a.genotype+";"+z.genotype,phenotype:b?(c?"Cannella-Blu":"Blu"):(c?"Cannella":"Ancestrale"),carrier:carriers.join(" + ")||"No",p:a.p*z.p};
+  const mode=rule?.autosomalInheritance||"AR";
+  if(!["AR","AD"].includes(mode))return null;
+  const auto=v21Autosomal(male[0],female[0],mode,{supportedCrosses:rule?.autosomalSupportedCrosses}),linked=v21SexLinked(male[1],female[1],"SLR");
+  if(!auto||!linked)return null;
+  const an=rule?.autosomalTrait||"Blu",zn=rule?.sexLinkedTrait||"Cannella",both=rule?.combinedPhenotype||"Cannella-Blu";
+  return auto.flatMap(a=>linked.map(z=>{
+    const am=mode==="AD"?a.genotype!=="aa":a.genotype==="aa",zm=["Zm/Zm","ZmW"].includes(z.genotype);
+    const carriers=[];if(a.carrier==="Sì")carriers.push(an);if(z.carrier==="Sì")carriers.push(zn);
+    return {sex:z.sex,genotype:a.genotype+";"+z.genotype,phenotype:am?(zm?both:an):(zm?zn:"Ancestrale"),carrier:carriers.join(" + ")||"No",p:a.p*z.p};
   }));
+}
+// Two autosomal factors, AD + AR; no assortment or phase assumption for double heterozygotes.
+function v21AutosomalPair(m,f,rule){
+  const male=String(m).split(";"),female=String(f).split(";");
+  if(male.length!==2||female.length!==2)return null;
+  if([male,female].some(pair=>pair[0]==="Aa"&&pair[1]==="Aa"))return null;
+  const first=v21Autosomal(male[0],female[0],"AD"),second=v21Autosomal(male[1],female[1],"AR");
+  if(!first||!second)return null;
+  const an=rule?.firstTrait||"Fattore dominante",bn=rule?.secondTrait||"Fattore recessivo",both=rule?.combinedPhenotype||an+" + "+bn;
+  return first.flatMap(a=>second.map(b=>{
+    const am=a.genotype!=="aa",bm=b.genotype==="aa";
+    return {sex:"Maschi e femmine",genotype:a.genotype+";"+b.genotype,phenotype:am?(bm?both:an):(bm?bn:"Ancestrale"),carrier:b.carrier==="Sì"?bn:"No",p:a.p*b.p};
+  }));
+}
+function v21LineageRows(m,f,rule){
+  const male=String(m).split("|"),female=String(f).split("|");
+  if(male.length!==2||female.length!==2||male[0]!==female[0])return null;
+  const line=rule?.lineages?.find(l=>l.id===male[0]);
+  if(!line||!["AR","AD","ID","SLR","SLID","ASR","ZBA","A2R"].includes(line.inheritance))return null;
+  const mg=male[1],fg=female[1];
+  if(mg==="?"||fg==="?"||!v21Options(line.inheritance,"M",line).some(o=>o.v===mg)||!v21Options(line.inheritance,"F",line).some(o=>o.v===fg))return null;
+  const rows=line.inheritance==="A2R"?v21AutosomalPair(mg,fg,line):line.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,line):line.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,line):["SLR","SLID"].includes(line.inheritance)?v21SexLinked(mg,fg,line.inheritance):v21Autosomal(mg,fg,line.inheritance,line);
+  return rows?.map(r=>({...r,genotype:line.id+"|"+r.genotype,phenotype:line.label+": "+r.phenotype}))||null;
 }
 function v21RenderCalc(rows,rule){
   const box=document.getElementById("v21GenRisultato"); if(!box)return;
@@ -12687,7 +13029,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
       const knownParent=(value,sex)=>value!=="?"&&v21Options(r.inheritance,sex,r).some(option=>option.v===value);
       if(!knownParent(m,"M")||!knownParent(f,"F")){deny("Calcolo bloccato: genotipo dei riproduttori non determinato.");return;}
-      const rows=r.inheritance==="ASR"?v21AutosomalSexLinked(m,f):r.inheritance==="AAL"?v21AutosomalAlleles(m,f,r):r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
+      const rows=r.inheritance==="LIN"?v21LineageRows(m,f,r):r.inheritance==="ASR"?v21AutosomalSexLinked(m,f,r):r.inheritance==="AAL"?v21AutosomalAlleles(m,f,r):r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
       if(!rows){deny("Calcolo bloccato. "+(r.note||"Combinazione genetica non documentata."));return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
@@ -12710,7 +13052,7 @@ function v22SpeciesCompatible(subject, rule){
 }
 function v22KnownGenotype(subject, rule, sex){
   if(rule?.requiresExplicitGenotypes||rule?.inheritance==="SLID")return "?";
-  if(["ZBA","AAL","ASR"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
+  if(["ZBA","AAL","ASR","LIN"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
   if(!subject||!rule||!v22SpeciesCompatible(subject,rule))return "?";
   const affected=v21MutationMatches(rule,subject.mutazione);
   const origin=String(subject?.portatore_origine||"DICHIARATO").toUpperCase();
@@ -12826,7 +13168,7 @@ function v22ResolveParent(ref,sex){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
@@ -12883,7 +13225,8 @@ function v235Precheck(rule){
     const incompatible=[male,female].filter(Boolean).some(parent=>rule.excludedParentTraits.some(trait=>v22Norm([parent.mutazione,parent.portatore_di,parent.portatore,parent.portatori].filter(Boolean).join(' ')).includes(v22Norm(trait))));
     if(incompatible)return {ok:false,msg:"Il genitore ha un carattere escluso dal modello selezionato."};
   }
-  if(rule.inheritance==="ASR")return {ok:true,warn:"Blu e Cannella: due genotipi separati obbligatori, su cromosomi distinti. Altri fattori esclusi."};
+  if(rule.inheritance==="LIN")return {ok:true,warn:rule.note};
+  if(rule.inheritance==="ASR")return {ok:true,warn:"Due genotipi separati obbligatori, su cromosomi distinti. Altri fattori esclusi."};
   if(rule.inheritance==="AAL")return {ok:true,warn:"Serie allelica specifica della specie: genotipi certi; nessun fenotipo presunto per combinazioni non documentate."};
   if(rule.inheritance==="ZAL")return {ok:true,warn:"Serie allelica del Cardellino: genotipi espliciti, nessuna previsione di altri loci."};
   if(rule.inheritance==="ZBA")return {ok:true,warn:"Due fattori legati al sesso: solo genotipi espliciti e incroci indipendenti dal tasso di ricombinazione. Altri fattori esclusi."};
@@ -13282,7 +13625,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="SLID")return (r.sex+" — "+r.phenotype+" — "+mut).toUpperCase();
       if(rule.inheritance==="ID")return (r.phenotype+" — "+mut).toUpperCase();
       if(rule.inheritance==="ZAL")return (r.sex+" — "+r.phenotype).toUpperCase();
-      if(["ZBA","AAL","ASR"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
+      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
       if(rule.inheritance==="AR"){
         if(r.phenotype==="Mutato")return mut.toUpperCase();
         if(isCarrier(r))return (t("carrier")+" "+mut).toUpperCase();
@@ -13302,7 +13645,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="SLID")return "Genotipo "+r.genotype+". Il fattore è espresso anche nel maschio eterozigote; la femmina ha un solo cromosoma Z.";
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
       if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
-      if(["ZBA","AAL","ASR"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
+      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
       if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
       if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
@@ -14045,13 +14388,13 @@ table{max-width:100%}
           </div>
           <button class="ob2633-refresh" id="obV2633WeatherRefresh" type="button" aria-label="Aggiorna meteo" title="Aggiorna meteo">↻</button>
         </div>
-        <div class="ob2633-item ob2633-phase" id="obV2633PhaseItem" role="button" tabindex="0" aria-label="Apri consigli per la fase attuale">
+        <div class="ob2633-item ob2633-phase" id="obV2633PhaseItem" role="button" tabindex="0" aria-label="Seleziona fase attuale" aria-haspopup="dialog">
           <div class="ob2633-image" id="obV2633PhaseImg"></div>
           <div class="ob2633-content">
-            <div class="ob2633-main" id="obV2633Phase">Muta</div>
+            <div class="ob2633-main" id="obV2633Phase">Seleziona</div>
             <div class="ob2633-sub" id="obV2633PhaseSub">Fase attuale</div>
           </div>
-          <button class="ob2633-refresh" id="obV2633PhaseRefresh" type="button" aria-label="Aggiorna fase" title="Aggiorna fase">↻</button>
+          <span class="ob2633-refresh" aria-hidden="true">›</span>
         </div>
         <div class="ob2633-item ob2633-week" id="obV2633WeekItem" role="button" tabindex="0" aria-label="Apri controlli di questa settimana">
           <div class="ob2633-image" id="obV2633WeekImg"></div>
@@ -14061,7 +14404,20 @@ table{max-width:100%}
           </div>
           <button class="ob2633-refresh" id="obV2633WeekOpen" type="button" aria-label="Apri questa settimana" title="Apri questa settimana">›</button>
         </div>
-      </div>`;
+      </div>
+      <dialog id="obV2633PhaseDialog" class="ob-advice-dialog" aria-labelledby="obV2633PhaseTitle">
+        <h3 id="obV2633PhaseTitle">Fase attuale</h3>
+        <form method="dialog">
+          <p class="small">Seleziona la fase del tuo allevamento.</p>
+          <div class="grid">
+            <button type="submit" class="primary" value="Riposo">Riposo</button>
+            <button type="submit" class="primary" value="Muta">Muta</button>
+            <button type="submit" class="primary" value="Riproduzione">Riproduzione</button>
+            <button type="submit" class="primary" value="Preparazione">Preparazione</button>
+            <button type="submit" value="cancel">Annulla</button>
+          </div>
+        </form>
+      </dialog>`;
     welcome.insertAdjacentElement("afterend",bar);
     // Usiamo immagini individuali già presenti e approvate nell'app: nessun ritaglio da mockup.
     // V26.37.8: "Questa settimana" è ricostruita dentro la stessa fascia di Ora/Meteo/Muta.
@@ -14087,23 +14443,54 @@ table{max-width:100%}
       date.textContent=txt.charAt(0).toUpperCase()+txt.slice(1);
     }
   }
-  function getPhase(date,lat){
-    const d=new Date(date);
-    const start=new Date(d.getFullYear(),0,0);
-    let day=Math.floor((d-start)/86400000);
-    if(typeof lat==="number" && lat<0) day=((day+182-1)%365)+1;
-    if(day>=213 && day<=288) return {name:"Muta",sub:"Fase attuale"};
-    if(day>=289 || day<=31) return {name:"Riposo",sub:"Fase attuale"};
-    if(day>=32 && day<=73) return {name:"Preparazione alla riproduzione",sub:"Fase attuale"};
-    return {name:"Riproduzione",sub:"Fase attuale"};
+  const PHASE_OPTIONS=["Riposo","Muta","Riproduzione","Preparazione"];
+  const PHASE_KEY="ornialleva_home_phase_v1";
+  let phaseDialogKey=null;
+  const phaseMemory=new Map();
+  function phaseKey(){
+    try{
+      if(sessionUser?.id && allevamentoAttivo?.id)
+        return PHASE_KEY+":"+sessionUser.id+":"+allevamentoAttivo.id;
+      if(sessionUser?.id)return PHASE_KEY+":"+sessionUser.id;
+    }catch(_){}
+    return PHASE_KEY+":local";
   }
-  function updatePhase(lat){
-    const p=getPhase(new Date(),lat);
+  function selectedPhase(key=phaseKey()){
+    if(phaseMemory.has(key)) return phaseMemory.get(key);
+    try{
+      const value=localStorage.getItem(key);
+      if(PHASE_OPTIONS.includes(value))return value;
+    }catch(_){}
+    return "";
+  }
+  function updatePhase(){
+    const selected=selectedPhase();
     const el=byId("obV2633Phase");
     const sub=byId("obV2633PhaseSub");
-    if(el) el.textContent=p.name;
-    if(sub) sub.textContent=p.sub;
+    if(el) el.textContent=selected||"Seleziona";
+    if(sub) sub.textContent="Fase attuale";
   }
+  function openPhase(){
+    const dialog=byId("obV2633PhaseDialog");
+    if(!dialog||dialog.open)return;
+    phaseDialogKey=phaseKey();
+    dialog.returnValue="cancel";
+    const current=selectedPhase(phaseDialogKey);
+    const button=[...dialog.querySelectorAll("button")].find(b=>b.value===current);
+    dialog.showModal();
+    (button||dialog.querySelector('button[value="Riposo"]'))?.focus();
+  }
+  function savePhase(){
+    const dialog=byId("obV2633PhaseDialog");
+    const choice=dialog?.returnValue;
+    const key=phaseDialogKey;
+    phaseDialogKey=null;
+    if(!key||key!==phaseKey()||!PHASE_OPTIONS.includes(choice))return;
+    phaseMemory.set(key,choice);
+    try{localStorage.setItem(key,choice);}catch(_){}
+    updatePhase();
+  }
+  window.obV2633UpdatePhase=updatePhase;
   function weatherDesc(code){
     const c=Number(code);
     if(c===0) return "Sereno";
@@ -14127,7 +14514,6 @@ table{max-width:100%}
       const parts=[data.place, data.desc].filter(Boolean);
       text.textContent=parts.join(" · ") || "Meteo aggiornato";
     }
-    updatePhase(typeof data.lat==="number"?data.lat:undefined);
   }
   async function reversePlace(lat,lon){
     try{
@@ -14184,11 +14570,15 @@ table{max-width:100%}
   function bind(){
     const timeBtn=byId("obV2633TimeRefresh");
     const weatherBtn=byId("obV2633WeatherRefresh");
-    const phaseBtn=byId("obV2633PhaseRefresh");
     const phaseItem=byId("obV2633PhaseItem");
+    const phaseDialog=byId("obV2633PhaseDialog");
     if(timeBtn) timeBtn.addEventListener("click",e=>{e.stopPropagation();updateClock();});
     if(weatherBtn) weatherBtn.addEventListener("click",e=>{e.stopPropagation();geolocateWeather(true);});
-    if(phaseBtn) phaseBtn.addEventListener("click",e=>{e.stopPropagation();updatePhase();});
+    if(phaseItem){
+      phaseItem.addEventListener("click",openPhase);
+      phaseItem.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPhase();}});
+    }
+    if(phaseDialog)phaseDialog.addEventListener("close",savePhase);
   }
   function init(){
     mountProfile();
@@ -14201,7 +14591,7 @@ table{max-width:100%}
       if(cached) renderWeather(cached);
     }catch(_){}
     try{if(navigator.permissions?.query){navigator.permissions.query({name:"geolocation"}).then(p=>{if(p.state==="granted")geolocateWeather(false);}).catch(()=>{});}}catch(_){}
-    setInterval(updateClock,30000);
+    setInterval(()=>{updateClock();updatePhase();},30000);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
@@ -16083,15 +16473,131 @@ document.addEventListener('focusin',e=>{if(e.target?.id==='s_gabbia'||e.target?.
  const field=document.getElementById('s_gabbia'),type=document.getElementById('s_gabbia_tipo'),num=document.getElementById('s_gabbia_numero');
  if(!field||!type||!num)return;
  const types=['Gabbia','Voliera','Riproduzione','Svezzamento','Infermeria','Quarantena','Altro'];
- const update=()=>{const n=num.value.trim();field.value=type.value?(type.value+(n?' '+n:'')):n;};
- const sync=()=>{const raw=field.value.trim();if(!raw)return;const label=raw.replace('::',' ');const matched=types.find(t=>label.toLowerCase().startsWith(t.toLowerCase()+' '));if(matched){type.value=matched;num.value=label.slice(matched.length).trim()}else if(label.toLowerCase().startsWith('gabbia da riproduzione ')){type.value='Riproduzione';num.value=label.slice('Gabbia da riproduzione '.length)}else{type.value='Gabbia';num.value=label}};
+ const cleanNumber=v=>String(v||'').trim()==='-'?'':String(v||'').trim();
+ const update=()=>{const n=cleanNumber(num.value);if(num.value.trim()==='-')num.value='';field.value=n?(type.value?obGabbiaRef(type.value,n):n):'';};
+ const sync=()=>{const raw=field.value.trim();type.value='';num.value='';if(!raw||raw==='-'){field.value='';return;}if(raw.includes('::')){const [t,...parts]=raw.split('::');const canon=types.find(x=>x.toLowerCase()===t.trim().toLowerCase());type.value=canon||'Gabbia';num.value=cleanNumber(parts.join('::'));}else{const label=raw;const prefixes=[['Gabbia da riproduzione','Riproduzione'],['Gabbia singola','Gabbia'],...types.map(t=>[t,t])];const match=prefixes.find(([prefix])=>label.toLowerCase()===prefix.toLowerCase()||label.toLowerCase().startsWith(prefix.toLowerCase()+' '));if(match){type.value=match[1];num.value=cleanNumber(label.slice(match[0].length));}else{type.value='Gabbia';num.value=cleanNumber(label);}}update();};
  type.addEventListener('change',update);num.addEventListener('input',update);
  document.getElementById('newSoggetto')?.addEventListener('click',()=>{type.value='';num.value='';field.value=''});
  const form=document.getElementById('formSoggetto');if(form)new MutationObserver(()=>{if(!form.classList.contains('hidden'))sync()}).observe(form,{attributes:true,attributeFilter:['class']});
 })();;
-async function obV3078CaricaParentela(){try{obPairSubjectsCache=(await leggi('soggetti')).filter(obV435SoggettoPresente);const opts='<option value="">Seleziona soggetto</option>'+obPairSubjectsCache.map(s=>`<option value="${esc(s.id)}">${esc(s.numero||'-')} / ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')} · ${esc(s.sesso||'-')}</option>`).join('');if($('obKinA'))$('obKinA').innerHTML=opts;if($('obKinB'))$('obKinB').innerHTML=opts;}catch(e){errore(e)}}
-async function obV3078ControllaParentela(){if(!obPairSubjectsCache?.length)await obV3078CaricaParentela();const a=obPairSubjectsCache.find(s=>String(s.id)===String($('obKinA')?.value)),b=obPairSubjectsCache.find(s=>String(s.id)===String($('obKinB')?.value)),box=$('obKinResult');if(!a||!b){box.classList.remove('hidden');box.innerHTML='<b>Seleziona due soggetti.</b>';return}if(String(a.id)===String(b.id)){box.classList.remove('hidden');box.innerHTML='<b>Seleziona due soggetti diversi.</b>';return}const pct=Math.round(obPairKinship(a,b)*10000)/100,rel=obPairRelation(a,b),inc=obPairGenealogyIncomplete(a)||obPairGenealogyIncomplete(b),has=pct>0;box.classList.remove('hidden');box.innerHTML=has?`<h3>Parentela rilevata</h3><p><b>${esc(rel)}</b></p><p>Consanguineità conosciuta: <b>${pct.toFixed(pct%1?2:0)}%</b></p>`:`<h3>Nessuna parentela rilevata nei dati disponibili</h3>${inc?'<p class="small">La genealogia di uno o entrambi i soggetti è incompleta: una parentela non registrata non può essere esclusa.</p>':''}`;}
-const obV3078ApriPagina=window.apriPagina;window.apriPagina=async function(id,...args){const r=await obV3078ApriPagina.call(this,id,...args);if(id==='parentelaRapida')await obV3078CaricaParentela();return r};
+let obKinRun=0,obKinLoadRun=0,obKinReady=false,obKinReportReady=false;
+function obKinSex(s){const sex=String(s?.sesso||'').trim().toLowerCase();return sex.startsWith('m')?'M':sex.startsWith('f')?'F':'';}
+function obKinSetSex(side,sex,enabled=obKinReady){
+ const group=$('obKinSex'+side);group.dataset.sex=sex;
+ for(const button of group.querySelectorAll('button[data-sex]')){
+  button.disabled=!enabled;button.setAttribute('aria-pressed',String(button.dataset.sex===sex));
+ }
+}
+function obKinSearchNormalize(v){return String(v??'').normalize('NFKC').toLowerCase().trim();}
+function obKinRingNumber(v){
+ const text=obKinSearchNormalize(v);
+ return /^\d+$/.test(text)?text.replace(/^0+(?=\d)/,''):null;
+}
+function obKinStoredRingNumber(v){
+ const text=obKinSearchNormalize(v);
+ const match=text.match(/^(\d+)(?:\s|$)/);
+ return match?obKinRingNumber(match[1]):null;
+}
+function obKinSearchTokens(query){return obKinSearchNormalize(query).split(/[\s/·,]+/).filter(Boolean);}
+function obKinSearchMatches(s,query){
+ const fields=[s.numero,s.rna,s.anno].map(obKinSearchNormalize);
+ const ring=obKinStoredRingNumber(s.numero);
+ return obKinSearchTokens(query).every(token=>{
+  const number=obKinRingNumber(token);
+  return fields.some(field=>field.includes(token))||(number!==null&&ring!==null&&(ring===number||ring.includes(number)));
+ });
+}
+function obKinSearchRank(s,query){
+ const tokens=obKinSearchTokens(query),ring=obKinStoredRingNumber(s.numero);
+ if(!tokens.length)return 0;
+ const exact=tokens.some(token=>token===obKinSearchNormalize(s.numero)||(ring!==null&&obKinRingNumber(token)===ring));
+ return exact?0:1;
+}
+function obKinPopulate(side,mode='preserve'){
+ const sex=$('obKinSex'+side).dataset.sex,search=$('obKinSearch'+side),select=$('obKin'+side),other=$('obKin'+(side==='A'?'B':'A')).value,old=select.value,feedback=$('obKinMatches'+side);
+ const query=search.value.trim();
+ const entries=obPairSubjectsCache.filter(s=>obV435SoggettoPresente(s)&&(sex==='T'||obKinSex(s)===sex)&&String(s.id)!==other&&obKinSearchMatches(s,query));
+ if(query)entries.sort((a,b)=>obKinSearchRank(a,query)-obKinSearchRank(b,query));
+ const placeholder=!entries.length?'Nessun soggetto trovato':query?entries.length+' '+(entries.length===1?'soggetto trovato':'soggetti trovati')+' — seleziona':'Seleziona soggetto';
+ select.replaceChildren(new Option(placeholder,''));
+ if(sex)for(const s of entries)select.add(new Option([s.numero||'-',s.anno||'-'].join(' / ')+' · RNA '+(s.rna||'-')+' · '+(obKinSex(s)==='M'?'♂ Maschio':obKinSex(s)==='F'?'♀ Femmina':'Sesso non indicato')+(s.razza?' · '+s.razza:''),String(s.id)));
+ search.disabled=!obKinReady||!sex;
+ select.disabled=!obKinReady||!sex||!entries.length;
+ const preserved=entries.some(s=>String(s.id)===old)?old:'';
+ let next=mode==='query'?'':preserved;
+ if(query&&mode!=='preserve'&&!next){
+  const exact=entries.filter(s=>obKinSearchRank(s,query)===0);
+  if(exact.length===1)next=String(exact[0].id);
+  else if(entries.length===1)next=String(entries[0].id);
+ }
+ select.value=next;
+ if(feedback){
+  feedback.hidden=!query;
+  feedback.textContent=!query?'':next?'Soggetto selezionato':entries.length===0?'Nessun soggetto trovato':entries.length===1?'1 soggetto trovato: selezionalo dall’elenco':entries.length+' soggetti trovati: scegli dall’elenco';
+ }
+}
+function obKinClearResult(){obKinRun++;const box=$('obKinResult');box.replaceChildren();box.classList.add('hidden');box.setAttribute('aria-busy','false');$('obKinVerify').disabled=!obKinReady||!$('obKinA').value||!$('obKinB').value||$('obKinA').value===$('obKinB').value;}
+async function obV3078CaricaParentela(){
+ const token=++obKinLoadRun;obKinReady=false;obKinReportReady=false;obKinClearResult();
+ for(const side of ['A','B']){obKinSetSex(side,'T',false);$('obKinSearch'+side).value='';$('obKinSearch'+side).disabled=true;$('obKin'+side).value='';$('obKin'+side).disabled=true;$('obKinMatches'+side).hidden=true;$('obKinMatches'+side).textContent='';}
+ try{const all=await leggi('soggetti');if(token!==obKinLoadRun)return;obPairSubjectsCache=all||[];obKinReady=true;for(const side of ['A','B']){obKinSetSex(side,$('obKinSex'+side).dataset.sex,true);obKinPopulate(side);}}
+ catch(e){if(token===obKinLoadRun){const box=$('obKinResult');box.textContent='Impossibile caricare i soggetti. Riapri la schermata per riprovare.';box.classList.remove('hidden');}}
+}
+function obKinReportRelation(a,b){
+ const label=obPairRelation(a,b),A=obPairAncestorDepths(a),B=obPairAncestorDepths(b);
+ const parent=(x,depth)=>obKinSex(x)==='M'?(depth===1?'Padre':'Nonno'):obKinSex(x)==='F'?(depth===1?'Madre':'Nonna'):(depth===1?'Genitore':'Nonno/Nonna');
+ const child=(x,depth)=>obKinSex(x)==='M'?(depth===1?'Figlio':'Nipote'):obKinSex(x)==='F'?(depth===1?'Figlia':'Nipote'):(depth===1?'Figlio/Figlia':'Nipote');
+ const da=A.get(String(b.id))?.d,db=B.get(String(a.id))?.d;
+ if(db===1||db===2)return parent(a,db)+' e '+child(b,db);
+ if(da===1||da===2)return child(a,da)+' e '+parent(b,da);
+ if(label==='Fratello × Sorella')return 'Fratello e sorella';
+ return label;
+}
+function obKinSubjectSummary(x){return esc([x.numero||'-',x.anno||'-'].join(' / ')+' · RNA '+(x.rna||'-')+(x.razza?' · '+x.razza:'')+' · '+(x.sesso||'Sesso non indicato'));}
+function obKinPresentation(rel,pct,inc){
+ const has=pct>0||rel!=='Nessuna parentela rilevata';
+ const close=has&&(pct>=12.5||/^(?:Fratell|Sorell|Un genitore in comune|Genitore|Padre|Madre|Figlio|Figlia|Nonno|Nonna|Nipote|Zio|Zia)/i.test(rel));
+ const level=has?(close?'close':'distant'):'none';
+ const heading=has?(close?'Parentela stretta':'Parentela rilevata'):'Nessuna parentela rilevata';
+ const grade=has?rel:'Non rilevata';
+ const explanation=has?'I dati genealogici registrati indicano legami di parentela. La percentuale stima la consanguineità della possibile prole.':'Nei dati registrati non risultano legami di parentela. Lo 0% riguarda solo gli antenati conosciuti.';
+ const warning=inc?'<div class="ob-kin-warning"><strong>⚠ Genealogia incompleta</strong>Non si possono escludere altri legami di parentela non registrati. La percentuale potrebbe essere più alta.</div>':'';
+ return '<div class="ob-kin-status" data-level="'+level+'"><span class="ob-kin-symbol" aria-hidden="true">'+(has?'⚠':'✓')+'</span><h3>'+heading+'</h3><p>In base alla genealogia disponibile</p></div><div class="ob-kin-metrics"><div><span>Grado di parentela</span><strong>'+esc(grade)+'</strong></div><div><span>Consanguineità nota della prole</span><strong class="ob-kin-pct">'+pct.toLocaleString('it-IT',{maximumFractionDigits:2})+'%</strong></div></div><p class="ob-kin-explanation">'+explanation+'</p>'+warning;
+}
+async function obV3078ControllaParentela(){
+ if($('obKinVerify').disabled)return;
+ obKinClearResult();const token=obKinRun,box=$('obKinResult'),a=obPairSubjectsCache.find(s=>String(s.id)===$('obKinA').value),b=obPairSubjectsCache.find(s=>String(s.id)===$('obKinB').value);
+ if(!obKinReady||!a||!b||String(a.id)===String(b.id))return;
+ $('obKinVerify').disabled=true;box.classList.remove('hidden');box.setAttribute('aria-busy','true');box.innerHTML='<div class="v248-spinner" aria-hidden="true"></div><p>Verifica della parentela in corso…</p>';
+ box.scrollIntoView({block:'nearest',behavior:'auto'});
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(resolve,750))));
+ if(token!==obKinRun||obPaginaVisibile()!=='parentelaRapida')return;
+ try{
+  const pct=Math.round(obPairKinship(a,b)*10000)/100,rel=obKinReportRelation(a,b),inc=obPairGenealogyIncomplete(a)||obPairGenealogyIncomplete(b);
+  $('obKinPairSummary').innerHTML='<p><b>Soggetto 1</b><br>'+obKinSubjectSummary(a)+'</p><p><b>Soggetto 2</b><br>'+obKinSubjectSummary(b)+'</p>';
+  $('obKinReport').innerHTML=obKinPresentation(rel,pct,inc);
+  obKinReportReady=true;obKinClearResult();await window.apriPagina('parentelaRisultato');
+ }catch(e){if(token===obKinRun){box.textContent='Impossibile calcolare la parentela con i dati disponibili.';box.setAttribute('aria-busy','false');$('obKinVerify').disabled=false;}}
+}
+for(const side of ['A','B']){
+ $('obKinSex'+side).addEventListener('click',e=>{
+  const button=e.target.closest('button[data-sex]');if(!button||button.disabled||button.dataset.sex===$('obKinSex'+side).dataset.sex)return;
+  obKinSetSex(side,button.dataset.sex);obKinPopulate(side,'filter');obKinPopulate(side==='A'?'B':'A');obKinClearResult();
+ });
+ $('obKinSearch'+side).addEventListener('input',()=>{obKinPopulate(side,'query');obKinPopulate(side==='A'?'B':'A');obKinClearResult();});
+ $('obKin'+side).addEventListener('change',()=>{obKinPopulate(side);obKinPopulate(side==='A'?'B':'A');obKinClearResult();});
+}
+$('obKinVerify').addEventListener('click',()=>void obV3078ControllaParentela());
+$('obKinBack').addEventListener('click',()=>void obNavigateBack());
+$('obKinNew').addEventListener('click',async()=>{await obNavigateBack();if(obPaginaVisibile()==='parentelaRapida')await obV3078CaricaParentela();});
+const obV3078ApriPagina=window.apriPagina;window.apriPagina=async function(id,...args){
+ const previous=obPaginaVisibile();
+ if(id==='parentelaRisultato'&&!obKinReportReady)id='parentelaRapida';
+ if(previous==='parentelaRapida'&&id!=='parentelaRapida'&&id!=='parentelaRisultato')obKinClearResult();
+ const result=await obV3078ApriPagina.call(this,id,...args);
+ if(id==='parentelaRapida'&&obPaginaVisibile()===id){if(previous==='parentelaRisultato'&&obKinReady){obKinClearResult();}else await obV3078CaricaParentela();}
+ return result;
+};
 </script>
 <script id="ob-v3086-dialogs-js">function obAvviso(msg,titolo="OrniAlleva"){return new Promise(resolve=>{document.getElementById("obV3086Dialog")?.remove();const m=document.createElement("div");m.id="obV3086Dialog";m.className="ob-pair-modal";m.innerHTML=`<div class="ob-pair-dialog ob-v3086-dialog"><h3>${esc(titolo)}</h3><div class="ob-v3086-dialog-text">${esc(String(msg??"" )).replace(/\n/g,"<br>")}</div><button class="primary" data-ok>OK</button></div>`;document.body.appendChild(m);m.querySelector("[data-ok]").onclick=()=>{m.remove();resolve(true)}})}function obConferma(msg,titolo="Conferma"){return new Promise(resolve=>{document.getElementById("obV3086Confirm")?.remove();const m=document.createElement("div");m.id="obV3086Confirm";m.className="ob-pair-modal";m.innerHTML=`<div class="ob-pair-dialog ob-v3086-dialog"><h3>${esc(titolo)}</h3><div class="ob-v3086-dialog-text">${esc(String(msg??"" )).replace(/\n/g,"<br>")}</div><div class="actions"><button class="secondary" data-no>Annulla</button><button class="primary" data-yes>Conferma</button></div></div>`;document.body.appendChild(m);const done=v=>{m.remove();resolve(v)};m.querySelector("[data-no]").onclick=()=>done(false);m.querySelector("[data-yes]").onclick=()=>done(true)})}function obRichiediTesto(msg,valore='',titolo='Conferma'){return new Promise(resolve=>{document.getElementById('obV3086Prompt')?.remove();const m=document.createElement('div');m.id='obV3086Prompt';m.className='ob-pair-modal';m.innerHTML=`<div class="ob-pair-dialog ob-v3086-dialog"><h3>${esc(titolo)}</h3><div class="ob-v3086-dialog-text">${esc(String(msg||''))}</div><input data-value type="text" value="${esc(String(valore||''))}" autocomplete="off"><div class="actions"><button class="secondary" data-no>Annulla</button><button class="primary" data-yes>Conferma</button></div></div>`;document.body.appendChild(m);const input=m.querySelector('[data-value]');input.focus();const done=v=>{m.remove();resolve(v)};m.querySelector('[data-no]').onclick=()=>done(null);m.querySelector('[data-yes]').onclick=()=>done(input.value);input.onkeydown=e=>{if(e.key==='Enter')done(input.value)}})}</script><style id="ob-v3087-collaudo-css">.ob-v3086-dialog{width:min(520px,94vw)!important}.ob-v3086-dialog-text{padding:14px 2px;line-height:1.5;color:#31483c}.ob-v3086-cage-count{width:auto!important;margin:5px 0 0!important;padding:6px 10px!important;border:1px solid #9bb6a3!important;background:#f7fbf8!important;color:#31543a!important;font-weight:800!important}.ob-v3086-cage-open{border:1px solid #b8d7c4!important;background:#f3fbf6!important;color:#17603e!important;white-space:nowrap}.ob-pullo-dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ob-pullo-dest-grid select,.ob-pullo-dest-grid input{margin-bottom:0}
 
@@ -16158,3 +16664,4 @@ const obV3078ApriPagina=window.apriPagina;window.apriPagina=async function(id,..
 </div>
 </body>
 </html>
+

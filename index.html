@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.68"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.70"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2325,7 +2325,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
         <div><label for="v22GenMaschioSearch">Cerca maschio</label><input id="v22GenMaschioSearch" type="search" placeholder="Numero, RNA, anno" autocomplete="off"><label for="v22GenMaschioSoggetto">Maschio registrato</label><select id="v22GenMaschioSoggetto"><option value="">— Seleziona —</option></select></div>
         <div><label for="v22GenFemminaSearch">Cerca femmina</label><input id="v22GenFemminaSearch" type="search" placeholder="Numero, RNA, anno" autocomplete="off"><label for="v22GenFemminaSoggetto">Femmina registrata</label><select id="v22GenFemminaSoggetto"><option value="">— Seleziona —</option></select></div>
       </div>
-      <p id="v22GenSoggettiInfo" class="small">Se OrniAlleva può determinare con certezza lo stato genetico dai dati del soggetto, compilerà automaticamente i campi sotto. In caso contrario lascerà “stato genetico non determinabile”.</p><p class="small"><b>V23.4:</b> un dato marcato <b>DA VERIFICARE</b> non viene mai usato come portatore certo nel calcolo. OrniAlleva mostra anche il motivo per cui uno stato genetico è stato determinato o bloccato.</p>
+      <p id="v22GenSoggettiInfo" class="small">Con un soggetto registrato, il genotipo viene ricavato dai suoi dati e il menu viene bloccato. Se il genotipo non è noto, il calcolo certo non è disponibile. Per simulare un incrocio ipotetico, deseleziona il soggetto.</p><p class="small"><b>V23.4:</b> un dato marcato <b>DA VERIFICARE</b> non viene mai usato come portatore certo nel calcolo. OrniAlleva mostra anche il motivo per cui uno stato genetico è stato determinato o bloccato.</p>
     </div>
     <div class="grid">
       <div>
@@ -3103,7 +3103,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.68";
+const OB_APP_VERSION="34.18.70";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3180,7 +3180,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.68","title":"OrniAlleva — Genetica, Portatori e standard","notes":["Nuova sezione Genetica e Portatori con cinque funzioni separate e icone personalizzate.","Ricerca per numero, RNA, anno e mutazione; scheda soggetto e verifica dalla genealogia.","Calcolatore e registro genetico con controlli di certezza e autorizzazione.","Aggiornamenti alla consultazione degli standard e delle schede FOI.","Funzioni AI non disponibili su Clienti; configurazione e dati dell'allevamento conservati."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.70","title":"OrniAlleva — Risultati genetici e collaudo del registro","notes":["Risultati genetici con denominazioni per allevatori e dettagli tecnici separati.","Bianco recessivo: scenari condizionali per giallo con genotipo sconosciuto; fondo giallo indicato come ipotesi.","Correzioni collaudate su Sviluppo; nessun cambiamento ai soggetti o alle stagioni registrati.","Nessuna nuova autorizzazione genetica; revisione scientifica ancora in corso."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -12444,9 +12444,9 @@ const V21_GENETIC_RULES = [
   {"species":"Diamante Quadricolore","mutation":"Pezzato","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf (PDF pp. 8–9, species-specific recessive matrix and notes)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta. La quantità e la distribuzione della pezzatura non sono prevedibili dal solo genotipo."},
   {"species":"Tortora dal collare africana","mutation":"Agata","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Lachduiven-2006-2025.pdf (PDF p. 8, inheritance relative to wild type; Agata/Ino allelic crosses excluded)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
   {"species":"Tortora dal collare africana","mutation":"Ino","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Lachduiven-2006-2025.pdf (PDF p. 8, inheritance relative to wild type; Agata/Ino allelic crosses excluded)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
-  {"species":"Psittacula eupatria","mutation":"Blu","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-2-2003-2026.pdf (PDF p. 32, Grote Alexander blue autosomal recessive)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
+  {"species":"Psittacula eupatria","mutation":"Blu","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-2-2003-2026.pdf (PDF p. 32, Grote Alexander blue autosomal recessive); https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Blue)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
   {"species":"Psittacula krameri","mutation":"Turchese","inheritance":"AR","source":"https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Turquoise, recessive to wild allele; blue and other parblue alleles excluded)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
-  {"species":"Psittacula krameri","mutation":"Misty","inheritance":"ID","source":"https://www.psittacula-world.com/EN/Mutations/P-krameri-Misty.htm (Misty inheritance: incomplete dominant)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
+  {"species":"Psittacula krameri","mutation":"Misty","inheritance":"ID","source":"https://www.psittacula-world.com/EN/Mutations/P-krameri-Misty.htm (Misty inheritance: incomplete dominant); https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Misty)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
   {"species":"Psittacula krameri","mutation":"Pezzato Dominante","inheritance":"AD","source":"https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Dom. Pied section; only genetically established dominant pied)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta. Escluse pezzature non ereditarie e altre forme di pezzato. Estensione delle macchie non prevedibile."},
   {"species":"Diamante di Gould","mutation":"Petto Lilla","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf (PDF p. 12, lilac breast recessive to wild purple breast; white-breast allele excluded)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
   {"species":"Neophema splendida","mutation":"Pallid","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (PDF p. 10, Pallid explicitly present in Splendid and Bourke; other ino-locus alleles excluded)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},
@@ -12535,12 +12535,11 @@ const V21_GENETIC_RULES = [
   {"species": "Agapornis nigrigenis", "mutation": "Pezzato Dominante", "inheritance": "AD", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
   {"species": "Agapornis taranta", "mutation": "Fattore Scuro", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
   {"species": "Agapornis taranta", "mutation": "Misty", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
-  {"species":"Cardellino","mutation":"Giallo","inheritance":"AD","requiresExplicitGenotypes":true,"supportedCrosses":[["Aa","aa"],["aa","Aa"]],"status":"VERIFICATA_AMBITO_LIMITATO","source":"Italia Ornitologica, aprile 2012 — https://www.foi.it/download.html?e=pdf&n=01_Art_Aprile_2012","note":"Incrocio documentato: Giallo eterozigote certo × soggetto privo del fattore, in entrambi i versi. Percentuali al concepimento."},
+  {"species":"Cardellino","mutation":"Giallo","inheritance":"AD","requiresExplicitGenotypes":true,"supportedCrosses":[["Aa","aa"],["aa","Aa"]],"status":"VERIFICATA_AMBITO_LIMITATO","source":"Italia Ornitologica, aprile 2012 — https://www.foi.it/download.html?e=pdf&n=01_Art_Aprile_2012; FOI - Scheda standard Cardellino","note":"Incrocio documentato: Giallo eterozigote certo × soggetto privo del fattore, in entrambi i versi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Ino NSL", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Rec. Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Cannella", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Cinnamon Green)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Diluito", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Dilute)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
-  {"species": "Psittacula eupatria", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula eupatria", "mutation": "Grigio Dominante", "inheritance": "AD", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Dom. Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula eupatria", "mutation": "Grigio Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Rec. Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula eupatria", "mutation": "Ino Sesso-Legato", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (SL Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento.", "aliases": ["Ino", "SL Ino"]},
@@ -12549,7 +12548,6 @@ const V21_GENETIC_RULES = [
   {"species": "Psittacula krameri", "mutation": "Edged Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Rec. Edged)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Diluito", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Dilute)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Opalino", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Opaline)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
-  {"species": "Psittacula krameri", "mutation": "Misty", "inheritance": "ID", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Misty)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Bronze Fallow", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Bronze Fallow)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Fallow Testa Chiara", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Clearhead Fallow)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Cleartail", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Cleartail)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
@@ -12772,7 +12770,6 @@ const V21_GENETIC_RULES = [
   {species:"Cardellino", mutation:"Opale", inheritance:"AR", source:"FOI - Scheda standard Cardellino", status:"VERIFICATA"},
   {species:"Cardellino", mutation:"Albino", inheritance:"AR", source:"FOI - Scheda standard Cardellino", status:"VERIFICATA"},
   {species:"Cardellino", mutation:"Testa Bianca", inheritance:"AR", source:"FOI - Scheda standard Cardellino", status:"VERIFICATA_CON_VERSIONE", note:"La trasmissione è autosomica recessiva; le regole di combinazione/esposizione sono gestite separatamente."},
-  {species:"Cardellino", mutation:"Giallo", inheritance:"AD", source:"FOI - Scheda standard Cardellino", status:"VERIFICATA"},
   {species:"Fringuello", mutation:"Bruno", inheritance:"SLR", source:"FOI - Scheda standard Fringuello", status:"VERIFICATA_DA_FONTE_ARCHIVIO"},
   {species:"Fringuello", mutation:"Agata", inheritance:"SLR", source:"FOI - Scheda standard Fringuello", status:"VERIFICATA_DA_FONTE_ARCHIVIO"},
   {species:"Fringuello", mutation:"Opale", inheritance:"AR", source:"FOI - Scheda standard Fringuello", status:"VERIFICATA_DA_FONTE_ARCHIVIO"},
@@ -13236,8 +13233,8 @@ function v21LineageRows(m,f,rule){
   const rows=line.inheritance==="A2R"?v21AutosomalPair(mg,fg,line):line.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,line):line.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,line):["SLR","SLID"].includes(line.inheritance)?v21SexLinked(mg,fg,line.inheritance):v21Autosomal(mg,fg,line.inheritance,line);
   return rows?.map(r=>({...r,genotype:line.id+"|"+r.genotype,phenotype:line.label+": "+r.phenotype}))||null;
 }
-function v21RenderCalc(rows,rule){
-  const box=document.getElementById("v21GenRisultato"); if(!box)return;
+function v21RenderCalc(rows,rule,target=null){
+  const box=target||document.getElementById("v21GenRisultato"); if(!box)return;
   const total=rows.reduce((a,r)=>a+r.p,0)||1;
   const body=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(v221gt(r.phenotype))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(r.carrier==="Sì"?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+v21Pct(r.p/total)+'</b></td></tr>').join("");
   let warn="";
@@ -13323,16 +13320,45 @@ document.addEventListener("DOMContentLoaded",()=>{
     const r=v21GenRule();if(!r){show("Seleziona specie e mutazione con una regola genetica disponibile.");return;}
     const precheck=v235Precheck(r);if(!precheck.ok){show(precheck.msg);return;}
     const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
+    const selectedIds=()=>["M","F"].map(sex=>document.getElementById(sex==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value||"");
+    const originalIds=selectedIds();
+    const scenarios=v22ConditionalWhiteScenarios(r,m,f);
+    const validateRegistered=()=>{
+      for(const [sex,value] of [["M",m],["F",f]]){
+        const subject=v235SelectedSubject(sex);
+        if(!subject)continue;
+        const actual=v22KnownGenotype(subject,r,sex);
+        if(actual==="?"&&!(value==="?"&&scenarios&&v22ConditionalWhiteScenarios(r,m,f)))return "Genotipo del soggetto registrato non determinabile con certezza. Per una simulazione ipotetica, deseleziona il soggetto e inserisci manualmente il genotipo.";
+        if(actual!==value)return "Genotipo selezionato incompatibile con il soggetto registrato. Seleziona nuovamente il soggetto.";
+      }
+      return "";
+    };
+    const registeredError=validateRegistered();if(registeredError){show(registeredError);return;}
     const known=(value,sex)=>!!value&&value!=="?"&&v21Options(r.inheritance,sex,r).some(o=>o.v===value);
-    if(!known(m,"M")||!known(f,"F")){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
+    if(!scenarios&&(!known(m,"M")||!known(f,"F"))){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
     button.disabled=true;show("Verifica autorizzazione genetica…");
     try{
       const permissions=await v21AuthorizedRules();
       if(!v21RuleAuthorized(r,permissions)){show("Calcolo non ancora autorizzato per questa mutazione. Consulta il registro delle regole.");return;}
-      if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
+      if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f||selectedIds().some((id,i)=>id!==originalIds[i])){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
       const currentCheck=v235Precheck(r);if(!currentCheck.ok){show(currentCheck.msg);return;}
-      const rows=v22RowsFor(r,m,f);if(!rows){show("Combinazione non calcolabile. "+(r.note||"Combinazione genetica non documentata."));return;}
-      v21RenderCalc(rows,r);
+      const registeredErrorAfter=validateRegistered();if(registeredErrorAfter){show(registeredErrorAfter);return;}
+      if(scenarios){
+        const currentScenarios=v22ConditionalWhiteScenarios(r,m,f);
+        if(!currentScenarios){show("Dati genetici modificati. Premi Calcola per verificare i nuovi dati.");return;}
+        if(!box)return;
+        box.replaceChildren();
+        const heading=document.createElement("h4");heading.textContent="Scenari ipotetici — Bianco recessivo";box.append(heading);
+        const notice=document.createElement("p");notice.textContent="Genotipo del genitore giallo non determinabile con certezza. Le percentuali valgono solo all’interno di ciascuna ipotesi; non indicano la probabilità che il genitore sia portatore. Intenso/brinato e altri caratteri non calcolati.";box.append(notice);
+        for(const scenario of currentScenarios){
+          const section=document.createElement("section");section.className="card";section.dataset.geneticScenario=scenario.genotype;
+          const title=document.createElement("h4");title.textContent=scenario.genotype==="AA"?"Ipotesi 1: giallo non portatore (AA)":"Ipotesi 2: giallo portatore (Aa)";section.append(title);
+          const body=document.createElement("div");section.append(body);v21RenderCalc(scenario.rows,r,body);box.append(section);
+        }
+      }else{
+        const rows=v22RowsFor(r,m,f);if(!rows){show("Combinazione non calcolabile. "+(r.note||"Combinazione genetica non documentata."));return;}
+        v21RenderCalc(rows,r);
+      }
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
     }catch(error){console.error("Calcolo genetico",error);show("Impossibile caricare le autorizzazioni genetiche. Verifica la connessione e riprova.");}
     finally{button.disabled=false;}
@@ -13355,9 +13381,11 @@ function v22KnownGenotype(subject, rule, sex){
   if(rule?.requiresExplicitGenotypes||rule?.inheritance==="SLID")return "?";
   if(["ZBA","AAL","ASR","LIN"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
   if(!subject||!rule||!v22SpeciesCompatible(subject,rule))return "?";
+  if(!v22Norm(subject.sesso).startsWith(sex==="M"?"masch":"femm"))return "?";
   const affected=v21MutationMatches(rule,subject.mutazione);
   // Solo origini esplicite e certe vengono utilizzate nel calcolo.
   const carrier=v21CarrierIsCertain(subject) && [rule.mutation,...(rule.aliases||[])].some(name=>v22CarrierHas(subject,name));
+  if(affected&&carrier)return "?"; // conflicting phenotype and carrier record
   if(rule.inheritance==="AR"){
     if(affected)return "aa";
     if(carrier)return "Aa";
@@ -13421,7 +13449,7 @@ function v22RefreshSubjectSelectors(){
     const list=V22_GEN_SUBJECTS.filter(x=>v22Norm(x.sesso).startsWith(sex)&&v21SubjectMatches(x,q));
     sel.innerHTML='<option value="">'+(list.length?"— Seleziona —":"— Nessun soggetto corrispondente —")+'</option>'+list.map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");
     if(list.some(x=>String(x.id)===old))sel.value=old;
-    if(old&&sel.value!==old){const target=document.getElementById(suffix==="Maschio"?"v21GenMaschio":"v21GenFemmina");if(target)target.value="?";}
+    if(old||sel.value)v22ApplyRegisteredSubject(suffix==="Maschio"?"M":"F");
   }
   v237PairAudit();
 }
@@ -13444,18 +13472,20 @@ async function v22LoadGenSubjects(){
   }
 }
 function v22ApplyRegisteredSubject(which){
-  const rule=v21GenRule(); if(!rule)return;
+  const rule=v21GenRule();
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
   const subject=V22_GEN_SUBJECTS.find(x=>String(x.id)===String(id));
   const target=document.getElementById(which==="M"?"v21GenMaschio":"v21GenFemmina");
   if(!target)return;
   const g=v22KnownGenotype(subject,rule,which);
+  target.disabled=Boolean(id);
   target.value=[...target.options].some(o=>o.value===g)?g:"?";
+  const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";
   const info=document.getElementById("v22GenSoggettiInfo");
-  if(info&&subject){
-    const origin=String(subject.portatore_origine||"DICHIARATO").toUpperCase();
-    const carrierHere=v22CarrierHas(subject,rule.mutation);
-    const affectedHere=v22MutationIs(subject,rule.mutation);
+  if(info&&subject&&rule){
+    const origin=String(subject.portatore_origine||"").toUpperCase();
+    const carrierHere=[rule.mutation,...(rule.aliases||[])].some(name=>v22CarrierHas(subject,name));
+    const affectedHere=v21MutationMatches(rule,subject.mutazione);
     let reason="";
     if(origin==="DA_VERIFICARE" && carrierHere){
       reason="⚠️ Il soggetto è indicato come possibile portatore di "+rule.mutation+", ma l'origine è DA VERIFICARE: OrniAlleva non lo usa come certezza genetica.";
@@ -13479,10 +13509,20 @@ function v22ResolveParent(ref,sex){
   });
   return candidates.length===1?candidates[0]:null;
 }
+// Conditional simulation only for an explicitly yellow canary and a known white partner.
+function v22ConditionalWhiteScenarios(rule,mg,fg){
+  if(!rule||rule.inheritance!=="AR"||!obDomesticCanaryName(rule.species)||v22Norm(rule.mutation)!=="bianco recessivo")return null;
+  const sex=mg==="?"&&fg==="aa"?"M":fg==="?"&&mg==="aa"?"F":null;
+  if(!sex)return null;
+  const yellow=v235SelectedSubject(sex);
+  if(!yellow||!v22SpeciesCompatible(yellow,rule)||!v22Norm(yellow.sesso).startsWith(sex==="M"?"masch":"femm")||!["giallo intenso","giallo brinato","giallo mosaico"].includes(v22Norm(yellow.mutazione))||v22KnownGenotype(yellow,rule,sex)!=="?")return null;
+  const cases=["AA","Aa"].map(genotype=>({genotype,rows:v22RowsFor(rule,sex==="M"?genotype:mg,sex==="F"?genotype:fg)}));
+  return cases.every(x=>x.rows&&x.rows.length)?cases:null;
+}
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="A2R"?v21AutosomalPair(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
@@ -13498,7 +13538,9 @@ function v2312GeneticsSelfTest(){
   add("Pre-controllo coppia presente", typeof v235Precheck==="function");
   add("Registro casi complessi presente", Array.isArray(V239_COMPLEX_RULES) && V239_COMPLEX_RULES.length>0);
   add("Sistema aviare ZZ/ZW documentato", document.getElementById("v2311SexLinkedRule")!==null);
-  add("Dati DA_VERIFICARE esclusi dalla certezza", String(v22KnownGenotype).includes("DA_VERIFICARE"));
+  add("Incrocio recessivo aa × AA: tutti portatori", (()=>{const rows=v21Autosomal("aa","AA","AR");return rows?.length===1&&rows[0].genotype==="Aa"&&rows[0].carrier==="Sì"&&rows[0].p===1;})());
+  add("Incrocio recessivo aa × Aa: metà mutati e metà portatori", (()=>{const rows=v21Autosomal("aa","Aa","AR");return rows?.length===2&&rows.some(x=>x.genotype==="aa"&&x.p===.5)&&rows.some(x=>x.genotype==="Aa"&&x.carrier==="Sì"&&x.p===.5);})());
+  add("Genotipo sconosciuto escluso",v21Autosomal("?","AA","AR")===null);
   add("Regole alleliche protette dal precheck", String(v235Precheck).includes("RELAZIONE_ALLELICA"));
   const failed=tests.filter(t=>!t.ok);
   const result={ok:failed.length===0,tests};
@@ -13664,8 +13706,9 @@ const v22OldRefreshParents=v21RefreshGeneticParents;
 v21RefreshGeneticParents=function(){
   v22OldRefreshParents();
   const m=document.getElementById("v22GenMaschioSoggetto"),f=document.getElementById("v22GenFemminaSoggetto");
-  if(m&&m.value)v22ApplyRegisteredSubject("M");
-  if(f&&f.value)v22ApplyRegisteredSubject("F");
+  if(m)v22ApplyRegisteredSubject("M");
+  if(f)v22ApplyRegisteredSubject("F");
+  v237PairAudit();
 };
 document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("v236DossierSubject")?.addEventListener("change",v236RenderDossier);
@@ -13676,6 +13719,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
     document.getElementById("v22GenMaschioSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("M"));
   document.getElementById("v22GenFemminaSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("F"));
+  ["v21GenMaschio","v21GenFemmina"].forEach(id=>document.getElementById(id)?.addEventListener("change",()=>{const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";}));
   document.getElementById("v22GenAggiornaPortatori")?.addEventListener("click",v22InferCertainCarriers);
 
 });
@@ -13912,37 +13956,51 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.addEventListener("pagehide",v248PersistVisible);window.addEventListener("beforeunload",v248PersistVisible);
   // Ricerca scheda e selettori fanno parte della sezione originale.
   // Risultato genetico leggibile: spiegazione principale semplice, dettagli tecnici apribili.
-  window.v21RenderCalc=function(rows,rule){
-    const box=document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
+  window.v21RenderCalc=function(rows,rule,target=null){
+    const box=target||document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
     const isCarrier=r=>r.carrier==="Portatore"||r.carrier==="Sì";
     function pct(n){return v21Pct(n/total);}
+    // Presentation only: never infer other loci from a generic non-mutated phenotype.
+    const italian=(typeof v1811Lingua==="undefined"||v1811Lingua==="it");
+    const parents=["M","F"].map(v235SelectedSubject);
+    const yellowBase=italian&&rule.inheritance==="AR"&&obDomesticCanaryName(rule.species)&&v22Norm(rule.mutation)==="bianco recessivo"&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&v22Norm(p.mutazione)==="bianco recessivo")&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&["giallo intenso","giallo brinato","giallo mosaico"].includes(v22Norm(p.mutazione)));
     function simpleLabel(r){
-      if(rule.inheritance==="ADL")return r.phenotype.toUpperCase();
-      if(rule.inheritance==="SLID")return (r.sex+" — "+r.phenotype+" — "+mut).toUpperCase();
-      if(rule.inheritance==="ID")return (r.phenotype+" — "+mut).toUpperCase();
-      if(rule.inheritance==="ZAL")return (r.sex+" — "+r.phenotype).toUpperCase();
-      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
-      if(rule.inheritance==="AR"){
-        if(r.phenotype==="Mutato")return mut.toUpperCase();
-        if(isCarrier(r))return (t("carrier")+" "+mut).toUpperCase();
-        return (t("normal")+" "+mut+" / "+t("notCarry")).toUpperCase();
+      const sex=r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):"";
+      const prefix=sex?sex+" — ":"";
+      const normal=name=>italian?"Senza "+name:t("normal")+" "+name;
+      const carrier=name=>italian?"Portatori di "+name:t("carrier")+" "+name;
+      const format=(mode,phenotype,name,hasCarrier,carrierName)=>{
+        if(mode==="AR"||mode==="SLR"){
+          if(/^Mutat[oa]$/.test(phenotype))return name;
+          return hasCarrier?carrier(name):normal(name)+(italian?" (non portatori)":" / "+t("notCarry"));
+        }
+        if(mode==="AD")return /^Mutat[oa]$/.test(phenotype)?name:normal(name);
+        if(mode==="ID"||mode==="SLID")return /^Non mutat/.test(phenotype)?normal(name):name+" — "+phenotype;
+        return phenotype+(hasCarrier?" / "+carrier(carrierName||name):"");
+      };
+      if(yellowBase){
+        if(r.genotype==="aa")return "BIANCHI RECESSIVI";
+        if(r.genotype==="Aa")return "GIALLI PORTATORI DI BIANCO RECESSIVO";
+        if(r.genotype==="AA")return "GIALLI NON PORTATORI DI BIANCO RECESSIVO";
       }
-      if(rule.inheritance==="AD"){
-        if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("critical");
-        return r.phenotype==="Mutato"?mut.toUpperCase():(t("normal")+" "+mut).toUpperCase();
+      if(rule.inheritance==="LIN"){
+        const id=String(r.genotype).split("|")[0],line=rule.lineages?.find(l=>l.id===id);
+        if(line){
+          const phenotype=r.phenotype.startsWith(line.label+": ")?r.phenotype.slice(line.label.length+2):r.phenotype;
+          const named=r.carrier!=="No"&&r.carrier!=="—";
+          return (prefix+format(line.inheritance,phenotype,line.label,named,isCarrier(r)?line.label:r.carrier)).toUpperCase();
+        }
       }
-      if(r.sex==="Maschio"&&isCarrier(r))return (t("males")+" — "+t("carriers")+" "+mut).toUpperCase();
-      if(r.sex==="Maschio"&&r.phenotype==="Mutato")return (t("males")+" — "+mut).toUpperCase();
-      if(r.sex==="Femmina"&&r.phenotype==="Mutata")return (t("females")+" — "+mut).toUpperCase();
-      return ((r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):r.sex)+" — "+t("normal")+" "+mut).toUpperCase();
+      const named=r.carrier!=="No"&&r.carrier!=="—";
+      return (prefix+format(rule.inheritance,r.phenotype,mut,named,isCarrier(r)?mut:r.carrier)).toUpperCase();
     }
     function desc(r){
       if(rule.inheritance==="ADL")return r.genotype==="AA"?"Esito letale al concepimento.":"Genotipo "+r.genotype+".";
       if(rule.inheritance==="SLID")return "Genotipo "+r.genotype+". Il fattore è espresso anche nel maschio eterozigote; la femmina ha un solo cromosoma Z.";
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
       if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
-      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
-      if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
+      if(["ZBA","AAL","ASR","A2R","LIN"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"&&r.carrier!=="—"?(isCarrier(r)?"Portatore della mutazione della linea selezionata.":"Portatore di "+r.carrier+"."):"Nessun allele recessivo nascosto indicato dal modello selezionato.");
+      if(rule.inheritance==="AR"){if(yellowBase)return "Ipotesi di fondo lipocromico giallo; intenso/brinato e altri caratteri non calcolati.";if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
       if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
     }

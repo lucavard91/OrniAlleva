@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.95"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.96"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3128,7 +3128,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.95";
+const OB_APP_VERSION="34.18.96";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3205,7 +3205,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.95","title":"OrniAlleva — Aggiornamento genetica","notes":["21 nuove associazioni calcolabili: 574 su 685 attive, con genotipi certi.","16 fenotipi non calcolabili documentati, 590 associazioni gestite complessivamente.","Nuove regole e correzioni genetiche allineate a Sviluppo V34.18.95. Account, dati allevamento e impostazioni Clienti invariati."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.96","title":"OrniAlleva — Registrazione e sicurezza account","notes":["Nuova pagina di conferma della registrazione e richiesta di un nuovo collegamento.","Recupero password tramite collegamento o codice di sicurezza.","E-mail di attivazione automatica con durata e scadenza della prova e protezione dai duplicati.","Dati di allevamento e catalogo genetico Clienti invariati."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4693,6 +4693,12 @@ function chiudiRecuperaAccount(){
   toggle("resetScreen",false);
   $("recoverAccountMessage").textContent="";
 }
+function obRecoveryRedirect(){
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace("T","-").slice(0,15);
+  const bytes=crypto.getRandomValues(new Uint8Array(2));
+  const ref=stamp+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  return new URL("recovery.html",window.location.href).href+"?request="+ref;
+}
 async function inviaRecuperaAccount(){
   const email=valore("recoverAccountEmail");
   if(!email){
@@ -4703,9 +4709,7 @@ async function inviaRecuperaAccount(){
   const box=$("recoverAccountMessage");
   try{
     box.textContent="Invio della richiesta in corso...";
-    const redirectTo=
-      window.location.origin+
-      window.location.pathname;
+    const redirectTo=obRecoveryRedirect();
     const {error}=await sb.auth.resetPasswordForEmail(
       email,
       {redirectTo}
@@ -4725,7 +4729,7 @@ async function mostraRecupero(){
   const email=valore("loginEmail");
   if(!email){msg("Inserisci prima la tua email, poi tocca Password dimenticata.");return;}
   try{
-    const redirectTo=window.location.origin+window.location.pathname;
+    const redirectTo=obRecoveryRedirect();
     const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
     if(error){msg(error.message);return;}
     msg("Se l'indirizzo è registrato, riceverai un'email per reimpostare la password.",true);

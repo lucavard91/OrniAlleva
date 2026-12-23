@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.96"><meta name="ornibreed-release-channel" content="production">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.108"><meta name="ornibreed-release-channel" content="production">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2333,6 +2333,9 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 <div class="card"><h4>♀ Femmina</h4><p id="v34PairFRegistered" class="small" hidden></p><div id="v34PairFManual"><label for="v34PairFSearch">Cerca mutazione / fenotipo</label><div class="ob-catalog-field"><input id="v34PairFSearch" type="text" autocomplete="off" placeholder="Scrivi o seleziona mutazione" aria-controls="v34PairFSuggestions" aria-expanded="false"><div id="v34PairFSuggestions" class="ob-inline-suggestions hidden" hidden></div><button id="v34PairFOpen" type="button" class="ob-catalog-open" aria-label="Apri elenco fenotipi">›</button></div><select id="v34PairFPhenotype" class="hidden" hidden aria-hidden="true" tabindex="-1"><option value="">— Scegli mutazione —</option></select><label for="v34PairFMode">Portatori conosciuti</label><select id="v34PairFMode"><option value="unknown">Non conosco i portatori</option><option value="absent">Non portatore (certo) di…</option><option value="carrier">Portatore di…</option></select><div id="v34PairFTraitBox" hidden><label for="v34PairFTraitSearch">Mutazione da indicare</label><div class="ob-catalog-field"><input id="v34PairFTraitSearch" type="text" autocomplete="off" placeholder="Scrivi o seleziona mutazione" aria-controls="v34PairFTraitSuggestions" aria-expanded="false"><div id="v34PairFTraitSuggestions" class="ob-inline-suggestions hidden" hidden></div><button id="v34PairFTraitOpen" type="button" class="ob-catalog-open" aria-label="Apri elenco portatori">›</button></div><select id="v34PairFTrait" class="hidden" hidden aria-hidden="true" tabindex="-1"></select><button id="v34PairFAdd" type="button" class="secondary hidden" hidden>Aggiungi mutazione</button></div><div id="v34PairFList" class="small"></div><p class="small">Se non lo sai, lascia “Non conosco i portatori”.</p></div></div>
     <button id="v34PairCalculate" type="button" class="success">Calcola prole</button>
     <p id="v34PairStatus" role="status" aria-live="polite"></p>
+    <div id="v104Reports"></div>
+    <details id="v104Observed" hidden></details>
+    <details id="v105Family" hidden></details>
     <details id="v34PairAdvanced"><summary><b>Calcolo avanzato per singola regola genetica</b></summary>
     <label for="v21GenMutazioneSearch">2. Cerca mutazione / carattere</label>
     <input id="v21GenMutazioneSearch" type="search" autocomplete="off" placeholder="Prima scegli la specie" aria-label="Cerca mutazione" aria-controls="v21GenMutazioneSuggestions" disabled>
@@ -2400,6 +2403,10 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
           <option value="ID">Dominanza incompleta (SF/DF)</option>
           <option value="SLR">Recessiva legata al sesso (SLR)</option>
           <option value="SLID">Dominanza incompleta legata al sesso</option>
+          <option value="ALTX">Trasmissione degli alleli documentati</option>
+          <option value="ATX">Sola trasmissione autosomica</option>
+          <option value="MTX">Marcatore indicato nel referto</option>
+          <option value="ZTX">Sola trasmissione sul cromosoma Z</option>
         </select>
       </div>
     </div>
@@ -3128,7 +3135,7 @@ const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.96";
+const OB_APP_VERSION="34.18.108";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3205,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.96","title":"OrniAlleva — Registrazione e sicurezza account","notes":["Nuova pagina di conferma della registrazione e richiesta di un nuovo collegamento.","Recupero password tramite collegamento o codice di sicurezza.","E-mail di attivazione automatica con durata e scadenza della prova e protezione dai duplicati.","Dati di allevamento e catalogo genetico Clienti invariati."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.108","title":"OrniAlleva — Genetica e confronto tra coppie","notes":["Calcola prole ora copre 637 delle 689 voci attive, con 63 calcoli in più.","Per 42 voci si calcola solo la trasmissione della variante. L’aspetto dei nati resta da verificare.","Puoi confrontare i nati di più coppie e consultare scenari teorici separati dalle previsioni.","Per alcune varianti puoi confrontare due referti compatibili. Il confronto non modifica le schede dei soggetti."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4347,6 +4354,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 async function apriPagina(nome,opzioni={}){
   if(["registro","report","materiale_allevamento"].includes(nome)&&!obConsentiStampa())return;
   if(nome==="geneticaRisultato"&&!v34PairData.resultReady)nome="genetica";
+  if(nome!=="genetica")document.getElementById("v104Reports")?.replaceChildren();
   if(nome==="aiValutazione"&&!OB_AI_ENABLED)nome="soggetti";
   if(nome==="admin"){ window.location.assign(new URL("./admin.html?v=ornialleva-admin-341879",window.location.href).href); return; }
   const precedente=obPaginaVisibile();
@@ -9336,7 +9344,7 @@ box.innerHTML = `
       for(let offset=0;;offset+=1000){
         const gr=await sb.from("ob_app_genetic_catalog_v1")
           .select("taxon_id,mutation_id,mutazione,sinonimi,previsione_autorizzata")
-          .range(offset,offset+999);
+          .order("taxon_id").order("mutation_id").range(offset,offset+999);
         if(gr.error)throw gr.error;
         const page=arr(gr.data);pages.push(...page);
         if(page.length<1000)break;
@@ -12054,6 +12062,11 @@ async function v21RenderPortatori(filtro=""){
   }
 }
 function v21OpenGeneticPanel(name,preserve=false){
+  if(name!=="calcolo"||!preserve){
+    document.getElementById("v104Reports")?.replaceChildren();
+    document.getElementById("v104Observed")?.replaceChildren();
+    document.getElementById("v105Family")?.replaceChildren();
+  }
   const menu=document.getElementById("v21GenMenu");if(!menu)return;
   const panels=[...document.querySelectorAll("#genetica [data-genetic-panel]")],chosen=panels.find(p=>p.dataset.geneticPanel===name);
   menu.classList.toggle("hidden",!!chosen);panels.forEach(p=>p.classList.toggle("hidden",p!==chosen));
@@ -12440,6 +12453,69 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Rosella cremisi","mutation":"Turchese","inheritance":"AR","lineageCheck":"Confermo che entrambi i genitori sono Roselle cremisi con genotipi noti per Turchese e senza altri alleli della serie Blu.","excludedParentTraits":["aqua","blu","blue","parblue","seagreen","ibrido"],"note":"Turchese è un allele recessivo della serie Blu. Questo calcolo considera soltanto Turchese e l’allele ancestrale. Esclude Aqua, Blu, altre varianti e la tonalità esatta dei figli.","scopeLabel":"Turchese","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"NBvV, Pennant Rosella, Turchese, pp. 6 e 34 — https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=6"},
+  {"species":"Rosella occidentale","mutation":"Fallow Bronzo","inheritance":"AR","lineageCheck":"Confermo la linea Bronze Fallow della Rosella occidentale e i genotipi dei due genitori. Ho escluso Ino e altre varianti Fallow.","excludedParentTraits":["pale fallow","dun fallow","fallow pallido","ino","ibrido"],"note":"Per la linea Bronze Fallow della Rosella occidentale il modello è autosomico recessivo. Si considera solo la variante Bronzo rispetto all’allele ancestrale. Sono esclusi altri Fallow e Ino.","scopeLabel":"Fallow Bronzo","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"NBvV, Stanley Rosella, Bronze Fallow, p. 6 — https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=6"},
+  {"species":"Forpus conspicillatus","mutation":"Pezzato Dominante","inheritance":"AD","lineageCheck":"Confermo la linea dominante Pi e i genotipi di entrambi i genitori. Ho escluso Ino, altre pezzature e linee di ereditarietà incerta.","excludedParentTraits":["ino","pezzato recessivo","pastello","diluito","ibrido"],"note":"Solo per la linea autosomica dominante Pi del Forpus dagli occhiali. La pezzatura da sola non identifica la linea o il numero di copie. Le percentuali riguardano il concepimento. Estensione delle macchie e vitalità non sono previste.","scopeLabel":"Pezzato Dominante","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"Forpus Mania e Dribbr, Forpus conspicillatus, Pezzato dominante Pi — https://www.forpus.it/MutConPied.html"},
+  {"species":"Forpus passerinus","mutation":"Misty","inheritance":"ID","scopeLabel":"Misty","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"NBvV, Forpus passerinus, pag. 33 — https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf#page=33","note":"Misty ha dominanza incompleta. Si calcolano assenza, singolo e doppio fattore per entrambi i sessi. Usa la regola solo per Misty identificato nella linea e per genitori con numero di fattori noto. Il colore esatto e gli altri fattori restano esclusi.","excludedParentTraits":["fallow","fattore scuro","dark","khaki","ino","grigio","grey","ibrido"],"lineageCheck":"Confermo Misty nella linea di Forpus passerinus e il numero di fattori in entrambi i genitori. Ho escluso il fattore Scuro e altre varianti."},
+  {"species":"Rosella comune","mutation":"Aqua","inheritance":"ALTX","scopeLabel":"Serie Aqua e Blu","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Platycercus eximius, segnalazione Aqua e serie allelica KBOF — https://pennant-mutation.cmonsite.fr/mutations-platycerques-p139846.html","note":"Una segnalazione di Aqua nella Rosella comune non dimostra l’identità della linea. Usa il calcolo solo se i due genotipi sono documentati allo stesso locus autosomico. WT indica l’allele di riferimento. Sono esclusi Turchese, Parblue generico e previsioni del colore.","lineageCheck":"Confermo per entrambi i genitori gli alleli documentati allo stesso locus autosomico e l’identificazione di Aqua distinta da Turchese.","excludedParentTraits":["turchese","turquoise","parblue","par-blue","ibrido"],"alleles":["WT","Aqua","Blu"],"phenotypes":{"WT/WT":"Due alleli di riferimento","WT/Aqua":"Un allele di riferimento e uno Aqua","WT/Blu":"Un allele di riferimento e uno Blu","Aqua/Aqua":"Due alleli Aqua","Aqua/Blu":"Un allele Aqua e uno Blu","Blu/Blu":"Due alleli Blu"}},
+  {"species":"Pyrrhura molinae","mutation":"Fattore Scuro","inheritance":"ATX","scopeLabel":"Scuro (D)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"NBvV, Pyrrhura 2024, tabella a pagina 9, D incerto e V distinto — https://www.nbvv.nl/wp-content/uploads/herkenning-omschrijving-pyrrhura-2019-2024.pdf#page=9","note":"La tabella NBvV distingue D da Viola e indica D come incerto nella specie. Una linea descritta inizialmente come Scuro è risultata Viola. Per una linea D documentata si calcolano soltanto le copie ereditate.","lineageCheck":"Confermo che i documenti dei due genitori distinguono il fattore autosomico D da Viola e indicano il numero di copie.","excludedParentTraits":["viola","violet","ibrido"],"doseLabels":{"AA":"Nessuna copia del fattore Scuro (D)","Aa":"Una copia del fattore Scuro (D)","aa":"Due copie del fattore Scuro (D)"}},
+  {"species":"Neophema splendida","mutation":"Fattore Scuro","inheritance":"ATX","scopeLabel":"Scuro (D)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Dribbr, Neophema splendida, fattore D e standard KBOF — https://dribbr.app/atlas/species/neophema-splendida/","note":"Il repertorio descrive D come fattore autosomico, ma le fonti sulla specie non concordano. Nel verde intenso può intervenire Viola. Usa D solo se identificato nella linea. Il risultato indica solo le copie ereditate. Il colore resta indeterminato.","lineageCheck":"Confermo il fattore autosomico D distinto da Viola e il numero di copie documentato nei due genitori.","excludedParentTraits":["viola","violet","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Scuro (D)","Aa":"Una copia della variante Scuro (D)","aa":"Due copie della variante Scuro (D)"}},
+  {"species":"Agapornis pullarius","mutation":"Misty","inheritance":"MTX","scopeLabel":"Misty (Mt)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"AGASSCOM, gruppo 7, Misty Mt — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-7-agapornis-pullarius/","note":"AGASSCOM elenca Mt per Agapornis pullarius senza spiegare la sigla AC. Un secondo repertorio non elenca mutazioni per la specie. Usa il calcolo solo se entrambi i referti identificano la stessa variante, il cromosoma e le copie. Il risultato indica solo le copie ereditate. Il colore resta indeterminato.","lineageCheck":"Ho verificato lo stesso marcatore della linea Misty nei due referti di Agapornis pullarius, con posizione e copie per entrambi.","excludedParentTraits":["diluito","fallow","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Misty (Mt)","Aa":"Una copia della variante Misty (Mt)","aa":"Due copie della variante Misty (Mt)"}},
+  {"species":"Amazzone ali arancioni","mutation":"Lutino (NSL Ino)","inheritance":"ATX","scopeLabel":"Lutino NSL (ino1)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"NeorniLab, Amazona amazonica, NSL ino1 e World Wide Birds — https://www.neornilab.be/it/analisi/amazona-amazonica-amazzone-dalle-ali-arancioni","note":"Il laboratorio segnala la ricerca in corso per NSL ino1. La descrizione del Lutino non stabilisce il genotipo. Serve una conferma indipendente della stessa variante autosomica nei due genitori. Un semplice referto positivo non basta. Il risultato indica solo le copie ereditate. Il colore resta indeterminato.","lineageCheck":"Confermo che i documenti dei due genitori identificano la stessa variante autosomica NSL ino1 in Amazona amazonica e il numero di copie.","excludedParentTraits":["sesso-legato","legato al sesso","auropalliata","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Lutino NSL (ino1)","Aa":"Una copia della variante Lutino NSL (ino1)","aa":"Due copie della variante Lutino NSL (ino1)"}},
+  {"species":"Diamante di Coloria","mutation":"Avorio","inheritance":"ZTX","scopeLabel":"Verde mare (Z)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"E. Ciccarelli, Diamante Coloria e Parrotfinches Club — https://allevamentoeneaciccarelli.com/altri-estrildidi-2/genere-erythrura/diamante-coloria/","note":"Per il Coloria è descritta una linea Verde mare legata al sesso. La categoria Avorio da sola non identifica la linea. Questa simulazione è riservata a chi ha documentato Verde mare sullo Z nei due genitori. Il risultato indica solo le copie ereditate. Il colore resta indeterminato.","lineageCheck":"Confermo che in questa genealogia Avorio identifica Verde mare di Erythrura coloria sul cromosoma Z, distinto da Lutino, e conosco i due genotipi.","excludedParentTraits":["lutino","ibrido"]},
+  {"species":"Diamante Quadricolore","mutation":"Avorio","inheritance":"ZTX","scopeLabel":"Verde mare (Z)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"E. Ciccarelli, Diamante Quadricolore e Parrotfinches Club — https://allevamentoeneaciccarelli.com/altri-estrildidi-2/genere-erythrura/diamante-quadricolore/","note":"Nel Quadricolore la linea Verde mare è descritta come legata al sesso. La forma a ventre giallo è diversa. Il solo nome Avorio non identifica la linea. Serve conferma della variante Verde mare sullo Z. Il risultato indica solo le copie ereditate. Il colore resta indeterminato.","lineageCheck":"Confermo che in questa genealogia Avorio indica Verde mare di Erythrura prasina sul cromosoma Z. Ho verificato i due genotipi ed escluso la forma a ventre giallo.","excludedParentTraits":["ventre giallo","giallo","ibrido"]},
+  {"species":"Parrocchetto monaco","mutation":"Blu 2","inheritance":"ATX","scopeLabel":"Allele bl²","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Dribbr, Myiopsitta monachus, bl² da confermare — https://dribbr.app/atlas/species/myiopsitta-monachus/","note":"Il repertorio segnala bl² come incerto nel Monaco. Il numero 2 sul cartellino e l’aspetto del piumaggio non bastano. Usa solo una linea documentata con bl² e allele di riferimento. Escluse le combinazioni con altri alleli della serie. Il risultato indica solo le copie ereditate. Il colore resta indeterminato.","lineageCheck":"Confermo che bl² è identificato nella mia linea e che sono documentate le copie dei due genitori, senza altri alleli della serie Blu.","excludedParentTraits":["blu 1","aqua","turchese","turquoise","parblue","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Allele bl²","Aa":"Una copia della variante Allele bl²","aa":"Due copie della variante Allele bl²"}},
+  {"species":"Agapornis roseicollis","mutation":"Blu","inheritance":"ATX","scopeLabel":"Blu (b)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"AGASSCOM, gruppo 1, Blue b e standard del Roseicollis — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-1-agapornis-roseicollis/","note":"Il blu da mostra può derivare dalla selezione del Turchese. Questo modello riguarda solo l’allele b della tabella AGASSCOM, la cui presenza nella specie è discussa. Per Aqua o Turchese scegli la rispettiva regola. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo l’allele b identificato separatamente da Aqua e Turchese, senza altri alleli della serie.","excludedParentTraits":["aqua","turchese","turquoise","parblue","avorio"],"doseLabels":{"AA":"Nessuna copia della variante Blu (b)","Aa":"Una copia della variante Blu (b)","aa":"Due copie della variante Blu (b)"}},
+  {"species":"Amadina fasciata","mutation":"Grigio","inheritance":"ATX","scopeLabel":"Grigio","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"NBvV, tabella delle mutazioni, Bandvink, nota 3 — https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf#page=4","note":"La NBvV descrive un modello recessivo ma segnala che la mutazione Grigio è ancora incerta. Un soggetto grigiastro, un Opale o una selezione di colore non dimostrano la presenza del fattore. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo un singolo fattore Grigio autosomico documentato nella linea, distinto da Opale.","excludedParentTraits":["opale","opaal","opal","isabel"],"doseLabels":{"AA":"Nessuna copia della variante Grigio","Aa":"Una copia della variante Grigio","aa":"Due copie della variante Grigio"}},
+  {"species":"Amazzone nuca gialla","mutation":"Cinnamon-like","inheritance":"MTX","scopeLabel":"Cinnamon-like","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"DNA Lab, Yellow-naped Amazon, Cinnamon Like — https://dnalab.co.il/en/product-tag/cinnamon-like/","note":"Il laboratorio elenca Cinnamon-like per l’Amazzone nuca gialla. Il nome non indica su quale cromosoma si trovi la variante. Servono due referti che specifichino lo stesso marcatore, la posizione e il numero di copie. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo lo stesso marcatore Cinnamon-like nei referti di entrambi i genitori, con cromosoma e copie indicati.","excludedParentTraits":["cannella","lutino","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Cinnamon-like","Aa":"Una copia della variante Cinnamon-like","aa":"Due copie della variante Cinnamon-like"}},
+  {"species":"Amazzone nuca gialla","mutation":"Lutino (NSL Ino)","inheritance":"ATX","scopeLabel":"Lutino NSL","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"DNA Lab, Yellow-naped Amazon, Lutino (NSL) — https://dnalab.co.il/en/product-tag/lutino-nsl/","note":"Il laboratorio elenca Lutino NSL. Serve conferma autosomica della stessa variante nei due genitori. Un soggetto giallo o un referto senza numero di copie non consentono il calcolo. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo la stessa variante autosomica Lutino NSL e il numero di copie riportato per entrambi i genitori.","excludedParentTraits":["sesso-legato","ino legato al sesso","cinnamon-like"],"doseLabels":{"AA":"Nessuna copia della variante Lutino NSL","Aa":"Una copia della variante Lutino NSL","aa":"Due copie della variante Lutino NSL"}},
+  {"species":"Bolborhynchus lineola","mutation":"Cannella","inheritance":"ZTX","scopeLabel":"Cannella","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Lineolated Parrot e Lineolated Parakeet Society — https://www.birdsevolutionpro.com/en/genetic-calculator/bolborhynchus-lineola","note":"Questo modello riguarda solo la linea Cinnamon sul cromosoma Z. In Belgio anche il Grigio Ala veniva chiamato Cannella. Se si tratta di Grigio Ala usa la sua regola. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo la variante Cinnamon sul cromosoma Z, distinta dal Grigio Ala.","excludedParentTraits":["grigio ala","greywing","graywing","diluito dominante"]},
+  {"species":"Fanello","mutation":"Agata","inheritance":"MTX","scopeLabel":"Agata (agate1)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"NeorniLab, Linaria cannabina, agate1 — https://www.neornilab.be/analyses/linaria-cannabina-common-linnet","note":"NeorniLab elenca il test agate1 per il Fanello. La sola dicitura Agata non stabilisce la trasmissione. Usa i dati dei referti, senza applicare la regola del Cardellino o del Canarino. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo due referti per lo stesso marcatore agate1 con cromosoma e copie indicati per ciascun genitore.","excludedParentTraits":["bruno","brown","satiné","isabella"],"doseLabels":{"AA":"Nessuna copia della variante Agata (agate1)","Aa":"Una copia della variante Agata (agate1)","aa":"Due copie della variante Agata (agate1)"}},
+  {"species":"Neophema elegans","mutation":"Viola","inheritance":"ATX","scopeLabel":"Viola","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Elegant Parrot e Neophema Studiegroep — https://birdsevolutionpro.com/en/genetic-calculator/neophema-elegans","note":"La linea Viola dell’Elegante non è confermata in modo uniforme nelle fonti. La tinta della fronte e l’intensità del verde non identificano il fattore. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo il fattore Viola autosomico in una linea documentata di Neophema elegans.","excludedParentTraits":["fattore scuro","dark factor","splendida","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Viola","Aa":"Una copia della variante Viola","aa":"Due copie della variante Viola"}},
+  {"species":"Neophema petrophila","mutation":"Cannella","inheritance":"ZTX","scopeLabel":"Cannella","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Rock Parrot e Neophema Studiegroep — https://birdsevolutionpro.com/en/genetic-calculator/neophema-petrophila","note":"Il gruppo di studio descrive Cannella e Fallow come probabili. Questa simulazione vale solo per la linea Cinnamon legata allo Z. Gli occhi rossi da soli non permettono di distinguerla da Fallow. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo la linea Cinnamon di Neophema petrophila sul cromosoma Z, distinta da Fallow.","excludedParentTraits":["fallow","isabella","ibrido"]},
+  {"species":"Neophema petrophila","mutation":"Fallow","inheritance":"ATX","scopeLabel":"Fallow","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Rock Parrot e Neophema Studiegroep — https://birdsevolutionpro.com/en/genetic-calculator/neophema-petrophila","note":"La presenza di Fallow nel Parrocchetto di roccia resta incerta. Occorre identificare lo stesso fattore autosomico recessivo in entrambi i genitori. Sono escluse le combinazioni tra tipi diversi di Fallow. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo una sola variante Fallow autosomica di Neophema petrophila, distinta da Cinnamon.","excludedParentTraits":["cannella","cinnamon","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Fallow","Aa":"Una copia della variante Fallow","aa":"Due copie della variante Fallow"}},
+  {"species":"Rosella cremisi","mutation":"Opalino","inheritance":"ZTX","scopeLabel":"Opalino","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Crimson Rosella e NBvV, Pennant rosella — https://www.birdsevolutionpro.com/en/genetic-calculator/platycercus-elegans","note":"Il calcolatore di riferimento elenca l’Opalino sullo Z, mentre la NBvV non lo include nell’elenco della Rosella cremisi. Sono esclusi gli ibridi e la Rosella comune. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo una linea documentata di Platycercus elegans con Opalino legato allo Z.","excludedParentTraits":["eximius","rosella comune","ibrido","ibrida"]},
+  {"species":"Kakariki fronte rossa","mutation":"Ino Autosomico","inheritance":"ATX","scopeLabel":"Ino autosomico (NSL)","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Red-crowned Parakeet e NBvV, Kakariki — https://birdsevolutionpro.com/en/genetic-calculator/cyanoramphus-novaezelandiae","note":"Il termine Lutino nel Kakariki può descrivere anche una combinazione di Cannella e Fallow. Serve un fattore NSL autonomo già identificato nel fronte rossa. Non vale per Ino legato allo Z. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo il singolo fattore Ino autosomico nel fronte rossa, distinto da Ino legato allo Z e da Cannella con Fallow.","excludedParentTraits":["cannella","cinnamon","fallow","sesso-legato","ino legato al sesso","forbesi","auriceps"],"doseLabels":{"AA":"Nessuna copia della variante Ino autosomico (NSL)","Aa":"Una copia della variante Ino autosomico (NSL)","aa":"Due copie della variante Ino autosomico (NSL)"}},
+  {"species":"Neophema elegans","mutation":"Blu","inheritance":"ATX","scopeLabel":"Blu","aliases":[],"requiresExplicitGenotypes":true,"transmissionOnly":true,"status":"TRASMISSIONE_CONDIZIONATA","source":"Birds Evolution Pro, Elegant Parrot e Neophema Studiegroep — https://birdsevolutionpro.com/en/genetic-calculator/neophema-elegans","note":"Il gruppo di studio non elenca Blu tra le linee confermate dell’Elegante. Il calcolo presuppone una linea Blu autosomica identificata in Neophema elegans. Restano esclusi Turchese e altri alleli della serie. Solo copie ereditate, senza previsione del colore.","lineageCheck":"Confermo la variante Blu autosomica documentata in Neophema elegans, senza altri alleli della serie.","excludedParentTraits":["turchese","turquoise","aqua","parblue","splendida","ibrido"],"doseLabels":{"AA":"Nessuna copia della variante Blu","Aa":"Una copia della variante Blu","aa":"Due copie della variante Blu"}},
+  {"species":"Agapornis pullarius","mutation":"Aqua","inheritance":"AR","scopeLabel":"Aqua (aq)","aliases":[],"source":"AGASSCOM, gruppo 7, fattori originali di Agapornis pullarius — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-7-agapornis-pullarius/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la variante Aqua aq recessiva e l’assenza di altri alleli della serie per questo incrocio.","note":"La serie Aqua ha più alleli. Il calcolo ammette solo aq e l’allele selvatico. Esclusi altri alleli e incroci tra varianti. Modello AGASSCOM. L’atlante Dribbr non registra ancora varianti per questa specie. Solo copie trasmesse, senza previsione del colore.","excludedParentTraits":["blu","blue","turchese","turquoise","parblue"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di aq","Aa":"Una copia di aq","aa":"Due copie di aq"}},
+  {"species":"Agapornis pullarius","mutation":"Fattore Scuro","inheritance":"ID","scopeLabel":"Fattore scuro (D)","aliases":[],"source":"AGASSCOM, gruppo 7, fattori originali di Agapornis pullarius — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-7-agapornis-pullarius/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato il fattore D a dominanza incompleta per questo incrocio.","note":"Servono dosi note del fattore D a dominanza incompleta. Una tonalità scura non identifica D e non basta per distinguerlo da Misty. Modello AGASSCOM. L’atlante Dribbr non registra ancora varianti per questa specie. Solo copie trasmesse, senza previsione del colore.","excludedParentTraits":["misty","grigio","grey","viola"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di D","Aa":"Una copia di D","AA":"Due copie di D"}},
+  {"species":"Agapornis pullarius","mutation":"Bronze Fallow","inheritance":"AR","scopeLabel":"Bronze Fallow (fbr)","aliases":[],"source":"AGASSCOM, gruppo 7, fattori originali di Agapornis pullarius — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-7-agapornis-pullarius/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la linea recessiva Bronze Fallow fbr per questo incrocio.","note":"Seleziona solo la linea Bronze Fallow fbr recessiva. Il colore degli occhi e la dicitura generica Fallow non la distinguono dal Pale Fallow. Modello AGASSCOM. L’atlante Dribbr non registra ancora varianti per questa specie. Solo copie trasmesse, senza previsione del colore.","excludedParentTraits":["pale fallow","fallow pallido","fallow giallo","dun fallow","lutino"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di fbr","Aa":"Una copia di fbr","aa":"Due copie di fbr"}},
+  {"species":"Agapornis pullarius","mutation":"Diluito","inheritance":"AR","scopeLabel":"Diluito (Dil)","aliases":[],"source":"AGASSCOM, gruppo 7, fattori originali di Agapornis pullarius — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-7-agapornis-pullarius/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la linea recessiva Dil per questo incrocio.","note":"Vale per la linea Dil recessiva. Sono esclusi gli altri fattori che schiariscono il piumaggio. La tonalità da sola non identifica Dil. Modello AGASSCOM. L’atlante Dribbr non registra ancora varianti per questa specie. Solo copie trasmesse, senza previsione del colore.","excludedParentTraits":["fallow","misty","edged","lutino"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di Dil","Aa":"Una copia di Dil","aa":"Due copie di Dil"}},
+  {"species":"Agapornis pullarius","mutation":"Pale Fallow","inheritance":"AR","scopeLabel":"Pale Fallow (fpl)","aliases":[],"source":"AGASSCOM, gruppo 7, fattori originali di Agapornis pullarius — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-7-agapornis-pullarius/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la linea recessiva Pale Fallow fpl per questo incrocio.","note":"Seleziona solo la linea Pale Fallow fpl recessiva. Sono esclusi Bronze Fallow e gli incroci tra linee Fallow diverse. Modello AGASSCOM. L’atlante Dribbr non registra ancora varianti per questa specie. Solo copie trasmesse, senza previsione del colore.","excludedParentTraits":["bronze fallow","fallow bronzo","dun fallow","lutino"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di fpl","Aa":"Una copia di fpl","aa":"Due copie di fpl"}},
+  {"species":"Forpus coelestis","mutation":"Viola","inheritance":"ID","scopeLabel":"Viola (V)","aliases":[],"source":"KBOF 2013 e NBvV 2024, Forpus coelestis, Violet — https://www.kbof.be/uploads/Standaardeisen/standaard_forpussen_versie_2013.pdf#page=4","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato il fattore V documentato nella mia linea, distinto dal fattore Scuro per questo incrocio.","note":"KBOF e NBvV descrivono il modello V a dominanza incompleta. La NBvV nel 2024 lo indica come non ancora presente nella specie. Usa solo il numero di copie di V già accertato nella linea. Il Cobalto da solo non identifica V. Solo copie trasmesse, senza previsione del colore.","excludedParentTraits":["misty","grigio","grey"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di V","Aa":"Una copia di V","AA":"Due copie di V"}},
+  {"species":"Rosella occidentale","mutation":"Diluito","inheritance":"AR","scopeLabel":"Diluito australiano","aliases":["Dilute"],"source":"iFauna, Rosela žlutolící e Birds Evolution Pro, Western Rosella — https://www.ifauna.cz/okrasne-ptactvo/clanky/r/detail/6826/7590-rosela-zlutolici/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la linea australiana Dilute recessiva per questo incrocio.","note":"Vale per la linea australiana Dilute autosomica recessiva con genotipi certi. Pastello, Faded e altre diluizioni restano escluse.","excludedParentTraits":["faded","pastello","pastel","fallow"]},
+  {"species":"Agapornis taranta","mutation":"Becco Arancione","inheritance":"AR","scopeLabel":"Becco arancione (ob)","aliases":["Orange Beak"],"source":"Dribbr, Agapornis taranta, ob e KBOF, Witte Spreeuwen, ottobre 2017 — https://dribbr.app/atlas/species/agapornis-taranta/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la variante recessiva ob per questo incrocio.","note":"Per la variante ob della linea autosomica recessiva. Il normale colore del becco e la maschera arancione non identificano il genotipo.","excludedParentTraits":["maschera arancione","orange face","orange mask"]},
+  {"species":"Ciuffolotto","mutation":"Satinet","inheritance":"ZTX","scopeLabel":"Satinet","aliases":["Satinette","Satiné"],"source":"NeorniLab, Ciuffolotto, Satinette e Birds Evolution Pro, Eurasian Bullfinch — https://www.neornilab.be/analyses/pyrrhula-pyrrhula-eurasian-bullfinch","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la variante Satinet legata al cromosoma Z per questo incrocio.","note":"Solo per una linea Satinet con trasmissione confermata sul cromosoma Z. Il calcolo distingue maschi e femmine e indica le copie ereditate. Il colore resta indeterminato.","excludedParentTraits":["ino autosomico","fallow","pastello"],"transmissionOnly":true},
+  {"species":"Forpus conspicillatus","mutation":"Fattore Scuro","inheritance":"ID","scopeLabel":"Fattore scuro D","aliases":[],"source":"D. Tornatore, Les Oiseaux du Monde, n. 394, febbraio 2022, p. 23 — https://fliphtml5.com/kpne/jkdh/22_02_ODM_NSL/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato il fattore D della linea a dominanza incompleta per questo incrocio.","note":"La fonte descrive una linea in sviluppo. Il calcolo indica quante copie di D riceve la prole se il fattore è già identificato. Un piumaggio scuro o Misty non basta a riconoscerlo.","excludedParentTraits":["misty","grigio","grey","viola"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di D","Aa":"Una copia di D","AA":"Due copie di D"}},
+  {"species":"Forpus xanthopterygius","mutation":"Ino","inheritance":"ZTX","scopeLabel":"Lutino","aliases":[],"source":"Forpus, Mutace e Birds Evolution Pro, Blue-winged Parrotlet — https://forpus.estranky.cz/clanky/mutace/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la linea Lutino legata al cromosoma Z di F. xanthopterygius per questo incrocio.","note":"Solo per la linea Lutino segnalata in F. xanthopterygius con trasmissione sul cromosoma Z confermata nei riproduttori. Si stimano le copie per sesso. Sono esclusi Ino autosomico, F. crassirostris e ibridi.","excludedParentTraits":["ino autosomico","nsl","crassirostris","coelestis","ibrido"],"transmissionOnly":true},
+  {"species":"Agapornis lilianae","mutation":"Pale","inheritance":"AD","scopeLabel":"Pale (Slt)","aliases":[],"source":"AGASSCOM, gruppo 5, Pale Slt e Dribbr, Agapornis lilianae — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-5-agapornis-lilianae/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la variante dominante Slt indicata come Pale per questo incrocio.","note":"Per la variante dominante introdotta Slt che AGASSCOM chiama Pale. Si calcolano solo le copie di Slt. Sono esclusi Pale Fallow, Pastello e le combinazioni con altre varianti.","excludedParentTraits":["pale fallow","fallow pallido","pastello","pastel","edged"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di Slt","Aa":"Una copia di Slt","AA":"Due copie di Slt"}},
+  {"species":"Parrocchetto Regina","mutation":"Pezzato","inheritance":"AR","scopeLabel":"Pezzato recessivo","aliases":[],"source":"iFauna, Mutace papoušků rodu Polytelis, parte II e standard NBvV 2023 — https://www.ifauna.cz/okrasne-ptactvo/clanky/r/detail/7206/7993-mutace-papousku-rodu-polytelis-dil-druhy","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la linea Pezzato recessivo documentata nella genealogia per questo incrocio.","note":"Lo standard NBvV lascia aperta l’ereditarietà del Pezzato generico. Si calcolano solo le copie per la linea recessiva descritta da iFauna, dopo conferma nella genealogia. Sono esclusi gli altri pezzati e il giallo a occhi scuri.","excludedParentTraits":["pezzato dominante","dominant pied","occhi scuri","occhio nero","faded"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di Pezzato recessivo","Aa":"Una copia di Pezzato recessivo","aa":"Due copie di Pezzato recessivo"}},
+  {"species":"Parrocchetto Regina","mutation":"Chiaro a Occhi Scuri","inheritance":"AR","scopeLabel":"Chiaro a occhi scuri (aᵈᵉᶜ)","aliases":["Dark Eyed Clear"],"source":"Dribbr, Polytelis anthopeplus, Dark Eyed Clear — https://dribbr.app/atlas/species/polytelis-anthopeplus/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la variante aᵈᵉᶜ e l’assenza di altri alleli dello stesso locus per questo incrocio.","note":"Si calcolano le copie di aᵈᵉᶜ in una linea recessiva identificata. Sono ammessi solo questo allele e quello selvatico. La dicitura Occhio Nero Giallo da sola non identifica la variante.","excludedParentTraits":["occhio nero giallo","pezzato","fallow","lutino","ino autosomico","faded"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di aᵈᵉᶜ","Aa":"Una copia di aᵈᵉᶜ","aa":"Due copie di aᵈᵉᶜ"}},
+  {"species":"Pappagallo della mulga","mutation":"Grigio Dominante","inheritance":"AD","scopeLabel":"Grigio dominante G","aliases":["Dominant Grey"],"source":"Dribbr, Psephotellus varius, Dominant Grey — https://dribbr.app/atlas/species/psephotellus-varius/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato il fattore dominante G di P. varius per questo incrocio.","note":"Il calcolo indica solo quante copie del fattore autosomico dominante G vengono trasmesse. L’aspetto grigio da solo non identifica il fattore né il numero di copie.","excludedParentTraits":["grigio recessivo","recessive grey","misty"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di G","Aa":"Una copia di G","AA":"Due copie di G"}},
+  {"species":"Psittacula eupatria","mutation":"Opalino","inheritance":"ZTX","scopeLabel":"Opalino (op)","aliases":["Opaline"],"source":"Dribbr, Psittacula eupatria, Opaline — https://dribbr.app/atlas/species/psittacula-eupatria/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","lineageCheck":"Confermo di aver identificato la variante op legata al cromosoma Z di P. eupatria per questo incrocio.","note":"Solo per l’Opalino op legato al cromosoma Z dell’Alessandrino. Si calcolano le copie per sesso con genotipi certi. Sono esclusi gli ibridi e il Parrocchetto dal collare.","excludedParentTraits":["krameri","collare","ibrido","ibrida"],"transmissionOnly":true},
+  {"species":"Parrocchetto Regina","mutation":"Turchese","inheritance":"AR","scopeLabel":"Turchese","aliases":[],"source":"W. S., Perruche mélanure, settembre 2019, p. 3 — https://v-assets.cdnsw.com/fs/Root/eojy0-Polytelis-anthopeplus.pdf#page=3","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Turchese recessivo della stessa linea rispetto all’ancestrale. Non usare il test blue1 come prova del Turchese. Esclusi Blu, altre varianti e incroci tra alleli diversi.","excludedParentTraits":["blue1","blue2","blu integrale","aqua","azzurro"]},
+  {"species":"Agapornis roseicollis","mutation":"Quartz","inheritance":"AR","scopeLabel":"Quartz","aliases":[],"source":"AGASSCOM, gruppo 1, Quartz — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-1-agapornis-roseicollis/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo la linea recessiva Quartz indicata come Marbled tipo 2 da AGASSCOM. Non dedurre il genotipo dalle ali chiare. Esclusi Marbled comune, Jasp ed eventuali combinazioni tra linee.","excludedParentTraits":["marbled","jasp","edged","ala grigia","pale"]},
+  {"species":"Agapornis roseicollis","mutation":"Snowy","inheritance":"AD","scopeLabel":"Snowy","aliases":["Grizzle","Schimmel"],"source":"AGASSCOM, gruppo 1, Snowy — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-1-agapornis-roseicollis/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo la linea dominante Snowy con genotipi accertati. Il calcolo distingue eterozigoti e omozigoti al concepimento. Esclusi pezzatura, perdita di pigmento acquisita ed estensione del bianco.","excludedParentTraits":["pezzato","pied","marbled","ino","pallid"]},
+  {"species":"Agapornis fischeri","mutation":"Grigio","inheritance":"AD","scopeLabel":"Grigio GR","aliases":[],"source":"AGASSCOM, gruppo 3, Gray GR e Slaty Slt — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il fattore dominante GR identificato in genealogia. Il nome Slaty è ambiguo nello standard. La voce Slaty Slt resta separata. Il solo colore grigio non identifica il fattore.","excludedParentTraits":["slaty","ardesia","steel blue","slt","viola","scuro"]},
+  {"species":"Agapornis personatus","mutation":"Cannella","inheritance":"SLR","scopeLabel":"Cannella Cin","aliases":[],"source":"AGASSCOM, gruppo 2, Canela Cin e Pastel — https://agasscom.org/site/pt/padroes-e-nomenclatura/mutacoes-originais/grupo-2-agapornis-personatus/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo la linea Cin a trasmissione recessiva legata al sesso identificata in genealogia. Il nome Pastel è ambiguo nello standard. Esclusi Pastello autosomico, Fallow e soggetti identificati solo dal colore.","excludedParentTraits":["pastel","fallow","diluito","dilute","ino"]},
+  {"species":"Agapornis lilianae","mutation":"Ciuffato","inheritance":"ID","scopeLabel":"Ciuffato Cr","aliases":[],"source":"AGASSCOM, gruppo 5, Crested Cr — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-5-agapornis-lilianae/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo fattore Cr di linea introdotta e documentata. Si calcolano le copie al concepimento. Non si prevedono presenza, forma del ciuffo o vitalità. Un ciuffo visibile non basta a identificare Cr.","excludedParentTraits":["piumaggio anomalo","arricciato","frill"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di Cr","Aa":"Una copia di Cr","AA":"Due copie di Cr"}},
+  {"species":"Agapornis personatus","mutation":"Ciuffato","inheritance":"ID","scopeLabel":"Ciuffato Cr","aliases":[],"source":"AGASSCOM, gruppo 2, Crested Cr — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-2-agapornis-personatus/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo fattore Cr di linea introdotta e documentata. Si calcolano le copie al concepimento. Non si prevedono presenza, forma del ciuffo o vitalità. Un ciuffo visibile non basta a identificare Cr.","excludedParentTraits":["piumaggio anomalo","arricciato","frill"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di Cr","Aa":"Una copia di Cr","AA":"Due copie di Cr"}},
+  {"species":"Psittacula eupatria","mutation":"Fattore Scuro","inheritance":"ID","scopeLabel":"Fattore Scuro D","aliases":["Dark Factor"],"source":"AKQ Birds, Alexandrine Mutation Reference, Dark Green, maggio 2026 — https://akqbirds.com/mutation-reference/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo trasmissione del fattore D nel modello AKQ con genotipi documentati. Il verde scuro da solo non distingue D da Viola. Esclusi Viola, misti e previsione della tinta.","excludedParentTraits":["viola","violet","misty","grigio","grey"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di D","Aa":"Una copia di D","AA":"Due copie di D"}},
+  {"species":"Psittacula eupatria","mutation":"Pezzato Dominante","inheritance":"AD","scopeLabel":"Pezzato dominante Pi","aliases":["Dominant Pied"],"source":"AKQ Birds, Alexandrine Mutation Reference, Dominant Pied, maggio 2026 — https://akqbirds.com/mutation-reference/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo trasmissione del fattore Pi secondo il modello AKQ, se la linea dominante è già provata in genealogia. L’ereditarietà della pezzatura generica è incerta. Esclusi pezzato recessivo, estensione e posizione delle macchie.","excludedParentTraits":["recessivo","recessive","rp","arlecchino"],"transmissionOnly":true,"doseLabels":{"aa":"Nessuna copia di Pi","Aa":"Una copia di Pi","AA":"Due copie di Pi"}},
+  {"species":"Psittacula eupatria","mutation":"Pezzato Recessivo","inheritance":"AR","scopeLabel":"Pezzato recessivo rp","aliases":["Recessive Pied"],"source":"AKQ Birds, Alexandrine Mutation Reference, Recessive Pied, maggio 2026 — https://akqbirds.com/mutation-reference/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo trasmissione del fattore rp secondo il modello AKQ, se la linea recessiva è già provata in genealogia. Il test pied1 è in studio. Esclusi Pi dominante, pezzatura generica e previsione delle macchie.","excludedParentTraits":["dominante","dominant","pied1","arlecchino"],"transmissionOnly":true,"doseLabels":{"AA":"Nessuna copia di rp","Aa":"Una copia di rp","aa":"Due copie di rp"}},
+  {"species":"Cardellino","mutation":"Pezzato","inheritance":"ID","scopeLabel":"Pezzato dominante Pi","aliases":["Pied"],"source":"NBvV, Europese Cultuurvogels, pp. 5 e 20 — Dominant bont — https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il fattore Pi descritto dalla NBvV. Un fattore dà la macchia bianca sotto il becco, due danno il piumaggio bianco con maschera rossa e specchi alari gialli. Una pezzatura generica non identifica il fattore.","excludedParentTraits":["pezzato recessivo","recessive pied","testa bianca","albino"],"doseLabels":{"aa":"Senza fattore Pi","Aa":"Pezzato Pi singolo fattore (gola bianca)","AA":"Pezzato Pi doppio fattore (bianco con maschera rossa e specchi alari gialli)"}},
+  {"species":"Organetto","mutation":"Perlato","inheritance":"AR","scopeLabel":"Perlato (Perlé)","aliases":["Pearl"],"source":"B. Cretskens, Vererving, esempio Barmsijs, Gepareld. Éleveur de Carduélinés, Sizerin — https://studylibnl.com/doc/1323648/vererving---de-barmsijs-meeuwen","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Perlato recessivo (Perlé o Gepareld). Il Pastello legato al sesso è un altro carattere. Esclusi Pastello Perlato ed Ecaillé non identificato.","excludedParentTraits":["pastel","ecaill","phaeo"]},
+  {"species":"Forpus passerinus","mutation":"Fattore Scuro","inheritance":"ID","scopeLabel":"Fattore Scuro D","aliases":[],"source":"T. Martin, A Guide to Colour Mutations and Genetics in Parrots, Dark Factor, pp. 81–82, 245 e indice Forpus passerinus — https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo linea europea Dark Factor D identificata, con numero di copie noto per entrambi i genitori. Il calcolo distingue zero, uno o due fattori. Esclusi Misty, altri scurimenti e previsione della tinta.","excludedParentTraits":["misty","khaki","grigio","grey","viola","violet"]},
+  {"species":"Neopsephotus bourkii","mutation":"Faded","inheritance":"AR","scopeLabel":"Faded australiano","aliases":["Diluito Faded"],"source":"T. Martin, Faded or Isabel, pp. 72–73, 238 e indice Bourke. ABAP, La perruche de Bourkes — https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Faded australiano autosomico recessivo identificato per genealogia. Fürst riporta una trasmissione legata al sesso per il nome Faded nel Bourke. Se la linea è incerta, non usare questo calcolo.","excludedParentTraits":["cannella","cinnamon","fallow","pallid","pastello","sesso-legato","sex-linked"]},
+  {"species":"Caique testa nera","mutation":"Parblue","inheritance":"AR","scopeLabel":"Parblue Turchese","aliases":["Par Blue","Turquoise"],"source":"J. Welch, Australian Birdkeeper 35(6), Mutations. DNA Lab, Black-headed Caique — https://www.scribd.com/document/613600619/AustralianBirdkeeperVolume35Issue6December2022January2023-UserUpload-net","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Parblue Turchese della stessa linea recessiva rispetto all’ancestrale. Esclusi Blu, altre varianti e ibridi. Il colore da solo non identifica il genotipo.","excludedParentTraits":["blu integrale","true blue","blue1","blue2","blu scuro","ibrido","hybrid"]},
+  {"species":"Lori arcobaleno","mutation":"Parblue","inheritance":"AR","scopeLabel":"Parblue Turchese","aliases":["Par Blue"],"source":"Breeding Mutations, p. 109, Lorikeets. DNA Lab, Rainbow Lorikeet. Court e Chapman, Australian Birdkeeper 33(5) — https://fliphtml5.com/kvkvo/vuyz/Bredding_Mutations/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo variante Parblue Turchese identificata rispetto all’ancestrale. Blu integrale, Blue-fronted e combinazioni tra varianti restano esclusi.","excludedParentTraits":["blu integrale","blue-fronted","blue fronted","fronte blu","blue1","blue2","lutino","melanico"]},
+  {"species":"Pappagallo cenerino","mutation":"Cinnamon","inheritance":"SLR","scopeLabel":"Cannella (cinnamon1)","aliases":["Cannella"],"source":"Ampligen, scheda Psittacus erithacus e guida ai test NeorniLab, Canela — https://www.ampligen.com.br/mutacao-de-cor-de-aves-dna","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo cinnamon1 del Cenerino con genotipi certi. Il maschio può essere portatore, la femmina ha un solo cromosoma Z. Esclusi Cinnamon-like e schiarimenti di origine incerta.","excludedParentTraits":["cinnamon-like","cinnamon like","cinnamon2","timneh"]},
+  {"species":"Amazzone fronte blu","mutation":"Parblue Acquamarina","inheritance":"AAL","scopeLabel":"Acquamarina","aliases":["Blue Aquamarine"],"source":"NeorniLab, Amazona aestiva, Blue Aquamarine. Ampligen, Azul. F. Janeczek, 2022 — https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo blue3 oppure blue4 rispetto all’ancestrale, con variante confermata. Esclusi blue3 con blue4 e la serie italiana blue1 e blue2. Il calcolo indica le copie ereditate, senza prevedere la tinta.","excludedParentTraits":["italiano","italian blue","blue1","blue2"],"alleles":["WT","blue3","blue4"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue3":"Ancestrale","blue3/blue3":"Due copie di blue3","WT/blue4":"Ancestrale","blue4/blue4":"Due copie di blue4"},"transmissionOnly":true},
+  {"species":"Parrocchetto petto rosso","mutation":"Aqua","inheritance":"AAL","scopeLabel":"Aqua (blue2)","aliases":["Aquamarine"],"source":"NeorniLab, Psittacula alexandri, Aqua. Ampligen, Mustache blue2 — https://www.neornilab.be/analyses/psittacula-alexandri-red-breasted-parakeet","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo blue2 identificato nel test, rispetto all’ancestrale. NeorniLab lo elenca come Aqua e Ampligen indica Blu per l’omozigote. Il calcolo indica le copie di blue2, senza attribuire una tinta. Esclusi blue1, blue3 e gli incroci tra varianti.","excludedParentTraits":["blue1","blue3","blu integrale","parblue"],"alleles":["WT","blue2"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue2":"Ancestrale","blue2/blue2":"Due copie di blue2"},"transmissionOnly":true},
+  {"species":"Agapornis roseicollis","mutation":"Violet Tipo 2","inheritance":"ID","scopeLabel":"Viola americano V2","aliases":["Violet Type 2","American Violet"],"source":"AGASSCOM, gruppo 1, Violet Type 2 — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-1-agapornis-roseicollis/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo fattore americano V2 identificato secondo AGASSCOM. Si calcola il numero di copie nella stessa linea. Esclusi Viola danese, linee miste e previsioni sulla tinta. Non si presume che i due tipi siano indipendenti.","excludedParentTraits":["danese","danish","viola tipo 1","violet type 1","fattore scuro"]},
+  {"species":"Diamante di Gould","mutation":"Fallow","inheritance":"AR","scopeLabel":"Fallow recessivo","aliases":["Fallow Gouldian"],"source":"Gouldianfinch, cronologia 1967. D. Crawford, The Lutino Gouldian Finch. NFSS, 2005, p. 29 — https://gouldianfinch.gr/pol/?p=4776","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Fallow autosomico recessivo confermato in genealogia. Occhi rossi e nome commerciale non identificano la linea. Esclusi Lutino, Ino, Japanese Red Eyed e Fallow non tipizzato.","excludedParentTraits":["lutino","ino","japanese","giapponese","occhi rossi","red eyed","cinnamon","cannella"]},
+  {"species":"Diamante di Coloria","mutation":"Lutino","inheritance":"ZTX","scopeLabel":"Lutino sul cromosoma Z","aliases":[],"source":"E. Ciccarelli, Diamante Coloria. Papegaai Amadine, Erythrura coloria — https://allevamentoeneaciccarelli.com/altri-estrildidi-2/genere-erythrura/diamante-coloria/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo trasmissione della variante Lutino legata al cromosoma Z con genotipi noti. La dominanza non è documentata. Si indicano le copie ereditate per sesso, senza prevedere il colore né classificare i portatori.","excludedParentTraits":["verde mare","sea green","avorio","ivory"],"transmissionOnly":true},
+  {"species":"Agapornis fischeri","mutation":"Faccia Arancio","inheritance":"AR","aliases":["Orange Face"],"source":"https://mutabase.ogvzw.org/alldetail.php?ShowDetail=74","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Autosomica recessiva: carattere orange face O-G343-21-74 di Agapornis fischeri, simbolo of, documentato da Ornitho-Genetics/MutaBase. Richiede identità del carattere e genotipi certi; il solo nome commerciale o colore della maschera non basta. Altri loci e combinazioni con Blu, Aqua o Turquoise esclusi. Percentuali teoriche sul singolo carattere.","excludedParentTraits":["blu","blue","aqua","turquoise","turchese","pale headed"]},
   {"species":"Lori arcobaleno","mutation":"Blu","inheritance":"LIN","aliases":["Blue"],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"Aviculture Hub, An update on the blue rainbow lorikeet mutation — https://www.aviculturehub.com.au/an-update-on-the-blue-rainbow-lorikeet-mutation/ ; Mastakov et al., 2022, PMID 35142172; NeorniLab: blue1 in ricerca.","note":"Solo linea australiana di Jordan Lewis documentata per più generazioni: femmina blu accoppiata con maschi normali non imparentati, poi portatori accoppiati con nascita di ulteriori blu. Modello autosomico recessivo per questa linea. Identità molecolare non confermata: blue1 di NeorniLab è in ricerca. Non dedurre la linea dal fenotipo; esclusi blu-fronted, Parblue, altre linee e combinazioni. Percentuali teoriche al concepimento, non vitalità.","excludedParentTraits":["parblue","par blue","aqua","turchese","turquoise","blue-fronted","blue fronted","fronte blu","lutino","ino","cinnamon","cannella","jade","grey-green","grigio","pezzato","pied"],"lineages":[{"id":"rainbow_lewis_blue_ar","label":"Blu — linea australiana Jordan Lewis identificata","inheritance":"AR"}]},
   {"species":"Tortora diamantina","mutation":"Opale","inheritance":"LIN","aliases":["Silver","Argento"],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"American Dove Association, DoveLine marzo/aprile 2009, The Silver Diamond Dove (recessiva) — https://ringneckdove.com/Wilmer%27s%20WebPage/first_pages/WJM_Award_Mar-Apr.pdf#page=2 ; NBvV Diamantduif 2017–2025 pp.6–7; nomenclatura Opale/Silver: https://zooloexoticos.wordpress.com/2018/07/25/geopelia-cuneata-tortolita-diamantina-o-paloma-diamantina/","note":"Solo il fattore Silver/Opale recessivo identificato nella linea documentata: genotipi certi per entrambi i genitori, anche ancestrali. Non inferire la linea dalla sola colorazione. Esclusi altri fattori diluenti o combinazioni, tonalità e vitalità. Percentuali teoriche al concepimento.","excludedParentTraits":["bruno","cinnamon","isabella","topazio","yellow","giallo","rosso","red","brilliant","brillante","pezzato","pied","groppone bianco","coda bianca","white rump","white tail","satinet"],"lineages":[{"id":"diamond_silver_ar","label":"Opale — Silver recessivo identificato","inheritance":"AR"}]},
   {"species":"Diamante di Gould","mutation":"Verde Mare","inheritance":"LIN","aliases":["Aqua","Zeegroen","Sea Green"],"source":"NBvV Gouldamadine 2017–2025 p.14 — https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf#page=14 ; SNGN — https://sngn.nl/de-gouldamadine/vererving/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo linee documentate con genotipi certi dello stesso fattore: la forma storica autosomica recessiva allelica a Blu (bl^aq), la cui presenza attuale è incerta, oppure la forma recessiva legata al sesso (Z^aq). Le percentuali teoriche riguardano il solo fattore selezionato rispetto all'ancestrale; non calcolare incroci tra linee, tra alleli Blu/Aqua o con altri fattori. Nessuna deduzione della linea dal fenotipo.","excludedParentTraits":["blu","blue","turchese","turquoise","avorio","ivory","pastello","pastel","lutino","ino"],"lineages":[{"id":"gould_aqua_historical_ar","label":"Verde Mare — linea storica autosomica recessiva identificata","inheritance":"AR"},{"id":"gould_aqua_z_recessive","label":"Verde Mare — linea recessiva sesso-legata identificata","inheritance":"SLR"}]},
@@ -12524,7 +12600,7 @@ const V21_GENETIC_RULES = [
   {"species":"Cardellino","mutation":"Satiné","inheritance":"ZBA","aliases":["Satiné","Satine","Satinè","Ino Bruno","Bruno Ino","Satinè / Ino Bruno"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Cardellino_scheda.pdf p.1)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","isabella","mascherato","aminet"],"wildPhenotype":"Ancestrale","locusNames":["Bruno","Lutino"],"haplotypeNames":{"BA":"Ancestrale","bA":"Bruno","Ba":"Lutino","ba":"Satiné"}},
   {"species":"Psittacula eupatria","mutation":"Turchese","inheritance":"AAL","aliases":[],"source":"https://www.neornilab.be/blog/blue-parblue-aqua-psittacula-eupatria (NeorniLab 24 April 2026, confirmed genotypes and mating table)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie. Percentuali teoriche con genotipi certi; altri fattori esclusi.","alleles":["WT","blue1","blue2","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","WT/blue3":"Ancestrale","blue1/blue1":"Blu","blue1/blue2":"Blu","blue1/blue3":"Turchese","blue2/blue2":"Blu","blue2/blue3":"Aqua"}},
   {"species":"Psittacula eupatria","mutation":"Parblue Aqua","inheritance":"AAL","aliases":["Aqua","Aquablue"],"source":"https://www.neornilab.be/blog/blue-parblue-aqua-psittacula-eupatria (NeorniLab 24 April 2026, confirmed genotypes and mating table)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie. Percentuali teoriche con genotipi certi; altri fattori esclusi.","alleles":["WT","blue1","blue2","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","WT/blue3":"Ancestrale","blue1/blue1":"Blu","blue1/blue2":"Blu","blue1/blue3":"Turchese","blue2/blue2":"Blu","blue2/blue3":"Aqua"}},
-  {"species":"Parrocchetto petto rosso","mutation":"Blu","inheritance":"AAL","aliases":["Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-no-mustache (Three variants: homozygotes Blue; unlike variants Parblue; wild-type carriers)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blu di Psittacula alexandri: omozigoti Blu, eterozigoti fra varianti Parblue. Identificare i due alleli; altri loci esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","alleles":["WT","blue1","blue2","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","WT/blue3":"Ancestrale","blue1/blue1":"Blu","blue1/blue2":"Parblue","blue1/blue3":"Parblue","blue2/blue2":"Blu","blue2/blue3":"Parblue","blue3/blue3":"Blu"}},
+  {"species":"Parrocchetto petto rosso","mutation":"Blu","inheritance":"AAL","aliases":["Blue"],"source":"https://www.neornilab.be/analyses/psittacula-alexandri-red-breasted-parakeet","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo variante blue1 di Psittacula alexandri, con genotipi confermati rispetto all’ancestrale. Blue2/Aqua, varianti non identificate e genotipi composti esclusi: le fonti pubbliche non concordano sui loro fenotipi. Un test negativo per blue1 non esclude altri alleli. Percentuali teoriche riferite al solo blue1.","alleles":["WT","blue1"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","blue1/blue1":"Blu"},"excludedParentTraits":["blue2","blue3","aqua","parblue","turchese","turquoise"]},
   {"species":"Amazzone fronte blu","mutation":"Parblue Italiano","inheritance":"AAL","aliases":["Italian Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/painel-mutacao-completo-de-parblue-no-papagaio-verdadeiro (Blue Italien: blue1/blue1, blue2/blue2, blue1/blue2; carriers)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blue Italien con blue1 e blue2 identificati. Acquamarina e altre varianti escluse. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["acquamarina","aquamarine"],"alleles":["WT","blue1","blue2"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","blue1/blue1":"Parblue Italiano","blue1/blue2":"Parblue Italiano","blue2/blue2":"Parblue Italiano"}},
   {"species":"Ondulato di colore","mutation":"Clearflight Pied","inheritance":"AD","aliases":[],"source":"https://www.al-nasser.co.uk/article9.htm (Ghalib Al-Nasser, Clearflight breeding examples 1–5)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Clearflight a singolo o doppio fattore; il modello non prevede estensione delle pezzature né combinazioni Dark Eyed Clear. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
   {"species":"Nymphicus hollandicus","mutation":"Creamface","inheritance":"AR","aliases":[],"source":"https://www.cockatielgenetics.com/par-blue-partial-blue/ (Breeder source, Creamface inheritance paragraph)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Creamface rispetto all’ancestrale. Esclusi Faccia bianca, Pastelface e loro eterozigoti composti. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["whiteface","faccia bianca","pastelface","paleface","pastel face"]},
@@ -13045,10 +13121,11 @@ function v231CarrierDisplay(raw){
   return arr.length?arr.map(v222OrnithoName).join(" · "):"—";
 }
 function v232InheritanceLabel(code){
-  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica",ASR:"Fattore autosomico + fattore legato al sesso",LIN:"Linea genetica da specificare"})[code]||code||"—";
+  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",ATX:"Sola trasmissione autosomica",ALTX:"Trasmissione degli alleli documentati",MTX:"Trasmissione secondo il cromosoma nei due referti",ZTX:"Trasmissione sul cromosoma Z, dominanza non determinata",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica",ASR:"Fattore autosomico + fattore legato al sesso",LIN:"Linea genetica da specificare"})[code]||code||"—";
 }
 function v232StatusLabel(status){
   const map={
+    TRASMISSIONE_CONDIZIONATA:"Solo copie con genotipi documentati",
     VERIFICATA:"✅ Verificata",
     VERIFICATA_CON_VERSIONE:"✅ Verificata · versione controllata",
     VERIFICATA_DA_FONTE_ARCHIVIO:"🗂️ Verificata da fonte archivio",
@@ -13066,6 +13143,7 @@ function v239RenderComplexRules(){
 }
 function v2310EngineSupport(rule){
   const st=String(rule?.status||"");
+  if(rule?.transmissionOnly)return {code:"LIMITED",label:"Solo trasmissione della variante"};
   if(rule?.supportedCrosses)return {code:"LIMITED",label:"Incroci limitati"};
   if(rule?.inheritance==="ZBA")return {code:"LIMITED",label:"Due fattori legati al sesso: ambito limitato"};
   if(rule?.inheritance==="LIN")return {code:"LIMITED",label:"Solo linee identificate"};
@@ -13075,6 +13153,68 @@ function v2310EngineSupport(rule){
   if(st.includes("RELAZIONE_ALLELICA")) return {code:"SAME_TRAIT_ONLY",label:"Solo stesso carattere"};
   if(["AR","AD","ADL","ID","SLR","SLID"].includes(String(rule?.inheritance||""))) return {code:"FULL_SIMPLE",label:"Supportata"};
   return {code:"BLOCKED",label:"Non calcolabile"};
+}
+const v103ReviewGroups=[
+  {"species":"Parrocchetto Regina","labels":["Occhio Nero Giallo"],"note":"Occhio Nero Giallo descrive un aspetto compatibile con cause diverse, compreso il doppio fattore Edged. Scegli la variante specifica soltanto se documentata.","source":"https://www.ifauna.cz/okrasne-ptactvo/clanky/r/detail/7366/8161-papousek-horsky-kourovy-polytelis-anthopeplus","secondary":"https://dribbr.app/atlas/species/polytelis-anthopeplus/"},
+  {"species":"Parrocchetto di Barraband","labels":["Isabel"],"note":"Isabel nel Barraband è usato anche per Cannella. Il nome da solo non identifica una seconda mutazione. Usa Cannella solo con linea confermata.","source":"https://birdsevolutionpro.com/en/genetic-calculator/polytelis-swainsonii","secondary":"https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html"},
+  {"species":"Diamante Mandarino","labels":["Grizzle"],"note":"Per Grizzle nel Diamante Mandarino le fonti riportano modelli ereditari discordanti. Manca una regola unica per stimare le percentuali della prole.","source":"https://www.zebrafinch.com/NewZebra/Grizzle.html","secondary":"https://www.birdsevolutionpro.com/en/genetic-calculator/taeniopygia-guttata"},
+  {"species":"Kakariki di Forbes","labels":["Blu 1","Blu 2","Chiaro a Occhi Scuri","Cinnamon","Edged Dominante","Fallow Pallido","Ino Autosomico","Ino Sesso-Legato","Pezzato Recessivo","Spangle","Turchese"],"note":"L’unica scheda di origine di questa voce del Forbes rimanda a Cyanoramphus auriceps. La FOI distingue le due specie. Nessuna regola del fronte gialla viene applicata al Forbes. Per riaprire il calcolo occorrono riscontri specifici per Cyanoramphus forbesi.","source":"https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015#page=1","secondary":"https://dribbr.app/atlas/species/cyanoramphus-forbesi/","reportOnly":true,"scientific":"Cyanoramphus forbesi"},
+  {"species":"Kakariki fronte rossa","labels":["Blu 1","Blu 2"],"note":"Il numero da solo non identifica un allele del Kakariki fronte rossa. Usa Aqua o Turchese solo quando la variante è documentata. L’indicazione numerica rimane nella scheda originale.","source":"https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf#page=11","secondary":"https://dribbr.app/atlas/species/cyanoramphus-novaezelandiae/","reportOnly":true,"scientific":"Cyanoramphus novaezelandiae"},
+  {"species":"Parrocchetto monaco","labels":["Blu 1"],"note":"Nel Monaco il nome Blu 1 non distingue una mutazione autonoma nelle fonti consultate. Se conosci la variante, scegli Blu, Aqua o Turchese. Il numero sul cartellino da solo non consente il calcolo.","source":"https://www.quakerparakeets.net/genetic-basics-1","secondary":"https://dribbr.app/atlas/species/myiopsitta-monachus/","reportOnly":true,"scientific":"Myiopsitta monachus"},
+  {"species":"Forpus conspicillatus","labels":["Blu"],"note":"Il club ceco mostra un Forpus dagli occhiali indicato come Blu. La foto non documenta la trasmissione. Distingui la mutazione dall’anello blu tipico del maschio e verifica la specie dei genitori.","source":"https://www.forpus-klub.cz/fotogalerie/","secondary":"https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf#page=7","reportOnly":true,"familyCheck":true,"scientific":"Forpus conspicillatus","scenarios":true,"otherSpecies":["Forpus coelestis"],"compareLine":true},
+  {"species":"Forpus conspicillatus","labels":["Ino"],"note":"Gli incroci Blu e Ino del resoconto italiano riguardano il Forpus coelestis. Per il Forpus dagli occhiali sono riportati due nati da genitori ancestrali. Verifica la linea e distingui Ino dalla pezzatura gialla.","source":"https://www.voofla.com/IT/Rome/203255386357564/Allevamento-Pappagalli-IL-DODO","secondary":"https://www.forpus.it/MutConPied.html","reportOnly":true,"familyCheck":true,"scientific":"Forpus conspicillatus","scenarios":true,"otherSpecies":["Forpus coelestis"],"compareLine":true},
+  {"species":"Forpus passerinus","labels":["Blu"],"note":"Per il Forpus passerinus sono segnalate fotografie di soggetti blu. Gli incroci con esiti documentati nel resoconto italiano riguardano il Forpus coelestis. Servono genitori e nati della stessa specie.","source":"https://forpus.estranky.cz/clanky/mutace/","secondary":"https://www.voofla.com/IT/Rome/203255386357564/Allevamento-Pappagalli-IL-DODO","reportOnly":true,"familyCheck":true,"scientific":"Forpus passerinus","scenarios":true,"otherSpecies":["Forpus coelestis"],"compareLine":true},
+  {"species":"Forpus passerinus","labels":["Fallow"],"note":"Fallow può indicare varianti diverse. Nello standard del Forpus coelestis è descritto Dun Fallow. Per il Forpus passerinus servono una linea identificata e i suoi incroci. Scegli Misty solo se già confermato.","source":"https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html","secondary":"https://www.nbvv.nl/wp-content/uploads/Forpus-Coelestis-2008-2024-1.pdf#page=4","reportOnly":true,"familyCheck":true,"scientific":"Forpus passerinus","scenarios":true,"otherSpecies":["Forpus coelestis"],"compareLine":true},
+  {"species":"Forpus passerinus","labels":["Ino"],"note":"La galleria del club ceco riporta Albino e Lutino nel Forpus passerinus. Mancano dati sui genitori per distinguere Ino autosomico da Ino legato al sesso. Confronta separatamente maschi e femmine.","source":"https://www.forpus-klub.cz/fotogalerie/","secondary":"https://forpus.estranky.cz/clanky/mutace/","reportOnly":true,"familyCheck":true,"scientific":"Forpus passerinus","scenarios":true,"otherSpecies":["Forpus coelestis"],"compareLine":true},
+  {"species":"Forpus xanthopterygius","labels":["Fattore Scuro"],"note":"Nel Forpus xanthopterygius lo standard olandese consultato non documenta il fattore Scuro. Le segnalazioni di Blu non provano il fattore D. Separa le osservazioni di singolo e doppio fattore quando puoi distinguerli.","source":"https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf#page=20","secondary":"https://forpus.estranky.cz/clanky/mutace/","reportOnly":true,"familyCheck":true,"scientific":"Forpus xanthopterygius","scenarios":true,"otherSpecies":["Forpus coelestis"],"factorTrial":true,"compareLine":true},
+  {"species":"Neophema elegans","labels":["Opalino"],"note":"Nella tabella francese Opalino è elencato nella sezione K05 del Bourke. L’Elegante è in K03. La regola di altre specie non permette di calcolare Opalino nell’Elegante.","source":"https://rob.asso.fr/telechargements/classes_UOF_2025_2026.pdf#page=40","secondary":"https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf#page=10","reportOnly":true,"familyCheck":true,"scientific":"Neophema elegans","scenarios":true,"otherSpecies":["Neopsephotus bourkii","Neophema splendida"]},
+  {"species":"Agapornis canus","labels":["Ino"],"note":"AGASSCOM lascia aperta l’ereditarietà di Ino. Il Club Italiano Allevatori Agapornis segnala un possibile Pallido. Verifica la linea e confronta i risultati di figli e figlie tenendo distinti i due caratteri.","source":"https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-8-agapornis-canus/","secondary":"https://agapornisclub.altervista.org/canus/","reportOnly":true,"familyCheck":true,"scientific":"Agapornis canus","scenarios":true,"compareLine":true},
+  {"species":"Agapornis fischeri","labels":["Antracite"],"note":"La scheda citata per il Fischeri non elenca Antracite. Dribbr attribuisce il simbolo Ath all’Ondulato. Se la linea del Fischeri è identificata, scegli il fattore documentato.","source":"https://dribbr.app/atlas/species/agapornis-fischeri/","secondary":"https://dribbr.app/atlas/species/melopsittacus-undulatus/","reportOnly":true,"familyCheck":true,"scientific":"Agapornis fischeri","scenarios":true},
+  {"species":"Amadina testa rossa","labels":["Pastello"],"note":"L’OMJ riconosce Pastello come classe di mostra. Lo standard olandese per l’Amadina testa rossa non indica come si trasmette. Riporta separatamente maschi e femmine della stessa linea, senza includere i Gola tagliata.","source":"https://www.vogelbund.de/wp-content/uploads/Nouvelles-2020-1.pdf#page=28","secondary":"https://www.nbvv.nl/wp-content/uploads/Afrikaanse-Prachtvinken-en-Crithagra-soorten-2019-2026.pdf#page=14","reportOnly":true,"familyCheck":true,"scientific":"Amadina erythrocephala","scenarios":true,"compareLine":true},
+  {"species":"Cardellino","labels":["Alabastro"],"note":"La FOI ha descritto Alabastro a Campofranco. Nei risultati di Fringillia compare anche insieme ad Agata o Pastello. Indica soltanto la presenza di Alabastro, distinguendo le coppie con padre o madre che lo manifesta.","source":"https://www.foi.it/verbale-odg-15-febbraio-2020","secondary":"https://belgobird.forumactif.com/t8075-classement-deschardonnerets-a-fringillia","reportOnly":true,"familyCheck":true,"scientific":"Carduelis carduelis","scenarios":true,"compareLine":true},
+  {"species":"Neophema elegans","labels":["Pallid"],"note":"La denominazione Pallid o Pale esaminata dal gruppo di studio riguarda lo Splendido. Per l’Elegante è documentato Pale Fallow, che richiede la scelta esplicita della linea Fallow.","source":"https://www.neophemastudiegroep.com/mutaties-algemeen/pallid-of-pale-factor","secondary":"https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf#page=103","reportOnly":true,"familyCheck":true,"scientific":"Neophema elegans","scenarios":true,"otherSpecies":["Neophema splendida"]},
+  {"species":"Neophema pulchella","labels":["Petto Arancio"],"otherSpecies":["Neophema splendida"],"note":"Le fonti NBvV e KBOF attribuiscono Petto Arancio allo Splendido. In Neophema pulchella descrivono invece la selezione del rosso. Con il solo nome Petto Arancio in questa specie il calcolo resta escluso.","source":"https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf#page=10","secondary":"https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf#page=12","reportOnly":true,"familyCheck":true,"scientific":"Neophema pulchella","scenarios":true},
+  {"species":"Neopsephotus bourkii","labels":["Dun Fallow"],"note":"Per il Bourke l’etichetta storica Dun Fallow è controversa. Lo standard distingue Pale e Bronze Fallow. Il nome Dun non identifica quale regola applicare. Verifica la linea prima di scegliere.","source":"https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf#page=9","secondary":"https://www.bourkes-parakeet.nl/pg/classification-m.html","reportOnly":true,"familyCheck":true,"scientific":"Neopsephotus bourkii","scenarios":true},
+  {"species":"Rosella cremisi","labels":["Viola"],"note":"La Rosella cremisi può avere guance blu violacee nella forma naturale. Lo standard descrive il fattore Viola in generale. Servono incroci di una linea della specie con singolo e doppio fattore distinguibili.","source":"https://www.scribd.com/document/729144177/Livro-A-Guide-to-Rosellas-and-Their-Mutations","secondary":"https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=8","reportOnly":true,"familyCheck":true,"scientific":"Platycercus elegans","scenarios":true,"factorTrial":true,"compareLine":true},
+  {"species":"Rosella comune","labels":["Fallow Bronzo"],"note":"La tabella NBvV indica Fallow Bronzo per la Rosella occidentale. Per la comune è segnalato Fallow senza identificazione del tipo Bronzo. Controlla la specie e la linea.","source":"https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=6","secondary":"https://www.scribd.com/document/729144177/Livro-A-Guide-to-Rosellas-and-Their-Mutations","reportOnly":true,"familyCheck":true,"scientific":"Platycercus eximius","scenarios":true,"otherSpecies":["Rosella occidentale","Rosella cremisi"]},
+  {"species":"Rosella comune","labels":["Turchese"],"note":"La NBvV indica Turchese per le Roselle cremisi e occidentale. Per la comune la dicitura Parblue da sola non distingue Turchese da altre varianti della serie Blu.","source":"https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=6","secondary":"https://birdsevolutionpro.com/en/genetic-calculator/platycercus-eximius","reportOnly":true,"familyCheck":true,"scientific":"Platycercus eximius","scenarios":true,"otherSpecies":["Rosella cremisi","Rosella occidentale"]},
+  {"species":"Rosella comune","labels":["Viola"],"note":"Nella Rosella comune alcune penne sono naturalmente blu violacee. Lo standard descrive in generale il fattore Viola. Per confermarlo nella specie servono linee con singolo e doppio fattore distinguibili.","source":"https://absa.asn.au/wp-content/uploads/2015/08/Eastern-Rosella.pdf#page=1","secondary":"https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=8","reportOnly":true,"familyCheck":true,"scientific":"Platycercus eximius","scenarios":true,"factorTrial":true,"compareLine":true},
+  {"species":"Neophema elegans","labels":["Turchese"],"note":"Gli incroci Turchese, Aqua e Blu pubblicati dal gruppo di studio riguardano lo Splendido. Il nome Turchese nell’Elegante non identifica un allele verificato.","source":"https://www.neophemastudiegroep.com/mutaties-algemeen/blauw-serie","secondary":"https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf#page=103","reportOnly":true,"familyCheck":true,"scientific":"Neophema elegans","scenarios":true,"otherSpecies":["Neophema splendida"]},
+  {"species":"Rosella comune","labels":["Aqua"],"note":"Una segnalazione di Aqua nella Rosella comune non dimostra l’identità della linea. Usa il calcolo solo se i due genotipi sono documentati allo stesso locus autosomico. WT indica l’allele di riferimento. Sono esclusi Turchese, Parblue generico e previsioni del colore.","source":"https://pennant-mutation.cmonsite.fr/mutations-platycerques-p139846.html","secondary":"https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_Rosellas_-_versie_KBOF_2013.pdf#page=10","familyCheck":true,"reportIndependent":true,"scientific":"Platycercus eximius"},
+  {"species":"Pyrrhura molinae","labels":["Fattore Scuro"],"note":"La tabella NBvV distingue D da Viola e indica D come incerto nella specie. Una linea descritta inizialmente come Scuro è risultata Viola. Per una linea D documentata si calcolano soltanto le copie ereditate.","source":"https://www.nbvv.nl/wp-content/uploads/herkenning-omschrijving-pyrrhura-2019-2024.pdf#page=9","secondary":"https://www.pyrrhuras.net/en/blog/green-cheecked-conure/new-violet-mutation-in-the-green-cheeked-conure","familyCheck":true,"reportIndependent":true,"scientific":"Pyrrhura molinae"}
+];
+function v103ReviewHint(species,mutation){
+  return v103ReviewGroups.find(g=>g.labels.includes(mutation)&&obSameCatalogSpecies(species,g.species));
+}
+function v103ReviewSources(element,review){
+  for(const [i,url] of [review.source,review.secondary].entries()){
+    if(!url?.startsWith("https://"))continue;
+    const link=document.createElement("a");
+    link.href=url;link.target="_blank";link.rel="noopener noreferrer";
+    link.textContent=i?"Seconda fonte":"Fonte";
+    element.append(" · ",link);
+  }
+}
+function v103ShowPending(box,catalog,counts){
+  const excluded=new Set(counts.excluded.map(r=>r.mutation_id));
+  const pending=new Map();
+  for(const row of catalog){
+    if(row.mutation_id&&row.stato_catalogo!=="SUPERSEDED"&&row.previsione_autorizzata===false&&!excluded.has(row.mutation_id))pending.set(row.mutation_id,row);
+  }
+  if(!pending.size)return;
+  const details=document.createElement("details"),title=document.createElement("summary");
+  title.textContent="Da verificare ("+pending.size+") · motivi e fonti";
+  details.append(title);
+  const sorted=[...pending.values()].sort((a,b)=>(a.specie+" "+a.mutazione).localeCompare(b.specie+" "+b.mutazione,"it"));
+  for(const row of sorted){
+    const review=v103ReviewHint(row.specie,row.mutazione);
+    const item=document.createElement("p"),name=document.createElement("b");
+    name.textContent=row.specie+" — "+row.mutazione;
+    item.append(name,document.createElement("br"),review?.note||"In attesa di una regola documentata.");
+    if(review)v103ReviewSources(item,review);
+    details.append(item);
+  }
+  box.append(details);
 }
 function v239ManagementCounts(catalog,classified){
   const active=new Map();
@@ -13097,7 +13237,24 @@ async function v239RenderManagement(){
     const c=v239ManagementCounts(catalog,classified);
     if(!c.total)throw Error("Catalogo vuoto");
     const pct=n=>(100*n/c.total).toLocaleString("it-IT",{maximumFractionDigits:2})+"%";
-    box.innerHTML="<p><b>Calcolabili:</b> "+c.available+" / "+c.total+" ("+pct(c.available)+")</p><p><b>Gestione complessiva:</b> "+c.managed+" / "+c.total+" ("+pct(c.managed)+")</p><p>Non calcolabili documentate: "+c.excluded.length+" · Ancora da risolvere: "+c.pending+"</p><p>Le voci non calcolabili non aumentano il contatore delle previsioni genetiche.</p>"+c.excluded.map(r=>"<p><b>"+esc(r.specie)+" — "+esc(r.mutazione)+"</b><br>"+esc(r.management.reason_it)+"<br>Fonte: "+esc(r.management.source)+"</p>").join("");
+    const transmissionRules=V21_GENETIC_RULES.filter(rule=>rule.transmissionOnly);
+    const transmission=catalog.filter(row=>row.previsione_autorizzata&&transmissionRules.some(rule=>rule.species===row.specie&&rule.mutation===row.mutazione));
+    const scope=transmission.length?"<p>Di cui "+transmission.length+" per la sola trasmissione della variante, senza previsione dell’aspetto.</p>":"";
+    box.innerHTML="<p><b>Calcolabili:</b> "+c.available+" / "+c.total+" ("+pct(c.available)+")</p>"+scope+"<p><b>Gestione complessiva:</b> "+c.managed+" / "+c.total+" ("+pct(c.managed)+")</p><p>Non calcolabili documentate: "+c.excluded.length+" · Ancora da risolvere: "+c.pending+"</p><p>Le voci non calcolabili non aumentano il contatore delle previsioni genetiche.</p>";
+    for(const r of c.excluded){
+      const entry=document.createElement("p"),title=document.createElement("b");
+      title.textContent=r.specie+" — "+r.mutazione;
+      entry.append(title,document.createElement("br"),r.management.reason_it);
+      v103ReviewSources(entry,{source:r.management.source,secondary:r.management.source_secondary});
+      box.append(entry);
+    }
+    const reports=catalog.filter(r=>!r.previsione_autorizzata&&v103ReviewHint(r.specie,r.mutazione)?.reportOnly);
+    if(reports.length){
+      const label=document.createElement("p");
+      label.textContent="Il confronto fra ipotesi e il calcolo separato da due referti restano esclusi dal totale delle previsioni. In Calcola prole puoi consultare gli scenari teorici per i caratteri in verifica.";
+      box.prepend(label);
+    }
+    v103ShowPending(box,catalog,c);
   }catch(e){console.warn("Copertura complessiva genetica",e);box.textContent="Copertura complessiva non disponibile: dati non verificati. Riprova riaprendo il registro.";}
 }
 async function v238RenderCoverage(){
@@ -13117,7 +13274,7 @@ async function v238RenderCoverage(){
     (groups[sp]||(groups[sp]=[])).push(r);
   });
   const species=Object.keys(groups).sort((a,b)=>a.localeCompare(b,"it"));
-  if(sum)sum.innerHTML="<b>"+species.length+"</b> specie · <b>"+authorized.length+"</b> regole abilitate al calcolo, nei rispettivi ambiti verificati";
+  if(sum)sum.innerHTML="<b>"+species.length+"</b> specie · <b>"+authorized.length+"</b> regole distinte. Alcune regole coprono più voci del catalogo.";
   box.innerHTML='<table class="v18-table"><thead><tr><th>Specie</th><th>Regole disponibili</th><th>Mutazioni / caratteri</th></tr></thead><tbody>'+
     species.map(sp=>{
       const rr=groups[sp].slice().sort((a,b)=>String(a.mutation).localeCompare(String(b.mutation),"it"));
@@ -13188,7 +13345,9 @@ async function v21AuthorizedRules(){
   return (response.data||[]).filter(row=>row.previsione_autorizzata===true);
 }
 function v21RuleAuthorized(rule,permissions){
-  return permissions.some(row=>obSameCatalogSpecies(row.specie,rule.species)&&v21MutationMatches(rule,row.mutazione));
+  // Match exact catalog keys before resolving aliases across hundreds of species.
+  if(permissions.some(row=>row.specie&&row.specie===rule.species&&row.mutazione===rule.mutation))return true;
+  return permissions.some(row=>(rule.scopeLabel?row.mutazione===rule.mutation:v21MutationMatches(rule,row.mutazione))&&obSameCatalogSpecies(row.specie,rule.species));
 }
 let v21CatalogTaxa=[],v21CatalogMutations=[],v21CatalogCanaryNames=[],v21CatalogVariants=[],v21CatalogRequest=0;
 async function v21LoadCatalogChoices(){
@@ -13270,6 +13429,26 @@ function v21Options(inh, sex, rule){
   if(inh==="ID") return [u,{v:"aa",t:"Privo del fattore (certo)"},{v:"Aa",t:"Singolo fattore (certo)"},{v:"AA",t:"Doppio fattore (certo)"}];
   if(inh==="AR") return [u,{v:"AA",t:"Non mutato / non portatore (certo)"},{v:"Aa",t:"Portatore"},{v:"aa",t:"Mutato"}];
   if(inh==="AD") return [u,{v:"aa",t:"Non mutato"},{v:"Aa",t:"Mutato (eterozigote)"},{v:"AA",t:"Mutato (omozigote / se geneticamente vitale)"}];
+  if(inh==="ALTX"){
+    const keys=["WT/WT","WT/Aqua","WT/Blu","Aqua/Aqua","Aqua/Blu","Blu/Blu"];
+    if(!rule?.transmissionOnly||!rule.requiresExplicitGenotypes||!rule.lineageCheck||!["M","F"].includes(sex)||
+       JSON.stringify(rule.alleles)!==JSON.stringify(["WT","Aqua","Blu"])||Object.keys(rule.phenotypes||{}).length!==keys.length||
+       !keys.every(key=>typeof rule.phenotypes[key]==="string"&&rule.phenotypes[key].trim()))return [u];
+    return [u,...keys.map(v=>({v,t:v+" — "+rule.phenotypes[v]}))];
+  }
+  if(inh==="ATX"||inh==="MTX"){
+    if(!rule?.transmissionOnly||!rule.lineageCheck||!rule.requiresExplicitGenotypes||
+       !["AA","Aa","aa"].every(g=>rule.doseLabels?.[g])||!["M","F"].includes(sex))return [u];
+    const auto=["AA","Aa","aa"].map(v=>({v,t:(inh==="MTX"?"Autosoma — ":"")+rule.doseLabels[v]}));
+    if(inh==="ATX")return [u,...auto];
+    const linked=v21Options("ZTX",sex).filter(o=>o.v!=="?").map(o=>({v:o.v,t:"Cromosoma Z — "+o.t+" · "+rule.scopeLabel}));
+    return [u,...auto,...linked];
+  }
+  if(inh==="ZTX"){
+    if(sex==="M")return [u,{v:"ZZ",t:"Nessuna copia sullo Z"},{v:"ZmZ",t:"Una copia su due Z"},{v:"ZmZm",t:"Due copie su due Z"}];
+    if(sex==="F")return [u,{v:"ZW",t:"Nessuna copia sullo Z"},{v:"ZmW",t:"Una copia sullo Z"}];
+    return [];
+  }
   if(inh==="SLID"){
     if(sex==="M")return [u,{v:"ZZ",t:"Privo del fattore (certo)"},{v:"ZmZ",t:"Singolo fattore (certo)"},{v:"ZmZm",t:"Doppio fattore (certo)"}];
     return [u,{v:"ZW",t:"Priva del fattore (certa)"},{v:"ZmW",t:"Mutata emizigote: una copia sul cromosoma Z"}];
@@ -13285,15 +13464,21 @@ function v21GametesAutosomal(g){
   if(g==="AA")return {A:1}; if(g==="aa")return {a:1}; return {A:.5,a:.5};
 }
 function v21Autosomal(m,f,inh,rule){
-  if(!["AR","AD","ADL","ID"].includes(inh)||!["AA","Aa","aa"].includes(m)||!["AA","Aa","aa"].includes(f))return null;
+  if(inh==="ATX"&&(!rule?.transmissionOnly||!rule.lineageCheck||!rule.requiresExplicitGenotypes))return null;
+  if(!["AR","AD","ADL","ID","ATX"].includes(inh)||!["AA","Aa","aa"].includes(m)||!["AA","Aa","aa"].includes(f))return null;
   if(inh==="ADL"&&(m==="AA"||f==="AA"))return null;
   if(rule?.supportedCrosses&&!rule.supportedCrosses.some(([male,female])=>m===male&&f===female))return null;
+  if(rule?.transmissionOnly&&!["AA","Aa","aa"].every(g=>rule.doseLabels?.[g]))return null;
   const gm=v21GametesAutosomal(m), gf=v21GametesAutosomal(f), z={};
   for(const [a,pa] of Object.entries(gm))for(const [b,pb] of Object.entries(gf)){
     const geno=[a,b].sort((x,y)=>x==="A"?-1:1).join("");
     z[geno]=(z[geno]||0)+pa*pb;
   }
   return Object.entries(z).map(([g,p])=>{
+    if(rule?.transmissionOnly){
+      // Restrict both the raw calculation and displayed results to the documented allele dosage.
+      return {sex:"Maschi e femmine",genotype:g,phenotype:rule.doseLabels[g],carrier:"—",p};
+    }
     let phenotype,carrier="No";
     if(inh==="AR"){phenotype=g==="aa"?"Mutato":"Non mutato"; carrier=g==="Aa"?"Sì":"No";}
     else if(inh==="ID"){phenotype=({aa:"Non mutato",Aa:"Singolo fattore",AA:"Doppio fattore"})[g];carrier="—";}
@@ -13308,7 +13493,7 @@ function v21MaleGametesSL(g){
   return {Z:.5,Zm:.5};
 }
 function v21SexLinked(m,f,inh="SLR"){
-  if(!["SLR","SLID"].includes(inh))return null;
+  if(!["SLR","SLID","ZTX"].includes(inh))return null;
   if(!["ZZ","ZmZ","ZmZm"].includes(m)||!["ZW","ZmW"].includes(f))return null;
   let mg;
   if(m==="ZZ")mg={Z:1}; else if(m==="ZmZm")mg={Zm:1}; else mg={Z:.5,Zm:.5};
@@ -13327,6 +13512,11 @@ function v21SexLinked(m,f,inh="SLR"){
       carrier="—";
       if(sex==="Femmina")phen=a==="Zm"?"Mutata emizigote":"Non mutata";
       else phen=geno==="Zm/Zm"?"Doppio fattore":geno==="Zm/Z"?"Singolo fattore":"Non mutato";
+    }
+    if(inh==="ZTX"){
+      const copies=Number(a==="Zm")+Number(b==="Zm");
+      phen=["Nessuna copia della variante","Una copia della variante","Due copie della variante"][copies];
+      carrier="—";
     }
     const k=[sex,geno,phen,carrier].join("|"); rows[k]=(rows[k]||0)+pa*pb;
   }
@@ -13376,7 +13566,7 @@ function v21AutosomalAlleles(m,f,rule){
     const genotype=key(a,b);
     // Unknown phenotype (e.g. eupatria blue3/blue3): refuse the entire cross.
     if(!Object.hasOwn(phenotypes,genotype))return null;
-    if(!rows.has(genotype))rows.set(genotype,{sex:"Maschi e femmine",genotype,phenotype:phenotypes[genotype],carrier:a==="WT"&&b!=="WT"?b:b==="WT"&&a!=="WT"?a:"No",p:0});
+    if(!rows.has(genotype))rows.set(genotype,{sex:"Maschi e femmine",genotype,phenotype:phenotypes[genotype],carrier:rule.inheritance==="ALTX"?"—":a==="WT"&&b!=="WT"?b:b==="WT"&&a!=="WT"?a:"No",p:0});
     rows.get(genotype).p+=.25;
   }
   return [...rows.values()];
@@ -13550,6 +13740,7 @@ function v21RefreshGeneticMutation(preserve=false){
 const v34PairData={M:{traits:[]},F:{traits:[]},species:"",revision:0,resultReady:false};
 function v34PairEl(sex,suffix){return document.getElementById("v34Pair"+sex+suffix);}
 function v34PairInvalidate(){
+  document.getElementById("v104Reports")?.replaceChildren();
   v34PairData.revision++;v34PairData.resultReady=false;
   for(const id of ["v34PairResult","v34PairStatus","v34PairSummary"]){const box=document.getElementById(id);if(box)box.replaceChildren();}
 }
@@ -13663,6 +13854,646 @@ function v34PairRenderTraits(sex){
     const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="+ Aggiungi un’altra mutazione";more.onclick=()=>{data.activeTrait="";input.value="";select.value="";v34PairRenderTraits(sex);v34PairChoices(sex,true,true,true);v34PairInvalidate();};list.append(more);
   }
 }
+// Independent, manual calculation for a documented marker. No inferred phenotype or change to the birds.
+function v104ReportContext(species,name){
+  const item=v103ReviewHint(species,name);
+  if(!item||v235SelectedSubject("M")||v235SelectedSubject("F"))return null;
+  const rule=v21FindRule(species,name);
+  return (item.reportOnly===true&&!rule)||(item.reportIndependent===true&&rule?.transmissionOnly===true)?item:null;
+}
+async function v104ReportAuthorized(species,name){
+  const active=await sb.from("ob_app_genetic_catalog_v1")
+    .select("mutation_id,specie,mutazione,previsione_autorizzata")
+    .eq("specie",species).eq("mutazione",name).neq("stato_catalogo","SUPERSEDED").maybeSingle();
+  if(active.error)throw active.error;
+  const row=active.data;
+  const item=v104ReportContext(species,name);
+  if(!item||!row?.mutation_id||row.previsione_autorizzata!==(item.reportIndependent===true)||row.specie!==species||row.mutazione!==name)return false;
+  const result=await sb.from("ob_mutations").select("id").eq("id",row.mutation_id).contains("metadata",{
+    report_arithmetic_v1:{species,taxon:v103ReviewHint(species,name)?.scientific,mutation:name,enabled:true,uses_catalog_inheritance:false,mode:"MATCHED_MARKER_COPIES",requires_both_reports:true,phenotype_prediction:false,carrier_inference:false}
+  }).maybeSingle();
+  if(result.error)throw result.error;
+  return result.data?.id===row.mutation_id;
+}
+function v104MarkerRows(m,f,confirmed,name){
+  if(!confirmed)return {error:"Conferma la specie e la corrispondenza dei due referti."};
+  if(m.id.length>90||f.id.length>90)return {error:"Inserisci il solo codice della variante, fino a 90 caratteri."};
+  if(!m.id||m.id!==f.id||[name,"?","positivo","negativo","ignoto","sconosciuto","n/a","nessuno","non noto","assente","presente","si","no"].some(v=>v22Norm(v)===v22Norm(m.id))||!/[a-z0-9]/i.test(m.id)){
+    return {error:"Inserisci lo stesso codice della variante in entrambi i referti. Il colore o un semplice esito positivo non bastano."};
+  }
+  if(!["A","Z"].includes(m.chr)||m.chr!==f.chr)return {error:"I due referti devono specificare lo stesso tipo di cromosoma."};
+  const codes=sex=>m.chr==="A"?["AA","Aa","aa"]:sex==="M"?["ZZ","ZmZ","ZmZm"]:["ZW","ZmW"];
+  if(!["0","1","2"].includes(m.n)||!["0","1","2"].includes(f.n)||!codes("F")[f.n]){
+    return {error:"Verifica il numero di copie. La femmina può avere al massimo una copia sul cromosoma Z."};
+  }
+  const male=codes("M")[m.n],female=codes("F")[f.n];
+  const rows=m.chr==="Z"?v21SexLinked(male,female,"ZTX"):v21Autosomal(male,female,"ATX",{
+    requiresExplicitGenotypes:true,transmissionOnly:true,lineageCheck:"Due referti concordanti",
+    doseLabels:{AA:"Nessuna copia della variante",Aa:"Una copia della variante",aa:"Due copie della variante"}
+  });
+  if(!rows?.length||rows.some(r=>r.carrier!=="—")||Math.abs(rows.reduce((p,r)=>p+r.p,0)-1)>1e-9)return {error:"Dati non compatibili."};
+  return {rows};
+}
+function v104OfferReport(species,name,open=false){
+  const host=document.getElementById("v104Reports"),item=v104ReportContext(species,name);
+  if(!host||!item)return false;
+  const panel=document.createElement("details"),summary=document.createElement("summary");
+  summary.textContent="Calcola le copie da due referti";
+  panel.open=open;panel.append(summary);
+  const add=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;panel.append(el);return el;};
+  add("p",item.species+" · "+obReadableMutationName(name,item.species));
+  add("p","Qui puoi calcolare la trasmissione di una singola variante indicata su entrambi i referti. Il nome nel catalogo non identifica il marcatore. Non si prevedono il colore o lo stato di portatore.").className="small";
+  add("p","Usa solo il codice della variante. Questi dati restano nella schermata.").className="small";
+  const controls={};
+  function field(parent,key,title,choices){
+    const label=add("label",title),el=add(choices?"select":"input","");
+    label.htmlFor=el.id="v104"+parent+key;el.autocomplete="off";
+    if(choices)for(const [v,t] of choices)el.add(new Option(t,v));
+    else{el.type="text";el.spellcheck=false;el.autocapitalize="off";}
+    return el;
+  }
+  for(const sex of ["M","F"]){
+    const who=sex==="M"?"maschio":"femmina";
+    add("h4","Referto "+who);
+    const id=field(sex,"Marker","Codice della variante");
+    const chr=field(sex,"Chrom","Cromosoma",[["","Seleziona"],["A","Autosoma"],["Z","Cromosoma Z"]]);
+    const n=field(sex,"Copies","Copie documentate",[["","Seleziona"],["0","Nessuna"],["1","Una"],["2","Due"]]);
+    chr.addEventListener("change",()=>{
+      n.value="";
+      n.options[3].disabled=sex==="F"&&chr.value==="Z";
+    });
+    controls[sex]={id,chr,n};
+  }
+  const label=add("label",""),confirm=document.createElement("input");
+  confirm.type="checkbox";confirm.id="v104Confirm";confirm.autocomplete="off";
+  label.append(confirm," Confermo che i referti riguardano "+item.scientific+" e la stessa variante a un solo locus. Ho verificato posizione e copie in entrambi.");
+  const button=add("button","Calcola copie del marcatore"),output=add("div","");
+  const clear=add("button","Cancella dati dei referti");
+  clear.type="button";clear.className="secondary";
+  clear.addEventListener("click",()=>{v104OfferReport(species,name,true);});
+  button.type="button";button.className="success";button.id="v104Compute";
+  output.setAttribute("role","status");output.id="v104Output";
+  const read=sex=>{const c=controls[sex];return {id:c.id.value.trim(),chr:c.chr.value,n:c.n.value};};
+  let revision=0;
+  function invalidate(event){
+    revision++;output.replaceChildren();
+    if(event.target!==confirm)confirm.checked=false;
+  }
+  panel.addEventListener("input",invalidate);
+  panel.addEventListener("change",invalidate);
+  button.addEventListener("click",async()=>{
+    if(button.disabled)return;
+    const m=read("M"),f=read("F"),rev=revision,calc=v104MarkerRows(m,f,confirm.checked,name);
+    if(calc.error){output.textContent=calc.error;return;}
+    button.disabled=true;output.textContent="Verifica disponibilità…";
+    const current=()=>rev===revision&&host.contains(panel)&&confirm.checked&&
+       JSON.stringify([m,f])===JSON.stringify([read("M"),read("F")])&&
+       obPaginaVisibile()==="genetica"&&document.getElementById("v21GenSpecie").value===species&&v104ReportContext(species,name)===item;
+    try{
+      const allowed=await v104ReportAuthorized(item.species,name);
+      if(!current()){if(rev===revision)output.replaceChildren();return;}
+      if(!allowed){output.textContent="Calcolo da referti non abilitato per questa voce.";return;}
+      const title=document.createElement("p");
+      title.textContent="Probabilità per ogni nato · "+(m.chr==="Z"?"cromosoma Z":"autosoma");
+      output.replaceChildren(title);
+      const list=document.createElement("ul");
+      for(const row of calc.rows){
+        const li=document.createElement("li");
+        li.textContent=v21Pct(row.p)+" · "+row.sex+" · "+row.phenotype.toLowerCase();list.append(li);
+      }
+      output.append(list);
+      const note=document.createElement("p");note.className="small";
+      note.textContent="Stima mendeliana basata esclusivamente sui dati trascritti. Il legame del marcatore con il colore rimane da dimostrare.";
+      output.append(note);
+    }catch(e){
+      if(current())output.textContent="Impossibile verificare il permesso. Controlla la connessione e riprova.";
+    }finally{button.disabled=false;}
+  });
+  host.replaceChildren(panel);
+  if(open)panel.scrollIntoView({block:"nearest"});
+  return true;
+}
+
+// Count existing records only. Ring numbers and free text are not unique parent keys.
+function v104ObservedPairs(birds,species,male,female,holding){
+  if(!species||!holding)return [];
+  const ids=new Map();
+  for(const b of birds){
+    if(!b.id||String(b.allevamento_id)!==String(holding)||b.nel_cestino)continue;
+    const key=String(b.id);
+    ids.set(key,ids.has(key)?null:b);
+  }
+  const pairs=new Map(),bySpecies=new Map();
+  function matches(b){
+    if(!b?.specie)return false;
+    if(!bySpecies.has(b.specie))bySpecies.set(b.specie,obSameCatalogSpecies(b.specie,species));
+    return bySpecies.get(b.specie);
+  }
+  for(const child of ids.values()){
+    if(!child?.padre_id||!child.madre_id||!matches(child))continue;
+    const m=ids.get(String(child.padre_id)),f=ids.get(String(child.madre_id));
+    if(!matches(m)||!matches(f)||m===child||f===child||m===f||
+        !v22Norm(m.sesso).startsWith("masch")||!v22Norm(f.sesso).startsWith("femm"))continue;
+    if((male&&String(m.id)!==String(male))||(female&&String(f.id)!==String(female)))continue;
+    const key=JSON.stringify([m.id,f.id]);
+    if(!pairs.has(key))pairs.set(key,{male:m,female:f,total:0,labels:new Map()});
+    const group=pairs.get(key),label=String(child.mutazione||"").trim()||"Varietà non indicata";
+    if(!group.labels.has(label))group.labels.set(label,{male:0,female:0,unknown:0});
+    const sex=v22Norm(child.sesso);
+    const c=group.labels.get(label),index=sex.startsWith("masch")?0:sex.startsWith("femm")?1:2;
+    c[["male","female","unknown"][index]]++;
+    if(!c.members)c.members=[];
+    c.members.push({id:String(child.id),sex:index});
+    group.total++;
+  }
+  return [...pairs.values()];
+}
+// Compare simple inheritance hypotheses without preferring a model or assigning a genotype.
+// Rates are conditional on each sex. The pooled rate assumes equal sex probabilities.
+function v105FamilyCheck(father,mother,counts,simulate=false){
+  if(![father,mother].every(v=>v==="0"||v==="1"))return {error:"Indica per entrambi i genitori se il carattere è visibile."};
+  if(!Array.isArray(counts)||counts.length!==6||!counts.every(n=>Number.isSafeInteger(n)&&n>=0))return {error:"Usa numeri interi da zero in su."};
+  const total=counts.reduce((a,b)=>a+b,0);
+  if(!Number.isSafeInteger(total))return {error:"Controlla i conteggi inseriti."};
+  if(!total&&!simulate)return {error:"Indica almeno un nato con stato del carattere conosciuto."};
+  // [male visible, male absent, female visible, female absent, sex unknown visible, sex unknown absent]
+  const observed=counts.map((n,i)=>n?i:-1).filter(i=>i>=0);
+  const names=["maschio con il carattere","maschio senza il carattere","femmina con il carattere","femmina senza il carattere","nato con il carattere","nato senza il carattere"];
+  const models=[];
+  for(const [code,label,z,dominant] of [
+    ["AR","Autosomica recessiva",false,false],["AD","Autosomica dominante",false,true],
+    ["SLR","Recessiva sul cromosoma Z",true,false],["SLD","Dominante sul cromosoma Z",true,true]
+  ]){
+    const visible=g=>dominant?g.includes(1):g.every(a=>a===1);
+    const diploid=[[0,0],[0,1],[1,1]],possible=[];
+    for(const male of diploid)for(const female of z?[[0],[1]]:diploid){
+      if(visible(male)!==(father==="1")||visible(female)!==(mother==="1"))continue;
+      let sons=0,daughters=0;
+      for(const a of male)for(const b of female){
+        if(visible([a,b]))sons++;
+        if(visible(z?[a]:[a,b]))daughters++;
+      }
+      const n=male.length*female.length;
+      const outcomes=[sons,n-sons,daughters,n-daughters,sons+daughters,2*n-sons-daughters];
+      possible.push({outcomes,sons:sons/n,daughters:daughters/n,copies:[male[0]+male[1],female.reduce((a,b)=>a+b,0)]});
+    }
+    const matches=possible.filter(row=>observed.every(i=>row.outcomes[i]>0));
+    const conflict=observed.find(i=>possible.every(row=>!row.outcomes[i]));
+    const model={code,label,compatible:matches.length>0,reason:matches.length?"":conflict===undefined?"insieme degli esiti osservati":names[conflict]};
+    if(simulate){
+      const distinct=new Map();
+      for(const row of matches){
+        const {sons,daughters}=row,key=sons+"/"+daughters;
+        if(!distinct.has(key))distinct.set(key,{sons,daughters,pooled:(sons+daughters)/2,parents:[]});
+        distinct.get(key).parents.push(row.copies);
+      }
+      model.scenarios=[...distinct.values()].sort((a,b)=>a.pooled-b.pooled);
+    }
+    models.push(model);
+  }
+  return {total,models};
+}
+
+async function v106ScenariosAllowed(item,factor=false){
+  if(factor&&!item?.factorTrial)return false;
+  if(!item?.scenarios||!item.reportOnly||item.labels.length!==1||v21FindRule(item.species,item.labels[0]))return false;
+  const mutation=item.labels[0];
+  const active=await sb.from("ob_app_genetic_catalog_v1").select("mutation_id,specie,mutazione,previsione_autorizzata")
+    .eq("specie",item.species).eq("mutazione",mutation).neq("stato_catalogo","SUPERSEDED").maybeSingle();
+  if(active.error)throw active.error;
+  const row=active.data;
+  if(!row?.mutation_id||row.specie!==item.species||row.mutazione!==mutation||row.previsione_autorizzata!==false)return false;
+  const scope={enabled:true,species:item.species,taxon:item.scientific,mutation,
+    catalog_prediction:false,assigns_genotype:false,uses_catalog_inheritance:false,stores_parent_data:false};
+  const required={scenario_comparison_v1:{...scope,mode:"HYPOTHESES_ONLY",models:["AR","AD","SLR","SLD"]}};
+  if(factor)required.factor_scenario_v1={...scope,mode:"HYPOTHETICAL_DOSES_ONLY",model:"ID"};
+  const grant=await sb.from("ob_mutations").select("id").eq("id",row.mutation_id).contains("metadata",required).maybeSingle();
+  if(grant.error)throw grant.error;
+  return grant.data?.id===row.mutation_id;
+}
+
+// Independent draws conditional on a single parental scenario. Avoid rounding an uncertain outcome to certainty.
+function v106AtLeastOne(p,n){
+  if(!Number.isSafeInteger(n)||n<1||!Number.isFinite(p)||p<0||p>1)return null;
+  if(p===0||p===1)return v21Pct(p);
+  const value=-Math.expm1(n*Math.log1p(-p));
+  return value>=0.99995?">99,99%":v21Pct(value);
+}
+function v106Scenarios(entry,item,pair,read,add){
+  const area=add(entry,"details","","Scenarios");
+  area.open=true;
+  add(area,"summary","Simula le ipotesi per questa coppia");
+  add(area,"p","Per questa voce manca una regola confermata. Confronta quattro ipotesi teoriche.").className="small";
+  add(area,"p",pair?"Indica lo stato di almeno un nato della coppia. I gruppi esclusi non partecipano alla verifica.":"Puoi simulare con i soli genitori o aggiungere i nati già osservati per escludere gli esiti impossibili.").className="small";
+  const label=add(area,"label","Numero di nati futuri da simulare (facoltativo)"),size=add(area,"input","","Size");
+  label.htmlFor=size.id;size.type="number";size.min="1";size.step="1";size.inputMode="numeric";size.placeholder="Es. 4";
+  const go=add(area,"button","Calcola scenari teorici","Run");
+  go.type="button";go.className="success";
+  const output=add(area,"div","","Results");output.setAttribute("role","status");
+  const snapshot=()=>({...read(),n:size.value});
+  let revision=0;
+  const reset=()=>{revision++;output.replaceChildren();};
+  for(const event of ["input","change"])entry.addEventListener(event,reset);
+  go.onclick=async()=>{
+    if(go.disabled)return;
+    const state=snapshot(),rev=revision;
+    const current=()=>go.isConnected&&rev===revision&&JSON.stringify(state)===JSON.stringify(snapshot())&&
+      document.getElementById("v105Trait")?.value===item.labels[0]&&obPaginaVisibile()==="genetica"&&
+      obSameCatalogSpecies(document.getElementById("v21GenSpecie")?.value,item.species);
+    output.replaceChildren();
+    const res=v105FamilyCheck(state.father,state.mother,state.counts,true);
+    if(res.error){output.textContent=res.error;return;}
+    if(pair&&!res.total){output.textContent="Indica lo stato di almeno un nato nei gruppi della coppia.";return;}
+    if(size.validity.badInput||state.n!==""&&(!/^\d+$/.test(state.n)||!Number.isSafeInteger(Number(state.n))||Number(state.n)<1)){
+      output.textContent="Per i nati futuri usa un intero positivo o lascia vuoto.";return;
+    }
+    if(!res.models.some(m=>m.compatible)){output.textContent="Nessuna delle quattro ipotesi spiega tutti i nati. Ricontrolla i dati della coppia.";return;}
+    go.disabled=true;output.textContent="Verifica disponibilità…";
+    try{
+      const allowed=await v106ScenariosAllowed(item);
+      if(!current())return;
+      if(!allowed){output.textContent="Simulazione non abilitata per questa voce. Aggiorna il catalogo.";return;}
+      output.replaceChildren();
+      add(output,"h4","Scenari teorici · "+item.species+" · "+item.labels[0]);
+      add(output,"p","Carattere visibile nel padre "+(state.father==="1"?"sì":"no")+" · nella madre "+(state.mother==="1"?"sì":"no")+
+        (res.total?" · "+res.total+" nati considerati"+(pair?" · "+(pair.total-res.total)+" esclusi":""):" · senza dati sui nati"));
+      add(output,"p","Le percentuali indicano la comparsa del carattere in ogni scenario. Nessuna ipotesi è confermata. Non sommare o mediare le alternative.").className="small";
+      for(const model of res.models){
+        if(!model.compatible){
+          const skip=add(output,"p",model.label+" — incompatibile ("+model.reason+")");
+          skip.dataset.excluded=model.code;continue;
+        }
+        const details=add(output,"details","");details.dataset.hypothesis=model.code;
+        const rates=[...new Set(model.scenarios.map(s=>v21Pct(s.pooled)))].join(" oppure ");
+        add(details,"summary",model.label+" · "+rates);
+        for(const row of model.scenarios){
+          const card=add(details,"div","");card.className="card";
+          add(card,"b","Per ogni nato · "+v21Pct(row.pooled));
+          add(card,"p","Tra i maschi "+v21Pct(row.sons)+" · tra le femmine "+v21Pct(row.daughters));
+          if(state.n)add(card,"p","Almeno uno su "+Number(state.n)+" · "+v106AtLeastOne(row.pooled,Number(state.n)));
+          add(card,"p","Copie ipotizzate (padre × madre) · "+row.parents.map(c=>c.join(" × ")).join(" oppure ")).className="small";
+        }
+      }
+      add(output,"p","Apri un’ipotesi per vedere le percentuali per sesso e le copie possibili. Il totale assume maschi e femmine equiprobabili e nascite indipendenti. Nessun genotipo viene assegnato ai soggetti.").className="small";
+    }catch(error){
+      if(current())output.textContent="Impossibile verificare l’abilitazione. Controlla la connessione e riprova.";
+    }finally{go.disabled=false;}
+  };
+}
+
+// Compare observed families in memory. An omitted child is never treated as unaffected.
+// A recorded bird can occur as a parent in several pairs and as a child in an earlier generation.
+function v108CompareLine(rows){
+  if(!Array.isArray(rows)||!rows.length)return {error:"Aggiungi i nati di una coppia."};
+  const pairs=new Set(),people=new Map(),origins=new Map(),results=[],totals=Array(6).fill(0);
+  const conflict="Lo stesso soggetto ha sesso o carattere diverso in due schede. Ricontrolla i dati.";
+  function consistent(key,sex,visible){
+    if(!key||!["0","1"].includes(visible))return false;
+    const prev=people.get(key);
+    if(prev)return prev.sex===sex&&prev.visible===visible;
+    people.set(key,{sex,visible});return true;
+  }
+  for(const [index,row] of rows.entries()){
+    if(row.kind!==rows[0].kind||!["registered","manual"].includes(row.kind))
+      return {error:"Per evitare doppioni usa solo coppie registrate o solo conteggi manuali nello stesso confronto."};
+    const res=v105FamilyCheck(row.father,row.mother,row.counts,true);
+    if(res.error)return res;
+    if(!row.dad||!row.mom||row.dad===row.mom)return {error:"Servono due codici diversi per il padre e la madre."};
+    const key=JSON.stringify([row.dad,row.mom]);
+    if(pairs.has(key))return {error:"Questa coppia è già nel confronto. Per aggiornarla rimuovila e inserisci i conteggi complessivi."};
+    pairs.add(key);
+    if(!consistent(row.dad,0,row.father)||!consistent(row.mom,1,row.mother))return {error:conflict};
+    if(!res.total)return {error:"Indica almeno un nato con stato del carattere conosciuto."};
+    if(row.kind==="registered"){
+      const counted=Array(6).fill(0);
+      for(const child of row.children){
+        if(origins.has(child.id))return {error:"Uno stesso nato compare più volte. Ricontrolla la parentela."};
+        if(![0,1,2].includes(child.sex)||!consistent(child.id,child.sex,child.visible))return {error:conflict};
+        origins.set(child.id,index);
+        counted[2*child.sex+(child.visible==="1"?0:1)]++;
+      }
+      if(counted.some((v,i)=>v!==row.counts[i]))return {error:"I conteggi dei nati non coincidono con le schede."};
+    }
+    row.counts.forEach((v,i)=>totals[i]+=v);
+    results.push(res);
+  }
+  const total=totals.reduce((a,b)=>a+b,0);
+  if(!Number.isSafeInteger(total))return {error:"Controlla il totale dei nati."};
+
+  // Order the families by ancestry, not by their order of entry.
+  const next=rows.map(()=>[]),needs=rows.map(()=>0),queue=[];
+  for(const [i,row] of rows.entries()){
+    const parents=new Set([origins.get(row.dad),origins.get(row.mom)]);
+    parents.delete(undefined);
+    for(const j of parents){next[j].push(i);needs[i]++;}
+    if(!needs[i])queue.push(i);
+  }
+  for(let k=0;k<queue.length;k++)for(const j of next[queue[k]])if(--needs[j]===0)queue.push(j);
+  if(queue.length!==rows.length)return {error:"La genealogia contiene un ciclo. Controlla i collegamenti tra genitori e nati."};
+
+  const models=results[0].models.map(({code,label},j)=>{
+    const linked=code.startsWith("SL"),dominant=code.endsWith("D"),fixed=new Map();
+    const blocked=results.flatMap((res,i)=>res.models[j].compatible?[]:[i+1]);
+    if(blocked.length)return {code,label,compatible:false,blocked};
+    // For a known binary phenotype the heterozygote, if feasible, permits every
+    // transmission of the other possible genotype. Choosing it never rules out a descendant.
+    const dose=(key,hemizygous)=>{
+      if(fixed.has(key))return fixed.get(key);
+      const visible=people.get(key).visible==="1";
+      return hemizygous?Number(visible):visible===dominant?1:visible?2:0;
+    };
+    const gametes=d=>d===1?[0,1]:[d/2];
+    for(const i of queue){
+      const row=rows[i],dad=dose(row.dad,false),mom=dose(row.mom,linked);
+      if(!results[i].models[j].scenarios.some(s=>s.parents.some(([m,f])=>m===dad&&f===mom)))
+        return {code,label,compatible:false,blocked:[i+1],pedigree:true};
+      for(const child of row.children||[]){
+        if(child.sex===2)continue;
+        const possible=new Set(),single=linked&&child.sex===1;
+        for(const x of gametes(dad))for(const y of linked?[single?0:mom]:gametes(mom)){
+          const d=x+y,visible=dominant?d>0:d===(single?1:2);
+          if(visible===(child.visible==="1"))possible.add(d);
+        }
+        if(!possible.size)return {code,label,compatible:false,blocked:[i+1],pedigree:true};
+        fixed.set(child.id,possible.has(1)?1:possible.values().next().value);
+      }
+    }
+    return {code,label,compatible:true,blocked:[]};
+  });
+  return {total,totals,models};
+}
+
+function v108LinePanel(body,entry,item,add){
+  const area=add(body,"details","","Line");
+  add(add(area,"summary",""),"b","Confronta più coppie della stessa linea");
+  add(area,"p","Compila i dati di una coppia qui sopra e aggiungila. Poi cambia coppia e ripeti. Usa lo stesso carattere e conta ogni nato una volta.").className="small";
+  area.addEventListener("toggle",()=>{
+    if(area.open){
+      const observations=entry.querySelector("#v105Observations");
+      if(observations)observations.open=true;
+    }
+  });
+  const manual=add(area,"div","");
+  add(manual,"p","Usa lo stesso codice quando un riproduttore compare in più coppie. Per collegare figli e genitori tra generazioni usa le coppie registrate.").className="small";
+  const codes=["Padre","Madre"].map((name,i)=>{
+    const label=add(manual,"label","Codice del "+name.toLowerCase()),input=add(manual,"input","","Code"+i);
+    input.type="text";input.maxLength=60;input.autocomplete="off";input.placeholder=i?"Es. 2025-08":"Es. 2025-01";
+    label.htmlFor=input.id;return input;
+  });
+  const button=add(area,"button","Aggiungi la coppia al confronto","AddPair");
+  button.type="button";button.className="secondary";
+  const error=add(area,"p","","LineError");error.setAttribute("role","alert");
+  const list=add(area,"div","","LineRows"),out=add(area,"div","","LineResult");
+  out.setAttribute("role","status");
+  add(area,"p","Il confronto resta in questa schermata. Cambiando specie o carattere lo azzeri. Le schede non vengono modificate.").className="small";
+  let read,rows=[];
+  const describe=(host,c)=>{
+    const pieces=["Maschi","Femmine","Sesso da definire"].flatMap((t,i)=>{
+      const yes=c[2*i],n=yes+c[2*i+1];
+      return n?[t+" "+yes+" su "+n]:[];
+    });
+    add(host,"p","Con il carattere · "+pieces.join(" · ")).className="small";
+  };
+  function render(){
+    list.replaceChildren();out.replaceChildren();error.textContent="";
+    if(!rows.length)return;
+    for(const [i,row] of rows.entries()){
+      const card=add(list,"div","");card.className="card";
+      add(card,"b","Coppia "+(i+1)+" · "+row.name.replace(/(\S{18})(?=\S)/gu,"$1\u200b"));
+      add(card,"p","Carattere nel padre "+(row.father==="1"?"sì":"no")+" · nella madre "+(row.mother==="1"?"sì":"no")+
+        (row.excluded?" · nati esclusi "+row.excluded:"")).className="small";
+      describe(card,row.counts);
+      const remove=add(card,"button","Rimuovi coppia "+(i+1));
+      remove.type="button";remove.className="secondary";
+      remove.onclick=()=>{rows.splice(i,1);render();};
+    }
+    if(rows.length===1){add(out,"p","Aggiungi una seconda coppia per confrontare i risultati.");return;}
+    const r=v108CompareLine(rows);
+    if(r.error){error.textContent=r.error;return;}
+    add(out,"h4",item.labels[0]+" · "+rows.length+" coppie · "+r.total+" nati considerati");
+    describe(out,r.totals);
+    const ul=add(out,"ul","");
+    for(const m of r.models){
+      const why=m.pedigree?"incompatibile con la genealogia della coppia "+m.blocked[0]:
+        (m.blocked.length>1?"incompatibile con le coppie ":"incompatibile con la coppia ")+m.blocked.join(", ");
+      const li=add(ul,"li",m.label+" — "+(m.compatible?"compatibile con tutte le coppie":why));
+      li.dataset.lineModel=m.code;li.dataset.compatible=String(m.compatible);
+    }
+    const n=r.models.filter(m=>m.compatible).length;
+    add(out,"p",n?"La compatibilità indica che gli esiti osservati sono possibili. Anche una sola ipotesi compatibile non dimostra l’ereditarietà.":"Nessuna ipotesi spiega tutti i nati. Verifica parentela, sesso e linea. Il carattere potrebbe dipendere da più fattori.").className="small";
+  }
+  const edited=()=>{error.textContent="";};
+  entry.addEventListener("input",edited);entry.addEventListener("change",edited);
+  manual.addEventListener("input",edited);
+  button.onclick=()=>{
+    const row=read(),p=row.pair;
+    if(p){
+      row.kind="registered";row.dad=String(p.male.id);row.mom=String(p.female.id);
+      row.name="♂ "+v22SubjectLabel(p.male)+" × ♀ "+v22SubjectLabel(p.female);
+      row.excluded=p.total-row.children.length;delete row.pair;
+    }else{
+      row.kind="manual";
+      [row.dad,row.mom]=codes.map(x=>x.value.trim().toUpperCase());
+      if(!row.dad||!row.mom){error.textContent="Inserisci il codice di entrambi i genitori.";return;}
+      row.name="♂ "+row.dad+" × ♀ "+row.mom;
+    }
+    const result=v108CompareLine([...rows,row]);
+    if(result.error){error.textContent=result.error;return;}
+    rows.push(row);render();
+    if(!p){
+      for(const input of codes)input.value="";
+      for(const field of entry.querySelectorAll('[id^="v105Count"],#v105Father,#v105Mother')){
+        field.value=field.tagName==="SELECT"?"":"0";
+        field.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+    }
+  };
+  return (pair,reader)=>{
+    manual.hidden=!!pair;
+    error.textContent="";
+    read=reader;
+  };
+}
+
+// Distinguish two possible doses in a separate, explicitly hypothetical model.
+// Binary visibility from the other panels cannot identify the dose.
+function v108FactorRates(father,mother){
+  if(![father,mother].every(v=>["0","1","2"].includes(v)))return null;
+  const p=Number(father)/2,q=Number(mother)/2;
+  return [(1-p)*(1-q),p*(1-q)+(1-p)*q,p*q];
+}
+function v108FactorPanel(body,item,add,select){
+  const area=add(body,"details","","Factor");
+  add(add(area,"summary",""),"b","Simula singolo e doppio fattore");
+  add(area,"p","Ipotesi di dominanza incompleta autosomica. La trasmissione di "+item.labels[0]+" in questa specie resta da verificare. La tonalità da sola non indica il numero di copie.").className="small";
+  const names=["Senza fattore","Singolo fattore","Doppio fattore"];
+  const options=[["","Seleziona"],...names.map((name,i)=>[String(i),name])];
+  const father=select(area,"Ipotesi per il padre","FactorDad",options),mother=select(area,"Ipotesi per la madre","FactorMom",options);
+  const go=add(area,"button","Simula le tre possibilità","FactorRun");go.type="button";go.className="secondary";
+  const out=add(area,"div","","FactorOut");out.setAttribute("role","status");
+  let rev=0;
+  const reset=()=>{rev++;out.replaceChildren();};
+  area.addEventListener("change",reset);area.addEventListener("input",reset);
+  go.onclick=async()=>{
+    if(go.disabled)return;
+    const d=father.value,m=mother.value,rates=v108FactorRates(d,m),token=rev;
+    const current=()=>go.isConnected&&rev===token&&d===father.value&&m===mother.value&&obPaginaVisibile()==="genetica"&&
+      document.getElementById("v105Trait")?.value===item.labels[0]&&obSameCatalogSpecies(document.getElementById("v21GenSpecie")?.value,item.species);
+    if(!rates){out.textContent="Indica un’ipotesi per entrambi i genitori.";return;}
+    out.textContent="Verifica disponibilità…";go.disabled=true;
+    try{
+      const ok=await v106ScenariosAllowed(item,true);
+      if(!current())return;
+      if(!ok){out.textContent="Simulazione non abilitata per questa voce. Aggiorna il catalogo.";return;}
+      out.replaceChildren();
+      add(out,"h4","Ipotesi teorica · "+item.species+" · "+item.labels[0]);
+      add(out,"p","Padre × madre · "+names[d]+" × "+names[m]);
+      const ul=add(out,"ul","");
+      rates.forEach((v,i)=>add(ul,"li",names[i]+" · "+v21Pct(v)));
+      add(out,"p","Probabilità per ciascun nato di entrambi i sessi, se l’ipotesi è valida. Il calcolo non prevede il colore dei figli e non assegna genotipi.").className="small";
+    }catch(error){
+      if(current())out.textContent="Impossibile verificare l’abilitazione. Controlla la connessione e riprova.";
+    }finally{go.disabled=false;}
+  };
+}
+
+function v105RenderFamily(species,pairs){
+  const panel=document.getElementById("v105Family");
+  if(!panel)return;
+  panel.replaceChildren();
+  const items=species?v103ReviewGroups.filter(r=>r.familyCheck&&obSameCatalogSpecies(species,r.species)):[];
+  panel.hidden=!items.length;
+  if(panel.hidden){panel.open=false;return;}
+  function add(host,tag,text,id){
+    const el=document.createElement(tag);el.textContent=text;
+    if(id)el.id="v105"+id;
+    host.append(el);return el;
+  }
+  function select(host,title,key,options){
+    const label=add(host,"label",title),field=add(host,"select","",key);
+    label.htmlFor=field.id;
+    for(const [value,text] of options)field.add(new Option(text,value));
+    return field;
+  }
+  add(panel,"summary",(items.some(i=>i.scenarios)?"Verifica sui nati e scenari":"Verifica sui nati")+" · "+species);
+  add(panel,"p","Inserisci i dati di una coppia alla volta. Le schede dei soggetti rimangono invariate.").className="small";
+  const trait=select(panel,"Carattere da verificare","Trait",[["","Seleziona"],...items.map(r=>[r.labels[0],r.labels[0]])]);
+  const body=add(panel,"div","");
+  function render(){
+    body.replaceChildren();
+    const item=items.find(r=>r.labels[0]===trait.value);
+    if(!item)return;
+    const note=add(body,"p",item.note);note.className="small";v103ReviewSources(note,item);
+    if(item.compareLine)add(body,"p","Per verificare più famiglie, apri «Confronta più coppie della stessa linea» sotto i conteggi.").className="small";
+    const trial=add(body,"div","");
+    const pair=select(body,"Dati della coppia","Pair",[["",item.scenarios?"Manuale, anche senza nati":"Inserisco i conteggi"],...pairs.map((p,i)=>[String(i),"♂ "+v22SubjectLabel(p.male)+" × ♀ "+v22SubjectLabel(p.female)+" · "+p.total+" nati"])]);
+    const inputsHost=add(body,"div","");
+    const setLine=item.compareLine?v108LinePanel(body,inputsHost,item,add):null;
+    function fields(){
+      inputsHost.replaceChildren();
+      const entry=add(inputsHost,"div","");
+      trial.replaceChildren();
+      if(item.factorTrial)v108FactorPanel(trial,item,add,select);
+      const p=pair.value===""?null:pairs[Number(pair.value)];
+      const states=[["","Seleziona"],["1","Visibile"],["0","Assente"]];
+      const father=select(entry,"Carattere nel padre","Father",states),mother=select(entry,"Carattere nella madre","Mother",states);
+      const inputs=[],labels=[];
+      const observations=item.scenarios?add(entry,"details","","Observations"):entry;
+      if(item.scenarios){
+        observations.open=!!p;
+        const summary=add(observations,"summary","");
+        const updateTotal=()=>{
+          const included=read().counts.reduce((sum,n)=>sum+n,0);
+          summary.textContent="Nati già osservati · "+(!Number.isSafeInteger(included)?"controlla i conteggi":included||"nessuno indicato");
+        };
+        for(const event of ["input","change"])observations.addEventListener(event,updateTotal);
+        summary.textContent=p?"Nati già osservati · scegli i gruppi":"Nati già osservati (facoltativo)";
+      }
+      if(p){
+        add(observations,"p","Per ogni dicitura indica se il carattere è visibile nei nati. Se il gruppo è misto o incerto, escludilo o usa l’inserimento manuale.").className="small";
+        for(const [label,c] of p.labels){
+          const field=select(observations,label+" · ♂ "+c.male+" · ♀ "+c.female+(c.unknown?" · sesso da definire "+c.unknown:""),"Label"+labels.length,[["","Escludi"],...states.slice(1)]);
+          labels.push({field,c});
+        }
+      }else{
+        add(observations,"p","Conta ogni nato una volta. Lascia a zero le categorie vuote ed escludi i soggetti di cui non conosci il carattere.").className="small";
+        for(const title of ["Maschi","Femmine","Nati di sesso da definire"]){
+          add(observations,"h4",title);
+          for(const state of ["Con il carattere","Senza il carattere"]){
+            const label=add(observations,"label",state),input=add(observations,"input","","Count"+inputs.length);
+            label.htmlFor=input.id;input.type="number";input.inputMode="numeric";input.min="0";input.step="1";input.value="0";
+            input.setAttribute("aria-label",title+" · "+state);
+            inputs.push(input);
+          }
+        }
+      }
+      add(entry,"p","Si ipotizzano un gene con due alleli, espressione completa e nessun fattore che mascheri il carattere. Usa dati con parentela certa.").className="small";
+      const button=add(observations,"button","Confronta le quattro ipotesi","Compare");
+      button.type="button";button.className="success";
+      const out=add(observations,"div","","Outcome");out.setAttribute("role","status");
+      entry.onchange=entry.oninput=event=>{if(event.target.id!=="v105Size")out.replaceChildren();};
+      function read(){
+        const counts=p?Array(6).fill(0):inputs.map(i=>/^\d+$/.test(i.value)?Number(i.value):NaN);
+        for(const {field,c} of labels){
+          if(!field.value)continue;
+          const i=field.value==="1"?0:1;
+          counts[i]+=c.male;counts[i+2]+=c.female;counts[i+4]+=c.unknown;
+        }
+        return {father:father.value,mother:mother.value,counts};
+      }
+      if(setLine)setLine(p,()=>({
+        ...read(),pair:p,children:labels.flatMap(({field,c})=>field.value?c.members.map(k=>({...k,visible:field.value})):[])
+      }));
+      if(item.scenarios)v106Scenarios(entry,item,p,read,add);
+      button.onclick=()=>{
+        out.replaceChildren();
+        const {counts}=read();
+        const res=v105FamilyCheck(father.value,mother.value,counts);
+        if(res.error){add(out,"p",res.error);return;}
+        add(out,"h4",trait.value+" · "+res.total+" nati considerati"+(p?" · "+(p.total-res.total)+" esclusi":""));
+        add(out,"p","Con il carattere "+(counts[0]+counts[2]+counts[4])+" · Senza "+(counts[1]+counts[3]+counts[5])+" · Sesso da definire "+(counts[4]+counts[5])+" sul totale");
+        const list=add(out,"ul","");
+        for(const model of res.models){
+          const li=add(list,"li",model.label+" — "+(model.compatible?"compatibile":"incompatibile ("+model.reason+")"));
+          li.dataset.model=model.code;li.dataset.compatible=String(model.compatible);
+        }
+        add(out,"p",res.models.some(m=>m.compatible)?"Compatibile significa che questi nati sono possibili nell’ipotesi considerata. Anche una sola ipotesi rimasta non dimostra l’ereditarietà.":"Nessuna delle quattro ipotesi spiega tutti i nati. Ricontrolla parentela, sesso e carattere. Potrebbero intervenire più fattori.").className="small";
+      };
+    }
+    pair.onchange=fields;fields();
+  }
+  trait.onchange=render;
+  if(items.length===1){trait.selectedIndex=1;render();}
+}
+
+function v104RenderObserved(){
+  const panel=document.getElementById("v104Observed"),species=document.getElementById("v21GenSpecie")?.value;
+  if(!panel)return;
+  panel.replaceChildren();panel.hidden=!species;
+  if(!species){v105RenderFamily("",[]);return;}
+  const selected=sex=>document.getElementById("v22Gen"+sex+"Soggetto")?.value;
+  const pairs=v104ObservedPairs(V22_GEN_SUBJECTS,species,selected("Maschio"),selected("Femmina"),allevamentoAttivo?.id);
+  v105RenderFamily(species,pairs);
+  const title=document.createElement("summary");
+  title.textContent="Nati registrati · "+pairs.reduce((n,g)=>n+g.total,0);
+  panel.append(title);
+  const note=document.createElement("p");note.className="small";
+  note.textContent=pairs.length?"Conteggio delle schede con entrambi i genitori collegati, filtrato per specie e riproduttori selezionati. Ogni riga riporta la dicitura registrata. Questi dati non prevedono le prossime nascite.":"Nessuna scheda di nato con entrambi i genitori collegati per questa selezione.";
+  panel.append(note);
+  for(const pair of pairs){
+    const group=document.createElement("details"),heading=document.createElement("summary");
+    heading.textContent="♂ "+v22SubjectLabel(pair.male)+" × ♀ "+v22SubjectLabel(pair.female)+" · "+pair.total+" nati";
+    group.open=pairs.length===1;group.append(heading);
+    const list=document.createElement("ul");
+    for(const [name,c] of pair.labels){
+      const row=document.createElement("li");
+      row.textContent=name+" · "+(c.male+c.female+c.unknown)+" totali · ♂ "+c.male+" · ♀ "+c.female+(c.unknown?" · sesso da definire "+c.unknown:"");
+      list.append(row);
+    }
+    group.append(list);panel.append(group);
+  }
+}
+
 function v34PairSync(){
   v34PairSearchCache=null;
   const species=document.getElementById("v21GenSpecie")?.value||"";
@@ -13680,6 +14511,7 @@ function v34PairSync(){
     if(summary){summary.hidden=!sub;summary.textContent=sub?((sub.mutazione||"Mutazione non registrata")+" · "+(v21CarrierIsCertain(sub)&&sub.portatore_di?"Portatore dichiarato/calcolato di "+sub.portatore_di:"Portatori non conosciuti con certezza")):"";}
     v34PairFill(sex);v34PairRenderTraits(sex);
   }
+  v104RenderObserved();
 }
 function v34PairSnapshot(sex,species){
   const sub=v235SelectedSubject(sex);
@@ -13767,6 +14599,107 @@ function v34PairRenderBlueFamily(box,result){
   }
   const note=document.createElement("p");note.className="small";note.textContent="Percentuali teoriche per la serie Blu, valide per maschi e femmine. La variante genetica precisa non è conosciuta; non si determina la tonalità né si calcolano Aqua, Sapphire o altri fattori.";box.append(note);
 }
+// Ambiguous labels never become aliases or permissions. Each choice starts a separate manual cross.
+const v34VariantGuides=[
+  {"species":"Forpus conspicillatus","labels":["Ino"],"choices":["Pezzato Dominante"]},
+  {"species":"Neophema elegans","labels":["Pallid"],"choices":["Fallow"]},
+  {"species":"Forpus passerinus","labels":["Fallow"],"choices":["Misty"]},
+  {"species":"Agapornis fischeri","labels":["Antracite"],"choices":["Grigio","Slaty","Fattore Scuro"],"note":"La scheda citata per il Fischeri non elenca Antracite. Dribbr attribuisce il simbolo Ath all’Ondulato. Se la linea del Fischeri è identificata, scegli il fattore documentato.","source":"https://dribbr.app/atlas/species/agapornis-fischeri/"},
+  {"species":"Neopsephotus bourkii","labels":["Dun Fallow"],"choices":["Pale Fallow","Bronze Fallow"],"note":"Per il Bourke l’etichetta storica Dun Fallow è controversa. Lo standard distingue Pale e Bronze Fallow. Il nome Dun non identifica quale regola applicare. Verifica la linea prima di scegliere.","source":"https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf#page=9"},
+  {"species":"Parrocchetto Regina","labels":["Occhio Nero Giallo"],"choices":["Chiaro a Occhi Scuri","Edged Dominante"],"note":"Nel Parrocchetto Regina un soggetto giallo a occhi scuri può avere anche due fattori Edged. Verifica nella genealogia se si tratta di Edged oppure della variante aᵈᵉᶜ. La descrizione del colore da sola non basta.","source":"https://www.ifauna.cz/okrasne-ptactvo/clanky/r/detail/7366/8161-papousek-horsky-kourovy-polytelis-anthopeplus"},
+  {"species":"Parrocchetto di Barraband","labels":["Isabel"],"choices":["Cannella"],"note":"Nel Barraband la dicitura Isabel è stata usata anche per soggetti descritti come Cannella. Apri Cannella solo se hai confermato la linea recessiva legata al sesso.","source":"https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html"},
+  {"species":"Agapornis roseicollis","labels":["Blu"],"choices":["Aqua","Turchese","Blu"],"note":"Nel Roseicollis la dicitura Blu può indicare il colore visibile. Non identifica da sola la variante genetica.","source":"https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf#page=20"},
+  {"species":"Bolborhynchus lineola","labels":["Cannella"],"choices":["Grigio Ala","Cannella"],"note":"Una linea belga chiamata in passato Cannella è stata identificata come Grigio Ala. Le due diciture non sono equivalenti per tutte le linee.","source":"https://az-agz-farben-genetik.jimdofree.com/katharin-graufl/"},
+  {"species":"Neophema splendida","labels":["Fattore Scuro"],"choices":["Viola","Fattore Scuro"],"note":"Il verde scuro dello Splendido può derivare da Viola. Per la sola trasmissione di D serve una linea documentata e distinta da Viola.","source":"https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf#page=11"},
+  {"species":"Pyrrhura molinae","labels":["Fattore Scuro"],"choices":["Viola","Fattore Scuro"],"note":"Una tonalità scura può dipendere da Viola. Seleziona Scuro solo se il fattore D è documentato separatamente nella linea.","source":"https://www.pyrrhuras.net/en/blog/green-cheecked-conure/new-violet-mutation-in-the-green-cheeked-conure"},
+  {"species":"Parrocchetto monaco","labels":["Blu 1"],"choices":["Blu","Aqua","Turchese"],"note":"Nel Monaco il numero accanto a Blu non permette di scegliere fra Blu, Aqua e Turchese. Usa solo la variante identificata nella tua linea.","source":"https://www.quakerparakeets.net/genetic-basics-1"},
+  {"species":"Parrocchetto monaco","labels":["Blu 2"],"choices":["Blu","Aqua","Turchese","Blu 2"],"note":"Il numero sul cartellino non identifica l’allele. Usa bl² solo se la variante è documentata separatamente da Blu, Aqua e Turchese.","source":"https://www.quakerparakeets.net/genetic-basics-1"},
+  {"species":"Kakariki fronte rossa","labels":["Blu 1","Blu 2"],"choices":["Aqua","Turchese"],"note":"Per il Kakariki fronte rossa i numeri 1 e 2 non identificano con certezza Aqua e Turchese. Mantieni il genotipo sconosciuto se hai solo il numero.","source":"https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf#page=11"}
+];
+function v34VariantGuide(species,mutation){
+  return v34VariantGuides.find(x=>x.labels.includes(mutation)&&obSameCatalogSpecies(species,x.species));
+}
+function v34OpenManualRule(rule,status){
+  const select=document.getElementById("v21GenMutazione"),search=document.getElementById("v21GenMutazioneSearch"),panel=document.getElementById("v34PairAdvanced");
+  if(!select||!search||!panel||v235SelectedSubject("M")||v235SelectedSubject("F"))return false;
+  const species=document.getElementById("v21GenSpecie")?.value;
+  if(!rule||v21FindRule(species,rule.mutation)!==rule||!v21ChoiceOptions.mutation.some(o=>o.value===rule.mutation))return false;
+  search.value="";
+  v21SearchChoices("mutation",false);
+  select.value=rule.mutation;
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+  if(v21GenRule()!==rule)return false;
+  if(v103ReviewHint(species,rule.mutation)?.reportIndependent)v104OfferReport(species,rule.mutation);
+  for(const id of ["v21GenMaschio","v21GenFemmina"])document.getElementById(id).value="?";
+  panel.open=true;
+  status.textContent="Per "+(rule.scopeLabel||obReadableMutationName(rule.mutation,species))+" servono i genotipi certi. Seleziona qui sotto lo stato di ciascun genitore.";
+  status.scrollIntoView({block:"nearest"});
+  return true;
+}
+function v34SuggestVariant(guide,permissions,status,stillCurrent){
+  const choices=guide.choices.map(name=>v21FindRule(guide.species,name))
+    .filter(rule=>rule&&v21RuleAuthorized(rule,permissions)&&v21ChoiceOptions.mutation.some(o=>o.value===rule.mutation));
+  status.textContent=guide.note||v103ReviewHint(guide.species,guide.labels[0])?.note||"Verifica la variante.";
+  if(!choices.length)return;
+  status.append(" Apri il calcolo separato solo se conosci la variante. Se hai dubbi, lascia la scelta in sospeso.");
+  for(const rule of choices){
+    const button=document.createElement("button");
+    button.type="button";button.className="secondary";
+    button.dataset.variant=rule.mutation;
+    button.textContent="Apri "+(rule.status==="TRASMISSIONE_CONDIZIONATA"?rule.scopeLabel+" (solo copie)":obReadableMutationName(rule.mutation,guide.species));
+    button.addEventListener("click",()=>{
+      if(status.contains(button)&&stillCurrent())v34OpenManualRule(rule,status);
+    });
+    status.append(document.createElement("br"),button);
+  }
+}
+function v106OfferComparison(species,name,status,stillCurrent){
+  const item=v103ReviewHint(species,name);
+  if(!item?.familyCheck)return;
+  const open=document.createElement("button");
+  open.type="button";open.className="secondary";open.dataset.observed=name;
+  open.textContent=(item.scenarios?"Verifica e simula · ":"Verifica sui nati · ")+name;
+  open.onclick=()=>{
+    const panel=document.getElementById("v105Family"),trait=document.getElementById("v105Trait");
+    if(!stillCurrent()||!panel||panel.hidden||!trait||![...trait.options].some(o=>o.value===name))return;
+    if(trait.value!==name){trait.value=name;trait.dispatchEvent(new Event("change"));}
+    panel.open=true;panel.scrollIntoView({block:"start"});
+  };
+  status.append(document.createElement("br"),open);
+}
+// A source for another species can open a fresh manual pair only after an explicit selection.
+function v107OfferSpecies(species,name,status,permissions,stillCurrent){
+  const review=v103ReviewHint(species,name),select=document.getElementById("v21GenSpecie");
+  if(!review?.otherSpecies||!select||select.value!==species||v235SelectedSubject("M")||v235SelectedSubject("F"))return;
+  const options=[];
+  for(const next of review.otherSpecies){
+    const rule=v21FindRule(next,name);
+    if(!rule||rule.species!==next||rule.mutation!==name||!v21RuleAuthorized(rule,permissions)||
+       ![...select.options].some(o=>o.value===next))continue;
+    const button=document.createElement("button");
+    button.type="button";button.className="secondary";button.dataset.newSpecies=next;
+    if(species==="Neophema pulchella"&&name==="Petto Arancio")button.id="v106Splendid";
+    button.textContent="Nuova coppia · "+next+" · "+name;
+    button.onclick=()=>{
+      if(!status.contains(button)||!stillCurrent()||select.value!==species||v235SelectedSubject("M")||v235SelectedSubject("F"))return;
+      select.value=next;select.dispatchEvent(new Event("change",{bubbles:true}));
+      // Single-item observation panels auto-select a trait. Start a species change with no observations.
+      const family=document.getElementById("v105Family"),trait=document.getElementById("v105Trait");
+      if(family)family.open=false;
+      if(trait?.value){trait.value="";trait.dispatchEvent(new Event("change"));}
+      if(select.value===next&&v34OpenManualRule(rule,status)){
+        status.textContent="Nuova coppia · "+next+". Indica i genotipi dei due genitori per "+name+".";
+      }
+    };
+    options.push(button);
+  }
+  if(!options.length)return;
+  const section=document.createElement("details"),summary=document.createElement("summary");
+  summary.textContent="Hai selezionato la specie sbagliata?";
+  section.append(summary,"Apri un nuovo calcolo solo se entrambi i genitori appartengono alla specie indicata. I campi della coppia verranno azzerati.");
+  for(const button of options)section.append(document.createElement("br"),button);
+  status.append(section);
+}
 async function v34PairCalculate(){
   const box=document.getElementById("v34PairResult"),status=document.getElementById("v34PairStatus"),btn=document.getElementById("v34PairCalculate");
   if(!box||!status||!btn||btn.disabled)return;
@@ -13783,6 +14716,15 @@ async function v34PairCalculate(){
   btn.disabled=true;status.textContent="Calcolo in corso…";
   try{
     const permissions=await v21AuthorizedRules();if(!stillCurrent())return;
+    // A confirmed Aqua/Blu pair needs a single joint table, never two independent crosses.
+    const allelic=candidates.find(c=>c.rule?.inheritance==="ALTX")?.rule;
+    if(allelic&&names.some(n=>["blu","turchese"].includes(v22Norm(n)))){
+      if(!names.every(n=>["aqua","blu","ancestrale"].includes(v22Norm(n)))||
+         !v21RuleAuthorized(allelic,permissions)||!v34OpenManualRule(allelic,status)){
+        status.textContent="Per Aqua e Blu servono i genotipi confermati allo stesso locus. Turchese e altre varianti sono esclusi. Usa la sezione avanzata per la sola serie documentata.";
+      }
+      return;
+    }
     if(unknownBlue){
       const blueResult=v34PairBlueFamily(species,male,female,permissions);
       if(!blueResult){status.textContent="Per questa coppia Blu serve la variante genetica confermata o un modello autorizzato. Non scegliere un numero a caso.";return;}
@@ -13807,11 +14749,32 @@ async function v34PairCalculate(){
     for(const {name,rule} of candidates){
       if(v22Norm(name)==="ancestrale"||seen.has(rule||v22Norm(name)))continue;seen.add(rule||v22Norm(name));
       const result=rule&&v21RuleAuthorized(rule,permissions)?v34PairCross(rule,male,female):{error:"Calcolo non disponibile per questo carattere."};
-      if(result.error)unavailable.push({name,error:result.error});else results.push({rule,result});
+      if(result.error)unavailable.push({name,error:(!rule&&v103ReviewHint(species,name)?.note)||result.error});else results.push({rule,result});
     }
     status.replaceChildren();
     if(!results.length){
+      // A generic name may also have a restricted rule. Ask for the exact variant first.
+      if(seen.size===1&&!male.traits.length&&!female.traits.length&&!v235SelectedSubject("M")&&!v235SelectedSubject("F")){
+        const label=[...seen][0];
+        const name=typeof label==="string"?names.find(n=>v22Norm(n)===label):label?.mutation;
+        v104OfferReport(species,name);
+        const guide=v34VariantGuide(species,name);
+        if(guide){
+          v34SuggestVariant(guide,permissions,status,stillCurrent);
+          if(v103ReviewHint(species,name)?.scenarios)v106OfferComparison(species,name,status,stillCurrent);
+          v107OfferSpecies(species,name,status,permissions,stillCurrent);
+          return;
+        }
+      }
+      const scoped=[...seen].filter(r=>r?.scopeLabel&&r.requiresExplicitGenotypes);
+      if(seen.size===1&&scoped.length===1&&v21RuleAuthorized(scoped[0],permissions)&&v34OpenManualRule(scoped[0],status))return;
       status.textContent="Non è ancora possibile calcolare questa coppia. "+(unavailable.map(x=>v222OrnithoName(x.name)+": "+x.error).join(" ")||"Scegli almeno una mutazione conosciuta.");
+
+      for(const {name} of unavailable)v106OfferComparison(species,name,status,stillCurrent);
+      if(seen.size===1&&unavailable.length===1&&
+          !male.traits.length&&!female.traits.length&&!v235SelectedSubject("M")&&!v235SelectedSubject("F")){
+        v107OfferSpecies(species,unavailable[0].name,status,permissions,stillCurrent);
+      }
       return;
     }
     if(results.length>1){const p=document.createElement("p");p.textContent="Ogni carattere è calcolato separatamente: le percentuali non vanno sommate tra caratteri diversi.";box.append(p);}
@@ -13839,6 +14802,15 @@ function v34PairInit(){
   for(const sex of ["M","F"]){
     const search=v34PairEl(sex,"Search"),select=v34PairEl(sex,"Phenotype"),mode=v34PairEl(sex,"Mode");
     if(!search||!select||!mode)return;
+    const resetLineage=()=>{
+      const check=document.getElementById("v21GenConfirmLineage");
+      if(!check)return;
+      check.checked=false;
+      for(const id of ["v21GenMaschio","v21GenFemmina"])document.getElementById(id).value="?";
+      document.getElementById("v21GenRisultato")?.replaceChildren();
+    };
+    search.addEventListener("input",resetLineage);
+    select.addEventListener("change",resetLineage);
     search.addEventListener("input",()=>{v34PairChoices(sex,false,true);v34PairInvalidate();});
     select.addEventListener("change",()=>{search.value=obReadableMutationName(select.value,document.getElementById("v21GenSpecie")?.value||"");v34PairFill(sex);v34PairInvalidate();});
     for(const isTrait of [false,true]){
@@ -13871,6 +14843,8 @@ document.addEventListener("DOMContentLoaded",v34PairInit);
 
 function v21RefreshGeneticParents(){
   const r=v21GenRule();
+  const calculate=document.getElementById("v21GenCalcola");
+  if(calculate)calculate.textContent="Calcola prole teorica";
   if(!r){
     const info=document.getElementById("v21GenRegolaInfo");
     const specie=document.getElementById("v21GenSpecie")?.value;
@@ -13879,7 +14853,14 @@ function v21RefreshGeneticParents(){
       "ala grigia":"Nel canarino Nero Pastello l’effetto Ali Grigie dipende anche da geni modificatori. La FOI descrive il carattere a pag. 13–14 dei Criteri di giudizio 2024. La probabilità del fenotipo nella prole resta indeterminata.",
       "mogano":"I canarini Mogano e Opale studiati condividono una variante di MLPH. Il contributo dei modificatori resta da definire, quindi il fenotipo Mogano non ha una percentuale verificata (Bovo et al., DOI 10.1111/age.13331)."
     };
-    if(info)info.textContent=!specie?"Seleziona prima una specie.":!mutation?"Seleziona la mutazione da calcolare.":(obDomesticCanaryName(specie)&&canaryNotes[mutation])||"Mutazione presente nel catalogo; calcolo non disponibile finché il motore non supporta una regola verificata.";
+    const selectedMutation=document.getElementById("v21GenMutazione")?.value;
+    const guide=v34VariantGuide(specie,selectedMutation),review=v103ReviewHint(specie,selectedMutation);
+    if(info)info.textContent=guide?(guide.note||review?.note||"Verifica la variante.")+" Per scegliere una variante confermata usa Calcola prole con i due genitori inseriti manualmente.":!specie?"Seleziona prima una specie.":!mutation?"Seleziona la mutazione da calcolare.":(obDomesticCanaryName(specie)&&canaryNotes[mutation])||"Mutazione presente nel catalogo; calcolo non disponibile finché il motore non supporta una regola verificata.";
+    if(info&&review){
+      if(!guide)info.textContent=review.note;
+      v103ReviewSources(info,review);
+      if(review.reportOnly&&calculate)calculate.textContent="Apri calcolo separato da due referti";
+    }
     for(const id of ["v21GenMaschio","v21GenFemmina"]){
       const select=document.getElementById(id);
       if(select)select.innerHTML='<option value="?">— Seleziona prima la mutazione —</option>';
@@ -13889,8 +14870,14 @@ function v21RefreshGeneticParents(){
   }
   for(const [id,sex] of [["v21GenMaschio","M"],["v21GenFemmina","F"]]){
     const options=v21Options(r.inheritance,sex,r).map(o=>{
-      if(r.inheritance!=="AR"||o.v==="?")return o;
-      const name=v222OrnithoName(r.mutation);
+      if(o.v==="?"||["MTX","ALTX"].includes(r.inheritance))return o;
+      if(r.doseLabels?.[o.v])return {...o,t:r.doseLabels[o.v]};
+      if(r.scopeLabel&&r.inheritance==="AAL"){
+        const [a,b]=o.v.split("/");
+        return {...o,t:a!=="WT"?o.t:b==="WT"?"Ancestrale certo (WT/WT)":"Portatore di "+b+" ("+o.v+")"};
+      }
+      if(r.inheritance!=="AR")return r.scopeLabel?{...o,t:r.scopeLabel+" — "+o.t}:o;
+      const name=r.scopeLabel||v222OrnithoName(r.mutation);
       const labels={aa:name+" (mutazione espressa)",Aa:"Portatore di "+name,AA:"Non portatore di "+name+" (certo)"};
       return {...o,t:labels[o.v]||o.t};
     });
@@ -13898,6 +14885,18 @@ function v21RefreshGeneticParents(){
   }
   const info=document.getElementById("v21GenRegolaInfo");
   if(info)info.innerHTML='<b>'+esc(r.mutation)+'</b> — '+esc(v221gt(v232InheritanceLabel(r.inheritance)))+(r.note?'<br>'+esc(r.note):'');
+  if(info&&r.lineageCheck){
+    const label=document.createElement("label"),confirmation=document.createElement("input");
+    confirmation.type="checkbox";
+    confirmation.id="v21GenConfirmLineage";
+    confirmation.autocomplete="off";
+    confirmation.addEventListener("change",()=>{
+      v34PairInvalidate();
+      document.getElementById("v21GenRisultato")?.replaceChildren();
+    });
+    label.append(confirmation," "+r.lineageCheck);
+    info.append(document.createElement("br"),label);
+  }
   const box=document.getElementById("v21GenRisultato"); if(box)box.innerHTML="";
 }
 function v21InitGeneticEngine(){v21InitSearchChoices();v21RefreshSpeciesChoices();}
@@ -13905,11 +14904,21 @@ document.addEventListener("DOMContentLoaded",()=>{
   v21InitGeneticEngine();
   document.getElementById("v21GenSpecie")?.addEventListener("change",()=>v21RefreshGeneticMutation());
   document.getElementById("v21GenMutazione")?.addEventListener("change",v21RefreshGeneticParents);
+  document.getElementById("v21GenMutazioneSearch")?.addEventListener("input",()=>document.getElementById("v104Reports")?.replaceChildren());
   const button=document.getElementById("v21GenCalcola");
   button?.addEventListener("click",async()=>{
     if(button.disabled)return;
+    if(obPaginaVisibile()==="genetica")v34PairInvalidate();
     const box=document.getElementById("v21GenRisultato"),show=msg=>{if(box){box.textContent=msg;box.scrollIntoView({behavior:"smooth",block:"nearest"});}};
-    const r=v21GenRule();if(!r){show("Seleziona specie e mutazione con una regola genetica disponibile.");return;}
+    const r=v21GenRule();
+    if(!r){
+      const species=document.getElementById("v21GenSpecie").value,name=document.getElementById("v21GenMutazione").value;
+      if(v104OfferReport(species,name,true)){box.replaceChildren();return;}
+      show(v103ReviewHint(species,name)?.note||"Seleziona specie e mutazione con una regola genetica disponibile.");return;
+    }
+    const confirmation=document.getElementById("v21GenConfirmLineage");
+    const lineageConfirmed=()=>!r.lineageCheck||(confirmation?.checked&&confirmation===document.getElementById("v21GenConfirmLineage"));
+    if(!lineageConfirmed()){show("Conferma la linea genetica indicata prima di calcolare la prole.");return;}
     const precheck=v235Precheck(r);if(!precheck.ok){show(precheck.msg);return;}
     const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
     const selectedIds=()=>["M","F"].map(sex=>document.getElementById(sex==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value||"");
@@ -13928,11 +14937,14 @@ document.addEventListener("DOMContentLoaded",()=>{
     const registeredError=validateRegistered();if(registeredError){show(registeredError);return;}
     const known=(value,sex)=>!!value&&value!=="?"&&v21Options(r.inheritance,sex,r).some(o=>o.v===value);
     if(!scenarios&&(!known(m,"M")||!known(f,"F"))){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
+    if(r.inheritance==="MTX"&&m.startsWith("Z")!==f.startsWith("Z")){
+      show("I referti indicano cromosomi diversi. Controlla che entrambi riportino lo stesso marcatore sullo stesso tipo di cromosoma.");return;
+    }
     button.disabled=true;show("Verifica autorizzazione genetica…");
     try{
       const permissions=await v21AuthorizedRules();
       if(!v21RuleAuthorized(r,permissions)){show("Calcolo non ancora autorizzato per questa mutazione. Consulta il registro delle regole.");return;}
-      if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f||selectedIds().some((id,i)=>id!==originalIds[i])){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
+      if(!lineageConfirmed()||v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f||selectedIds().some((id,i)=>id!==originalIds[i])){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
       const currentCheck=v235Precheck(r);if(!currentCheck.ok){show(currentCheck.msg);return;}
       const registeredErrorAfter=validateRegistered();if(registeredErrorAfter){show(registeredErrorAfter);return;}
       if(scenarios){
@@ -14118,7 +15130,12 @@ function v22ConditionalWhiteScenarios(rule,mg,fg){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="A2R"?v21AutosomalPair(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  if(rule.inheritance==="ALTX")return v21AutosomalAlleles(mg,fg,rule);
+  if(rule.inheritance==="MTX"){
+    if(mg.startsWith("Z")!==fg.startsWith("Z"))return null;
+    return mg.startsWith("Z")?v21SexLinked(mg,fg,"ZTX"):v21Autosomal(mg,fg,"ATX",rule);
+  }
+  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="A2R"?v21AutosomalPair(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID","ZTX"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
@@ -14177,7 +15194,7 @@ function v235Precheck(rule){
     const incompatible=[male,female].filter(Boolean).some(parent=>rule.excludedParentTraits.some(trait=>v22Norm([parent.mutazione,parent.portatore_di,parent.portatore,parent.portatori].filter(Boolean).join(' ')).includes(v22Norm(trait))));
     if(incompatible)return {ok:false,msg:"Il genitore ha un carattere escluso dal modello selezionato."};
   }
-  if(rule.inheritance==="LIN")return {ok:true,warn:rule.note};
+  if(rule.scopeLabel||rule.inheritance==="LIN")return {ok:true,warn:rule.note};
   if(rule.inheritance==="ASR")return {ok:true,warn:"Due genotipi separati obbligatori, su cromosomi distinti. Altri fattori esclusi."};
   if(rule.inheritance==="AAL")return {ok:true,warn:"Serie allelica specifica della specie: genotipi certi; nessun fenotipo presunto per combinazioni non documentate."};
   if(rule.inheritance==="ZAL")return {ok:true,warn:"Serie allelica del Cardellino: genotipi espliciti, nessuna previsione di altri loci."};
@@ -14315,7 +15332,10 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
     document.getElementById("v22GenMaschioSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("M"));
   document.getElementById("v22GenFemminaSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("F"));
-  ["v21GenMaschio","v21GenFemmina"].forEach(id=>document.getElementById(id)?.addEventListener("change",()=>{const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";}));
+  ["v21GenMutazione","v21GenMaschio","v21GenFemmina"].forEach(id=>document.getElementById(id)?.addEventListener("change",()=>{
+    v34PairInvalidate();
+    const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";
+  }));
   document.getElementById("v22GenAggiornaPortatori")?.addEventListener("click",v22InferCertainCarriers);
 
 });
@@ -14562,7 +15582,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     const yellowBase=italian&&rule.inheritance==="AR"&&obDomesticCanaryName(rule.species)&&v22Norm(rule.mutation)==="bianco recessivo"&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&v22Norm(p.mutazione)==="bianco recessivo")&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&["giallo intenso","giallo brinato","giallo mosaico"].includes(v22Norm(p.mutazione)));
     const ancestralContext=compact&&italian&&parents.length===2&&parents.some(p=>v22Norm(p?.mutazione)==="ancestrale")&&parents.every(p=>v22Norm(p?.mutazione)==="ancestrale"||v21MutationMatches(rule,p?.mutazione));
     function simpleLabel(r){
-      const sex=r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):"";
+      const sexLabel=r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):"";
+      const sex=ancestralContext?sexLabel.charAt(0)+sexLabel.slice(1).toLocaleLowerCase("it"):sexLabel;
       const prefix=sex?sex+" — ":"";
       const normal=name=>italian?"Senza "+name:t("normal")+" "+name;
       const carrier=name=>italian?"Portatori di "+name:t("carrier")+" "+name;
@@ -14575,6 +15596,15 @@ document.addEventListener("DOMContentLoaded",()=>{
         if(mode==="ID"||mode==="SLID")return /^Non mutat/.test(phenotype)?normal(name):name+" — "+phenotype;
         return phenotype+(hasCarrier?" / "+carrier(carrierName||name):"");
       };
+      if(rule.inheritance==="ALTX")return r.phenotype.toUpperCase();
+      if(rule.doseLabels?.[r.genotype])return rule.doseLabels[r.genotype].toUpperCase();
+      if(rule.scopeLabel&&rule.inheritance==="AD"&&r.genotype!=="aa"){
+        return (rule.scopeLabel+(r.genotype==="Aa"?" (eterozigote)":" (omozigote)")).toUpperCase();
+      }
+      if(["ZTX","MTX"].includes(rule.inheritance))return (prefix+r.phenotype+" "+(rule.scopeLabel||rule.mutation)).toUpperCase();
+      if(rule.inheritance==="AAL"&&rule.transmissionOnly){
+        return (r.genotype==="WT/WT"?"Nessuna copia della variante":r.carrier!=="No"?"Una copia di "+r.carrier+" (portatori)":r.phenotype).toUpperCase();
+      }
       if(yellowBase){
         if(r.genotype==="aa")return "BIANCHI RECESSIVI";
         if(r.genotype==="Aa")return "GIALLI PORTATORI DI BIANCO RECESSIVO";
@@ -14596,9 +15626,10 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
       }
       const named=r.carrier!=="No"&&r.carrier!=="—";
-      return (prefix+format(rule.inheritance,obReadableMutationName(r.phenotype,rule.species),mut,named,isCarrier(r)?mut:obReadableMutationName(r.carrier,rule.species))).toUpperCase();
+      return (prefix+format(rule.inheritance,obReadableMutationName(r.phenotype,rule.species),rule.scopeLabel||mut,named,isCarrier(r)?mut:obReadableMutationName(r.carrier,rule.species))).toUpperCase();
     }
     function desc(r){
+      if(rule.transmissionOnly)return "Genotipo "+r.genotype+". Si calcola solo la trasmissione della variante.";
       if(rule.inheritance==="ADL")return r.genotype==="AA"?"Esito letale al concepimento.":"Genotipo "+r.genotype+".";
       if(rule.inheritance==="SLID")return "Genotipo "+r.genotype+". Il fattore è espresso anche nel maschio eterozigote; la femmina ha un solo cromosoma Z.";
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
@@ -14613,14 +15644,16 @@ document.addEventListener("DOMContentLoaded",()=>{
       const label=simpleLabel(r),readable=compact?(ancestralContext&&["AR","SLR"].includes(rule.inheritance)?label:label.charAt(0)+label.slice(1).toLocaleLowerCase("it")):label;
       return '<div class="v248-result-row"><b>'+pct(r.p)+' — '+esc(readable)+'</b>'+(compact?'':'<div class="small">'+esc(desc(r))+'</div>')+'</div>';
     }).join("");
-    const tech=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(v221gt(r.phenotype))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(isCarrier(r)?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+pct(r.p)+'</b></td></tr>').join("");
+    const traitColumn=rule.transmissionOnly?"Trasmissione":v221gt("Fenotipo");
+    const traitText=r=>rule.transmissionOnly&&rule.inheritance==="AAL"?simpleLabel(r):v221gt(r.phenotype);
+    const tech=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(traitText(r))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(isCarrier(r)?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+pct(r.p)+'</b></td></tr>').join("");
     let warn="";if(rule.mutation==="Bianco dominante"&&rows.some(r=>r.genotype==="AA"&&r.p>0)){warn='<div class="card" style="margin-top:10px"><b>⚠️ '+esc(t("critical")+": "+t("criticalDesc"))+'</b></div>';}
     if(compact){
       const explanations=(ancestralContext&&["AR","SLR"].includes(rule.inheritance)?'<p class="small">Ancestrale indica il tipo normale rispetto alla mutazione calcolata; gli altri caratteri del piumaggio non sono previsti.</p>':"")+rows.map(r=>'<p class="small">'+esc(desc(r))+'</p>').join("");
-      box.innerHTML='<div class="v248-simple-result">'+simple+'</div>'+warn+'<details class="v248-tech"><summary>Dettagli del calcolo</summary>'+explanations+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>Sesso</th><th>Fenotipo</th><th>Genotipo</th><th>Portatore</th><th>Probabilità</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small">Fonte: '+esc(rule.source||"Registro genetico")+'</p></details>';
+      box.innerHTML='<div class="v248-simple-result">'+simple+'</div>'+warn+'<details class="v248-tech"><summary>Dettagli del calcolo</summary>'+explanations+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>Sesso</th><th>'+esc(traitColumn)+'</th><th>Genotipo</th><th>Portatore</th><th>Probabilità</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small">Fonte: '+esc(rule.source||"Registro genetico")+'</p></details>';
       return;
     }
-    box.innerHTML='<h4>'+esc(t("simple"))+' — '+esc(mut.toUpperCase())+'</h4><div class="v248-simple-result">'+simple+'</div>'+warn+'<p class="small">'+esc(t("probNote"))+'</p>'+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<details class="v248-tech"><summary><b>'+esc(t("technical"))+'</b></summary><div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>'+esc(v221gt("Sesso"))+'</th><th>'+esc(v221gt("Fenotipo"))+'</th><th>'+esc(v221gt("Genotipo"))+'</th><th>'+esc(v221gt("Portatore"))+'</th><th>'+esc(v221gt("Probabilità"))+'</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small"><b>'+esc(v221gt("Regola"))+':</b> '+esc(v232InheritanceLabel(rule.inheritance))+' · <b>'+esc(v221gt("Fonte"))+':</b> '+esc(rule.source)+' · <b>'+esc(v221gt("Stato"))+':</b> '+esc(rule.status)+'</p></details>';
+    box.innerHTML='<h4>'+esc(t("simple"))+' — '+esc(mut.toUpperCase())+'</h4><div class="v248-simple-result">'+simple+'</div>'+warn+'<p class="small">'+esc(t("probNote"))+'</p>'+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<details class="v248-tech"><summary><b>'+esc(t("technical"))+'</b></summary><div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>'+esc(v221gt("Sesso"))+'</th><th>'+esc(traitColumn)+'</th><th>'+esc(v221gt("Genotipo"))+'</th><th>'+esc(v221gt("Portatore"))+'</th><th>'+esc(v221gt("Probabilità"))+'</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small"><b>'+esc(v221gt("Regola"))+':</b> '+esc(v232InheritanceLabel(rule.inheritance))+' · <b>'+esc(v221gt("Fonte"))+':</b> '+esc(rule.source)+' · <b>'+esc(v221gt("Stato"))+':</b> '+esc(rule.status)+'</p></details>';
   };
   function rebindOverrides(){
     const s=$("saveSoggetto");if(s)s.onclick=$("formSoggetto")?.dataset.modificaId?salvaModificaSoggetto:salvaSoggetto;
